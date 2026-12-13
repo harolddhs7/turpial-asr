@@ -6,7 +6,7 @@ window.TURPIAL_DATOS = {
   "significado_en": "Threshold-gated Unlabeled Retraining with Pseudo-labels for Indigenous Audio Learning",
   "dashboard": "Lente TURPIAL",
   "modelo": "TURPIAL-Core",
-  "release_tablero": "0.2.0",
+  "release_tablero": "0.3.0",
   "usuario": "El equipo de documentación lingüística y la comunidad ikun",
   "usuario_corto": "la comunidad ikun y su equipo de documentación",
   "decision": "Cuántas horas transcribir a mano antes de encender el autoentrenamiento y qué tan exigente hacer la compuerta de confianza",

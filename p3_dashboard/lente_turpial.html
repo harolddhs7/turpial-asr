@@ -176,6 +176,10 @@ select{width:100%;min-height:44px;padding:8px 36px 8px 14px;border-radius:var(--
 .pila{display:flex;flex-direction:column;gap:16px}
 .pila > section:last-child{flex:1}
 #fichaVersion{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
+.m5-sel{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;max-width:760px}
+#gComp{width:100%;height:auto;margin-top:8px}
+pre .nuevo{background:color-mix(in srgb,var(--marca-acento) 30%,transparent);border-radius:4px}
+pre .quitado{text-decoration:line-through;opacity:.7}
 .nowrap{white-space:nowrap}
 .tarjeta h3{font-size:14px;font-weight:650;margin:18px 0 6px}
 #tComparacion tr.actual td{background:color-mix(in srgb,var(--marca-acento) 14%,transparent)}
@@ -329,11 +333,17 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
 
 <div class="modulos">
   <!-- M5 · Selector y comparador -->
-  <section class="superficie tarjeta ancho">
-    <h2>Versiones del modelo <span class="mod">M5</span></h2>
-    <div class="control" style="max-width:460px"><label for="selComp">Superponer con</label><select id="selComp" style="margin-top:6px"></select></div>
+  <section class="superficie tarjeta ancho" id="m5">
+    <h2>Versiones del modelo <span class="mod">M5</span> <span class="estado verde" id="estM5">A = B · 0</span></h2>
+    <div class="m5-sel">
+      <div class="control"><label for="selA">A · versión de trabajo</label><select id="selA" style="margin-top:6px"></select></div>
+      <div class="control"><label for="selComp">B · comparar con</label><select id="selComp" style="margin-top:6px"></select></div>
+    </div>
+    <svg id="gComp" viewBox="0 0 960 250" role="img" aria-label="Series de A y B superpuestas"></svg>
+    <div class="leyenda"><span><i style="border-color:var(--texto-tenue)"></i>A</span><span><i style="border-color:var(--c1s);border-top-style:dashed"></i>B</span></div>
+    <p class="nota" id="m5Dif"></p>
     <div id="fichaVersion"></div>
-    <h3>Las tres versiones en el punto de operación actual</h3>
+    <h3>Todas las versiones del registro en el punto de operación actual</h3>
     <table id="tComparacion"></table>
   </section>
   <div class="pila">
@@ -390,6 +400,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
 <script src="../p1_modelo/models/v1.js"></script>
 <script src="data/datos.js"></script>
 <script src="modules/m1_identidad.js"></script>
+<script src="modules/m5_versiones.js"></script>
 <script>
 'use strict';
 const MOVIMIENTO = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -459,13 +470,13 @@ const estado = { version: 'v0', comp: 'v1', ...NOMINAL };
 const Dde = v => 3 * Math.pow(40, v / 1000), vDe = D => Math.round(1000 * Math.log(D / 3) / Math.log(40));
 const fmt = (x, d = 1) => isFinite(x) ? x.toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
 
-for (const id of Object.keys(REGISTRO)) {
-  const mv = REGISTRO[id], t = `${id} · ${mv.nombre}`;
-  $('selVersion').add(new Option(t, id)); $('selComp').add(new Option(t, id));
+for (const id of T.M5.opciones()) {          // el registro llena los selectores; agregar una versión no toca este código
+  const mv = REGISTRO[id], txt = `${id} · ${mv.nombre}`;
+  for (const s of ['selVersion', 'selA', 'selComp']) $(s).add(new Option(txt, id));
 }
-$('selComp').add(new Option('ninguna', ''));
+$('selComp').add(new Option('ninguna (B = A)', ''));
 function aControles() {
-  $('selVersion').value = estado.version; $('selComp').value = estado.comp;
+  $('selVersion').value = estado.version; $('selA').value = estado.version; $('selComp').value = estado.comp;
   $('rD').value = vDe(estado.D); $('rT').value = estado.theta; $('rS').value = estado.s; $('rN').value = estado.N;
 }
 function deControles() {
@@ -479,6 +490,7 @@ function pintarControles() {
 let pendiente = false;
 function programar() { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; deControles(); dibujar(); }); } }
 ['selVersion', 'selComp', 'rD', 'rT', 'rS', 'rN'].forEach(id => $(id).addEventListener('input', programar));
+$('selA').addEventListener('input', () => { $('selVersion').value = $('selA').value; programar(); });
 document.querySelectorAll('[data-esc]').forEach(b => b.addEventListener('click', () => { const [D, t] = b.dataset.esc.split(',').map(Number); estado.D = D; estado.theta = t; aControles(); dibujar(); }));
 $('bRestaurar').addEventListener('click', () => { Object.assign(estado, NOMINAL); aControles(); dibujar(); });
 
@@ -590,11 +602,21 @@ function dibujar() {
   $('gBif').setAttribute('aria-label', `Diagrama de bifurcación del WER frente a las horas transcritas. Con ${fmt(q.D)} h el lazo llega a ${fmt(r.fp)} %.` + (folds.length === 2 ? ` Zona biestable entre ${fmt(folds[0].D)} y ${fmt(folds[1].D)} h.` : ''));
   $('gSerie').setAttribute('aria-label', `Serie del WER por ronda. Solo con sus horas termina en ${fmt(ESC.sp[40])} %, con un modelo mejor en ${fmt(ESC.so[40])} %.`);
 
-  // M5 · ficha de versiones
-  const fv = (m2, et) => `<div><p style="margin:8px 0 2px"><b>${et} ${m2.semver === 'externa' ? '' : 'v' + m2.semver}</b> · ${m2.nombre}</p><pre>${m2.ecuaciones}</pre><div class="nota"><b>Cambios.</b> ${m2.cambios}</div><div class="nota"><b>Supuestos.</b> ${m2.supuestos.join('. ')}.</div></div>`;
-  $('fichaVersion').innerHTML = fv(mv, 'Elegida') + (estado.comp ? fv(REGISTRO[estado.comp], 'Comparación') : '');
+  // M5 · superposición de A y B con los mismos parámetros comunes y la misma condición inicial
+  const B = estado.comp || estado.version, cmp = T.M5.comparar(estado.version, B, q), dif = T.M5.difEcuaciones(estado.version, B);
+  const ymC = Math.max(60, Math.ceil(Math.max(...cmp.sa, ...cmp.sb) / 10) * 10);
+  grafica($('gComp'), { xlim: [0, 40], ylim: [15, ymC], xticks: [0, 10, 20, 30, 40], yticks: rango(20, ymC, 10), xlabel: 'ronda de autoentrenamiento', ylabel: 'WER (%)',
+    series: [{ x: [...cmp.sa.keys()], y: cmp.sa, color: 'var(--texto-tenue)', w: 2.6 }, { x: [...cmp.sb.keys()], y: cmp.sb, color: 'var(--c1s)', w: 2.6, dash: '8 6' }] });
+  const nombreP = k => (REGISTRO[estado.version].params[k] || REGISTRO[B].params[k] || {}).simbolo || k, nombreC = k => ({ D: 'D', theta: 'θ', s: 's', N: 'N' })[k] || k;
+  const soloA = [...cmp.paramsSoloA.map(nombreP), ...cmp.controlesSoloA.map(nombreC)], soloB = [...cmp.paramsSoloB.map(nombreP), ...cmp.controlesSoloB.map(nombreC)];
+  $('m5Dif').textContent = `A = ${estado.version}, B = ${B}. Mismos parámetros comunes y misma condición inicial (e₀ = ${fmt(cmp.x0)} %, el WER solo con las horas transcritas). Diferencia máxima en 40 rondas: ${cmp.max_abs < 1e-12 ? '0 (A = B)' : fmt(cmp.max_abs, 2) + ' pp'}.`
+    + (soloA.length ? ` Solo usa A: ${soloA.join(', ')}.` : '') + (soloB.length ? ` Solo usa B: ${soloB.join(', ')}.` : '');
+  $('estM5').textContent = cmp.max_abs < 1e-12 ? 'A = B · diferencia 0' : `|A − B| máx ${fmt(cmp.max_abs, 1)} pp`;
+  const marcar = (id, otras) => T.M5.lineas(id).map(l => otras.includes(l) ? l : `<span class="nuevo">${l}</span>`).join('\n');
+  const fv = (id, et, otras) => { const m2 = REGISTRO[id]; return `<div><p style="margin:8px 0 2px"><b>${et} · ${id}</b> ${m2.tipo === 'externa' ? '(externa)' : 'v' + m2.semver} · ${m2.nombre}</p><pre>${marcar(id, otras)}</pre><div class="nota"><b>Cambios.</b> ${m2.cambios}</div><div class="nota"><b>Supuestos.</b> ${m2.supuestos.join('. ')}.</div><div class="nota"><b>Fuente.</b> ${m2.fuente}</div></div>`; };
+  $('fichaVersion').innerHTML = fv(estado.version, 'A', T.M5.lineas(B)) + (B !== estado.version ? fv(B, 'B', T.M5.lineas(estado.version)) : '');
 
-  // M5 · las tres versiones con los mismos controles
+  // M5 · todas las versiones del registro con los mismos controles
   const TONO = { estable: 'var(--estable)', inestable: 'var(--inestable)', bifurcacion: 'var(--bifurcacion)', alerta: 'var(--alerta)', neutro: 'var(--marca-secundario)' };
   $('tComparacion').innerHTML = `<tr><th>Versión</th><th>Solo con sus horas</th><th>Con un modelo mejor</th><th>Cambio frente a no usar el lazo</th><th>Lectura</th></tr>` + Object.keys(REGISTRO).map(id => {
     const c = id === estado.version ? r : clasificar(id, q), R = REGIMEN[c.tipo], dif = c.fp - c.h;

@@ -4,6 +4,17 @@ Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **release
 
 ## Releases del Dashboard
 
+### [0.3.0] · 13‑dic‑2026 · I2 · selector y comparador de versiones (M5, P3.2)
+
+#### Agregado
+- Módulo `p3_dashboard/modules/m5_versiones.js` con `opciones()`, `comparar(A, B, q, e0)` y `difEcuaciones(A, B)`, funciones puras.
+- Selector A/B en M5 que se llena solo desde el registro, gráfica con A y B superpuestas y frase con la diferencia máxima.
+- Ecuaciones de A y B con las líneas que cambian resaltadas, y lista de parámetros y controles que solo usa cada una.
+- Prueba `tests/test_m5.test.js`: A = B da diferencia cero (menor que 1e‑12) y una versión fantasma registrada durante la prueba aparece sola en el selector.
+
+#### Cambiado
+- La tabla de M5 muestra todas las versiones del registro, no tres fijas.
+
 ### [0.2.0] · 13‑dic‑2026 · I1 · identidad y propósito (M1, P3.1)
 
 #### Agregado
@@ -45,6 +56,8 @@ Las entregas del taller W2‑2 (12‑dic) se numeraron 1.0.0 a 1.5.0 antes de co
 - **Razón científica:** el Atlas V0 mostró que la dinámica depende del ancho s (el flip aparece solo con s < 0,43 pp y la adición de período solo con s → 0), y v0 fijaba s = 1 pp sin un dato que lo respalde. v1 explica s con el error de muestreo del WER medido, que es lo que vuelve borrosa la compuerta, y convierte el tamaño de la validación en una perilla que la comunidad controla.
 - **Evidencia:** folds analíticos 9,915 h y 10,917 h frente a numéricos 9,914 h y 10,919 h (error 0,02 %), con N = 1000, θ = 37 %. La zona biestable se angosta de 2,77 h (v0) a 1,00 h.
 - **Supuesto nuevo:** palabras independientes. Con errores agrupados por frase o por hablante el error real es mayor, así que s(e) es una cota inferior.
+- **Pregunta del Shark Axioma:** «¿por qué debería creerle más a v1?». **Respuesta que el tablero muestra con un clic (M5, A = v0 y B = v1):** v1 no agrega un parámetro libre; cambia un número fijo sin respaldo por una fórmula que sale de cómo se mide el WER. Con N = 1000 palabras, la zona biestable se angosta y el despegue llega antes. Si la validación es más pequeña, la compuerta se vuelve más borrosa y la histéresis casi desaparece (con N = 500 los dos folds quedan a 0,08 h).
+- **¿Cambio de supuesto no declarado?** No. El supuesto de independencia de las palabras queda escrito en la ficha de v1 y en `p1_modelo/supuestos.md`.
 
 ### v0 · 0.1.0 · 7‑dic‑2026 · Modelo Semilla
 
