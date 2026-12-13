@@ -1,75 +1,40 @@
 # Cambios
 
-Formato semver. El primer número cambia con las ecuaciones, el segundo con un fenómeno o una función del Dashboard y el tercero con correcciones.
+Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **releases del Dashboard** (Lente TURPIAL) siguen semver y suben el número MENOR en cada incremento del taller; viven en las etiquetas de git y en la primera parte de este archivo. Las **versiones del modelo** (TURPIAL‑Core v0, v1 y las externas lit‑AutorAño) cambian el número MAYOR cuando cambia una ecuación; viven en `p1_modelo/models/` y en la segunda parte, con la razón científica de cada salto.
 
-## [1.5.0] · 12‑dic‑2026 · tercera auditoría con UI UX Pro Max
+## Releases del Dashboard
 
-### Corregido
-- La insignia «Verificado ×2» solo aparece con la versión v0, que es la que pasó la prueba. Con v1 dice «v1 por verificar en el Atlas».
-- El tiempo de cómputo se mide sobre 20 barridos completos. Antes daba 0,0 ms.
-- Rótulos del Roadmap TRL y de los indicadores que se partían en varias líneas.
+### [0.1.0] · 13‑dic‑2026 · I0 · arnés P3 y registro de versiones
 
-### Agregado
-- Valores exactos al pasar el cursor por la serie y por el diagrama de bifurcación.
-- Tabla que compara las tres versiones en el punto de operación actual (M5).
-- Descripción con cifras de las gráficas para lector de pantalla, enlace para saltar al resultado, descripción de la página y color de tema.
+#### Agregado
+- Registro de versiones `p1_modelo/registry.js` (M0) con parámetros, controles y utilidades comunes. Las versiones viven en `p1_modelo/models/v0.js` y `v1.js`.
+- `AGENTS.md` con la sección «Capa P3», `BITACORA.md`, `package.json` y la prueba «registro sano» (`tests/test_registro.test.js`).
+- Folds analíticos generales para cualquier versión con derivada exacta (`foldsAnaliticos`), que reproducen los del Atlas V0.
 
-### Cambiado
-- Módulos inferiores reorganizados para quitar huecos. Botones ES y EN de 44 px.
+#### Cambiado
+- La Lente ya no define el modelo: lo lee del registro y no duplica ningún parámetro.
+- La verificación ×2 cubre v0 y v1, y la insignia «Verificado ×2» se muestra para cada versión que pasa.
 
-## [1.4.0] · 12‑dic‑2026 · fondo vivo y modo claro u oscuro
+### Numeración anterior, reemplazada
 
-### Agregado a la Lente TURPIAL
-- Constelación de voces. Fondo con nodos que flotan despacio y se unen cuando están cerca. Se conectan más cuando el lazo ayuda y menos cuando no se enciende o contamina. Tiene botón para quitarlo, queda quieto con «reducir movimiento» y se pausa al cambiar de pestaña.
-- Botón de modo claro u oscuro, que recuerda la elección.
-- El fondo pasa a ser un bosque de noche abstracto. Filamentos curvos entre las voces, pulsos de luz que viajan por ellos (más cuando el lazo ayuda, rojizos cuando contamina), cocuyos que suben y parpadean, resplandor que respira y voces que se encienden cerca del cursor.
-- Siguiendo UI UX Pro Max, el fondo se atenúa mientras corre una simulación, para que haya una sola animación protagonista.
+Las entregas del taller W2‑2 (12‑dic) se numeraron 1.0.0 a 1.5.0 antes de conocer la escalera de la guía P3. Con esa escalera equivalen a versiones de trabajo previas al I0 y se renumeran así.
 
-## [1.3.0] · 12‑dic‑2026 · marca combinada con el proyecto de Stitch
+- **0.0.6** (antes 1.5.0) · tercera auditoría de diseño: «Verificado ×2» solo con la versión que pasó, pistas con valores exactos, tabla de versiones en el punto de operación, tiempo medido sobre 20 barridos, descripciones para lector de pantalla.
+- **0.0.5** (antes 1.4.0) · fondo animado «Constelación de voces» y modo claro u oscuro.
+- **0.0.4** (antes 1.3.0) · marca combinada con el proyecto de Stitch: logos SVG, manual de identidad, paleta y tipografía Plus Jakarta Sans y DM Mono.
+- **0.0.3** (antes 1.2.0) · simulación animada: simular rondas, recorrer ida y vuelta, velocidad y arrastre sobre el diagrama.
+- **0.0.2** (antes 1.1.0) · identidad Liquid Glass y lectura para quien decide con tres indicadores.
+- **0.0.1** (antes 1.0.0) · Lente TURPIAL con M1 a M9 en esqueleto, Tarjeta de Identidad y Propósito y Design System.
 
-### Agregado
-- Logos vectoriales (SVG). Principal con el ave posada sobre la curva del error, negativo, una tinta, emblema, sello con la T, logotipo horizontal TURPiAL y favicon.
-- Manual de identidad de una página, con concepto, logos, paleta, tipografía, colores del Atlas, reglas de uso y declaración de origen con IA.
+## Versiones del modelo (TURPIAL‑Core)
 
-### Cambiado
-- El ave es la ilustración del proyecto «Turpial Brand Identity Design» de Stitch, vectorizada por capas. Reemplaza el dibujo geométrico anterior, que queda en `design-system/anterior_v1.1/`.
-- Paleta unificada con Stitch. Amarillo #F5B718, negro ala #1B1917, ocre #7A5600, verde follaje #3A4E3C y marfil #FFFDF5.
-- Tipografía Plus Jakarta Sans y DM Mono, las dos con licencia SIL OFL.
+### v1 · 1.0.0 · 13‑dic‑2026 · compuerta con ruido de validación
 
-## [1.2.0] · 12‑dic‑2026 · simulación animada
+- **Tipo de cambio:** MAYOR, porque cambia una ecuación. El ancho de la compuerta deja de ser un número fijo: s(e) = √(e·(100 − e)/N), con N palabras de validación.
+- **Razón científica:** el Atlas V0 mostró que la dinámica depende del ancho s (el flip aparece solo con s < 0,43 pp y la adición de período solo con s → 0), y v0 fijaba s = 1 pp sin un dato que lo respalde. v1 explica s con el error de muestreo del WER medido, que es lo que vuelve borrosa la compuerta, y convierte el tamaño de la validación en una perilla que la comunidad controla.
+- **Evidencia:** folds analíticos 9,915 h y 10,917 h frente a numéricos 9,914 h y 10,919 h (error 0,02 %), con N = 1000, θ = 37 %. La zona biestable se angosta de 2,77 h (v0) a 1,00 h.
+- **Supuesto nuevo:** palabras independientes. Con errores agrupados por frase o por hablante el error real es mayor, así que s(e) es una cota inferior.
 
-### Agregado a la Lente TURPIAL
-- Simular rondas. La serie crece ronda a ronda, el mapa de retorno traza la escalera y el turpial sigue el error.
-- Recorrer ida y vuelta. El turpial camina de 3 a 120 h y regresa sin reiniciar el modelo, y el rastro muestra la histéresis.
-- Velocidad de la simulación (1×, 2× y 4×) y barra de avance.
-- Arrastrar sobre el diagrama de bifurcación mueve las horas.
-- Franja con el significado de TURPIAL letra por letra, en español e inglés.
+### v0 · 0.1.0 · 7‑dic‑2026 · Modelo Semilla
 
-### Cambiado
-- Las métricas se calculan un instante después de soltar el control, para que el arrastre sea fluido.
-
-## [1.1.0] · 12‑dic‑2026 · identidad Liquid Glass
-
-### Cambiado
-- Design System v1.1.0 con estilo Liquid Glass. Vidrio translúcido en la cabecera y los controles, contenido en superficies más opacas, fondo con luces suaves (amarillo turpial, cielo y follaje), esquinas de 24 px y fuente del sistema con Inter de respaldo.
-- La paleta pasa al turpial amarillo (Icterus nigrogularis), según las fotos de referencia.
-
-### Agregado a la Lente TURPIAL (auditoría con UI UX Pro Max)
-- Lectura para quien decide arriba, con etiqueta de régimen e icono, y tres indicadores grandes.
-- Deslizadores de 44 px con pista rellena y control segmentado para los escenarios.
-- Zona biestable sombreada entre los dos folds y tabla de parámetros calibrados con su fuente.
-- Texto propio para la versión de la literatura y alternativa opaca para reducir transparencia.
-
-### Corregido
-- Texto de los ejes de las gráficas, que quedaba por debajo de 12 px.
-
-## [1.0.0] · 12‑dic‑2026 · taller W2‑2
-
-### Agregado
-- Identidad TURPIAL, Tarjeta de Identidad y Propósito y Design System (paleta del turpial amarillo, Fira Sans y Fira Code, logo y favicon).
-- Lente TURPIAL con los módulos M1 a M9, registro de versiones y verificación ×2 automática.
-- Versión v1 del modelo, con el ancho de la compuerta derivado del tamaño de la validación (propuesta por verificar en el Atlas v1).
-- Versión externa lit‑Shi2021 para el contraste con la literatura.
-
-## [0.1.0] · 7‑dic‑2026 · Atlas V0
-- Modelo Semilla, Reporte V0 y Atlas V0 con folds, cúspide, adición de período, flip y caos.
+- Lazo de autoentrenamiento con compuerta de confianza, e(n+1) = c + κ·ρ(e)·e(n) + a·De(e)^(−α), del Reporte V0 y el Atlas V0. Folds en 9,121 h y 11,894 h, cúspide en 15,1 h y 34,4 %, encuentro de bordes en 24,4 h y 30,9 %, adición de período con compuerta dura, flip si s < 0,43 pp.

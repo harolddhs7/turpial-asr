@@ -332,9 +332,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
   <!-- M6 · Contraste con la literatura -->
   <section class="superficie tarjeta">
     <h2>Contraste con la literatura <span class="mod">M6</span></h2>
-    <p style="margin:0 0 8px">La versión externa <code>lit‑Shi2021</code> es la ley de potencia sin lazo, e = c + a·D<sup>−α</sup>, ajustada a la tabla 7 de</p>
-    <p class="nota" style="margin:0">Shi, J., Amith, J. D., Castillo García, R., Guadalupe Sierra, E., Duh, K., &amp; Watanabe, S. (2021). Leveraging end-to-end ASR for endangered language documentation: An empirical study on Yoloxóchitl Mixtec. En <i>Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics</i> (pp. 1134–1145). ACL. https://doi.org/10.18653/v1/2021.eacl-main.96</p>
-    <p class="nota">Supuestos de esa versión. Cada hora vale lo mismo y no hay audio sin transcribir. RMSE del ajuste 0,277 pp (verificación V0 del Atlas).</p>
+    <p class="nota" style="margin:0">Se construye en el incremento I3: un modelo publicado como versión externa lit‑AutorAño, con cita completa y test de reproducción.</p>
   </section>
   <!-- M7 · Métricas -->
   <section class="superficie tarjeta">
@@ -344,7 +342,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
   </div>
   <!-- S3* · Verificación ×2 -->
   <section class="superficie tarjeta ancho">
-    <h2>Verificación ×2 de la versión v0 y pruebas contra artefactos <span class="mod">S3*</span> <span class="estado verde" id="estVerif">…</span></h2>
+    <h2>Verificación ×2 de v0 y v1 y pruebas contra artefactos <span class="mod">S3*</span> <span class="estado verde" id="estVerif">…</span></h2>
     <table id="tVerif"></table>
     <div class="nota">Vía analítica, las condiciones F(e) = e y F′(e) = 1 resueltas sobre la curva paramétrica exacta de puntos fijos. Vía numérica, el salto de rama en barridos de ida y vuelta con 1500 valores de D entre 5 y 25 h. Criterio de aceptación, error relativo menor a 1 %.</div>
   </section>
@@ -379,104 +377,20 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
 </footer>
 </div>
 
+<script src="../p1_modelo/registry.js"></script>
+<script src="../p1_modelo/models/v0.js"></script>
+<script src="../p1_modelo/models/v1.js"></script>
 <script>
 'use strict';
 const MOVIMIENTO = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ===================== M0 · Núcleo y registro de versiones ===================== */
-// Parámetros calibrados, idénticos a MS26_E13_parametros.m del Atlas V0
-const BASE = { a: 140.40, alfa: 0.730, c: 17.24, U: 100, phi: 0.60 };
-BASE.Ue = BASE.phi * BASE.U;
-const H = D => BASE.c + BASE.a * Math.pow(D, -BASE.alfa);
-// kappa se calibra con la reducción del 20,5 % de Bartelds et al. (2023) con D = 10 h
-(function calibrarKappa() {
-  const eL = (D, k) => (BASE.c + BASE.a * Math.pow(D + BASE.Ue, -BASE.alfa)) / (1 - k * BASE.Ue / (D + BASE.Ue));
-  let lo = 0, hi = 0.99;
-  for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; (eL(10, m) / H(10) - 0.795 > 0) ? hi = m : lo = m; }
-  BASE.kappa = (lo + hi) / 2;
-})();
-
-const REGISTRO = {};
-function registrar(mv) { REGISTRO[mv.id] = mv; return mv; }
-
-// Una ronda del lazo con compuerta de ancho s (s = 0 es un escalón). Igual a MS26_E13_mapa.m
-function rondaLazo(e, D, theta, s) {
-  const g = s <= 0 ? (e < theta ? 1 : 0) : 1 / (1 + Math.exp((e - theta) / s));
-  const De = D + BASE.Ue * g;
-  const rho = BASE.Ue * g / De;
-  return BASE.c + BASE.kappa * rho * e + BASE.a * Math.pow(De, -BASE.alfa);
-}
-
-registrar({
-  id: 'v0', semver: '0.1.0', nombre: 'Modelo Semilla (Atlas V0)', fuente: 'propio',
-  ecuaciones: 'e(n+1) = c + κ·ρ(e)·e(n) + a·De(e)^(−α)\nDe = D + φU·g(e),  ρ = φU·g(e)/De\ng(e) = 1/(1 + exp((e − θ)/s))',
-  supuestos: ['Cada ronda reentrena con todo el audio aceptado por la compuerta', 'La fracción κ del error de las pseudoetiquetas pasa al modelo', 'El ancho s es fijo e igual a la incertidumbre al medir el WER'],
-  cambios: 'Versión inicial, la del Reporte V0 y el Atlas V0 (7‑dic‑2026).',
-  usaS: true, lazo: true,
-  paso: (e, q) => rondaLazo(e, q.D, q.theta, q.s)
-});
-registrar({
-  id: 'v1', semver: '1.0.0', nombre: 'TURPIAL‑Core, compuerta con ruido de validación', fuente: 'propio',
-  ecuaciones: 'Igual a v0, con s(e) = √(e·(100 − e)/N)\nN = palabras del conjunto de validación',
-  supuestos: ['El WER medido tiene error de muestreo binomial', 'Con N = 1000 y e = 30 % resulta s = 1,45 pp, cerca del s = 1 de v0'],
-  cambios: 'Cambia una ecuación. El ancho de la compuerta deja de ser un número fijo y depende del WER y del tamaño de la validación. Propuesta para el Atlas v1, por verificar.',
-  usaN: true, lazo: true,
-  paso: (e, q) => rondaLazo(e, q.D, q.theta, Math.sqrt(Math.max(e, 0) * Math.max(100 - e, 0) / q.N))
-});
-registrar({
-  id: 'lit-Shi2021', semver: 'externa', nombre: 'Ley de potencia sin lazo (Shi et al., 2021)', fuente: 'Shi et al. (2021), EACL, tabla 7',
-  ecuaciones: 'e = c + a·D^(−α)', supuestos: ['Sin autoentrenamiento', 'Cada hora transcrita vale lo mismo'],
-  cambios: 'Versión externa para el contraste del módulo M6.', lazo: false,
-  paso: (e, q) => H(q.D)
-});
-
-/* ===================== Utilidades numéricas ===================== */
-function atractor(version, q, e0, ntr = 1500, nk = 40) {
-  let e = e0; const paso = REGISTRO[version].paso;
-  for (let i = 0; i < ntr; i++) e = paso(e, q);
-  const v = []; for (let i = 0; i < nk; i++) { e = paso(e, q); v.push(e); }
-  return v;
-}
-function serie(version, q, e0, n = 40) {
-  const paso = REGISTRO[version].paso, v = [e0]; let e = e0;
-  for (let i = 0; i < n; i++) { e = paso(e, q); v.push(e); }
-  return v;
-}
-function barrido(version, q, Dmin, Dmax, n, ntr, nk) {
-  const D = [], ida = [], vuelta = [], paso = REGISTRO[version].paso;
-  for (let j = 0; j < n; j++) D.push(Dmin * Math.pow(Dmax / Dmin, j / (n - 1)));
-  let e = H(D[0]);
-  for (let j = 0; j < n; j++) { const qq = { ...q, D: D[j] }; for (let i = 0; i < ntr; i++) e = paso(e, qq); const v = []; for (let i = 0; i < nk; i++) { e = paso(e, qq); v.push(e); } ida.push(v); }
-  for (let j = n - 1; j >= 0; j--) { const qq = { ...q, D: D[j] }; for (let i = 0; i < ntr; i++) e = paso(e, qq); const v = []; for (let i = 0; i < nk; i++) { e = paso(e, qq); v.push(e); } vuelta[j] = v; }
-  return { D, ida, vuelta };
-}
-function saltoMayor(D, ramas) {
-  let k = 0, m = -1;
-  for (let j = 0; j < D.length - 1; j++) { const u = ramas[j], w = ramas[j + 1]; const d = Math.abs(w[w.length - 1] - u[u.length - 1]); if (d > m) { m = d; k = j; } }
-  return Math.sqrt(D[k] * D[k + 1]);
-}
-// Folds analíticos de v0 con compuerta suave: curva paramétrica exacta de puntos fijos y F'(e*) = 1
-function foldsAnaliticos(theta, s) {
-  if (s <= 0) return [];
-  const { a, alfa, c, Ue, kappa } = BASE, pts = [];
-  for (let i = 0; i <= 4000; i++) {
-    const z = -14 + 28 * i / 4000, g = 1 / (1 + Math.exp(-z)), e = theta - s * z;
-    if (e <= c) continue;
-    const h = De => e - kappa * Ue * g * e / De - c - a * Math.pow(De, -alfa);
-    let lo = Ue * g + 1e-9, hi = 1e7;
-    if (h(lo) > 0 || h(hi) < 0) continue;
-    for (let k = 0; k < 200; k++) { const m = (lo + hi) / 2; h(m) > 0 ? hi = m : lo = m; }
-    const De = (lo + hi) / 2, D = De - Ue * g;
-    const rho = Ue * g / De, dFdg = kappa * e * Ue * D / (De * De) - alfa * a * Ue * Math.pow(De, -alfa - 1);
-    pts.push({ D, e, dF: kappa * rho + dFdg * (-g * (1 - g) / s) });
-  }
-  const f = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const u = pts[i].dF - 1, w = pts[i + 1].dF - 1;
-    if (u * w < 0) { const t = u / (u - w); const D = pts[i].D + t * (pts[i + 1].D - pts[i].D); const e = pts[i].e + t * (pts[i + 1].e - pts[i].e); if (D >= 3 && D <= 120) f.push({ D, e }); }
-  }
-  return f.sort((p, r) => p.D - r.D);
-}
+/* ===================== M0 · Registro de versiones (p1_modelo/registry.js) ===================== */
+// La Lente no define el modelo: lo lee del registro. Agregar una versión es un archivo en p1_modelo/models/
+const T = window.TURPIAL, REGISTRO = T.REGISTRY;
+const BASE = T.defaults('v0');                        // parámetros comunes calibrados, fuente única
+const H = D => T.H(D, BASE);                          // ley de potencia sin lazo
+const pasoDe = id => { const p = T.defaults(id); return (e, q) => REGISTRO[id].f(e, q, p); };
+const { atractor, serie, barrido, saltoMayor, clasificar } = T;
 
 /* ===================== Gráficas SVG sin librerías ===================== */
 const NS = 'http://www.w3.org/2000/svg';
@@ -529,8 +443,8 @@ function colocarAve(x, y, salto = true, espejo = false) {
 
 /* ===================== Estado y controles ===================== */
 const $ = id => document.getElementById(id);
-const NOMINAL = { D: 10, theta: 37, s: 1, N: 1000 };
-const estado = { version: 'v0', comp: 'lit-Shi2021', ...NOMINAL };
+const NOMINAL = T.controles();
+const estado = { version: 'v0', comp: 'v1', ...NOMINAL };
 const Dde = v => 3 * Math.pow(40, v / 1000), vDe = D => Math.round(1000 * Math.log(D / 3) / Math.log(40));
 const fmt = (x, d = 1) => isFinite(x) ? x.toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
 
@@ -558,17 +472,6 @@ document.querySelectorAll('[data-esc]').forEach(b => b.addEventListener('click',
 $('bRestaurar').addEventListener('click', () => { Object.assign(estado, NOMINAL); aControles(); dibujar(); });
 
 /* ===================== Lectura para quien decide ===================== */
-function clasificar(version, q) {
-  const p = atractor(version, q, H(q.D)), o = atractor(version, q, BASE.c + 1);
-  const min = Math.min(...p), max = Math.max(...p);
-  const fp = p[p.length - 1], fo = o[o.length - 1], h = H(q.D), r = { fp, fo, h, min, max };
-  if (!REGISTRO[version].lazo) return { ...r, tipo: 'sinlazo' };
-  if (max - min > 0.05) return { ...r, tipo: 'oscila' };
-  if (Math.abs(fp - fo) > 0.5) return { ...r, tipo: 'biestable' };
-  if (fp < h - 0.3) return { ...r, tipo: 'ayuda' };
-  if (fp > h + 0.3) return { ...r, tipo: 'contamina' };
-  return { ...r, tipo: 'apagado' };
-}
 const ICONO = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const REGIMEN = {
   ayuda:     { t: 'El lazo ayuda',           c: 'estable',     i: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>' },
@@ -641,12 +544,9 @@ function dibujar() {
   const q = { D: estado.D, theta: estado.theta, s: estado.s, N: estado.N };
   const mv = REGISTRO[estado.version];
   $('oD').textContent = fmt(q.D) + ' h'; $('oT').textContent = fmt(q.theta) + ' %'; $('oS').textContent = fmt(q.s, 2) + ' pp'; $('oN').textContent = q.N.toLocaleString('es-CO');
-  $('ctrlS').hidden = !mv.usaS; $('ctrlN').hidden = !mv.usaN;
-  $('insVersion').textContent = estado.version === 'lit-Shi2021' ? 'Versión externa · Shi 2021' : `TURPIAL‑Core v${mv.semver}`;
-  const iv = $('insVerif');   // la verificación ×2 se corrió sobre v0; las demás versiones no la heredan
-  if (estado.version === 'v0') { iv.innerHTML = VERIF && VERIF.pasa ? ICONO('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'Verificado ×2' : 'Verificación pendiente'; iv.className = 'insignia' + (VERIF && VERIF.pasa ? ' ok' : ''); }
-  else if (estado.version === 'v1') { iv.textContent = 'v1 por verificar en el Atlas'; iv.className = 'insignia aviso'; }
-  else { iv.textContent = 'Versión de la literatura'; iv.className = 'insignia'; }
+  $('ctrlS').hidden = !mv.controles.includes('s'); $('ctrlN').hidden = !mv.controles.includes('N');
+  $('insVersion').textContent = mv.tipo === 'externa' ? `Versión externa · ${estado.version}` : `TURPIAL‑Core v${mv.semver}`;
+  pintarInsigniaVerif();
   pintarControles();
 
   const r = clasificar(estado.version, q);
@@ -654,7 +554,7 @@ function dibujar() {
 
   // M3 · datos de la serie y del mapa de retorno
   const sp = serie(estado.version, q, H(q.D)), so = serie(estado.version, q, BASE.c + 1);
-  const ee = [], ff = [], paso = mv.paso; for (let i = 0; i <= 300; i++) { const e = 17.5 + i * (80 - 17.5) / 300; ee.push(e); ff.push(paso(e, q)); }
+  const ee = [], ff = [], paso = pasoDe(estado.version); for (let i = 0; i <= 300; i++) { const e = 17.5 + i * (80 - 17.5) / 300; ee.push(e); ff.push(paso(e, q)); }
   ESC = { q, r, sp, so, ee, ff, ymax: Math.max(60, Math.ceil(Math.max(...sp, ...so, q.theta) / 10) * 10) };
   dibujarSerie(); dibujarRetorno();
 
@@ -669,7 +569,7 @@ function dibujar() {
     series.unshift({ x: bc.D, y: bc.ida.map(v => v[v.length - 1]), color: 'var(--marca-secundario)', w: 2.2, dash: '8 6' });
     $('leyComp').innerHTML = `<i style="border-color:var(--marca-secundario);border-top-style:dashed"></i>comparación · ${estado.comp}`;
   } else $('leyComp').textContent = '';
-  const folds = (estado.version === 'v0') ? foldsAnaliticos(q.theta, q.s) : [];
+  const folds = T.foldsAnaliticos(estado.version, q);
   const bandas = folds.length === 2 ? [{ x0: folds[0].D, x1: folds[1].D, color: 'var(--bifurcacion)' }] : [];
   const g3 = grafica($('gBif'), { xlog: true, xlim: [3, 120], ylim: [15, 85], xticks: [3, 5, 10, 20, 50, 100], yticks: [20, 30, 40, 50, 60, 70, 80], xlabel: 'D · horas transcritas por personas (escala logarítmica)', ylabel: 'WER al que llega el lazo (%)',
     bandas, vlines: [...folds.map(f => ({ x: f.D, color: 'var(--c1s)', w: 1.8 })), { x: q.D, color: 'var(--marca-secundario)', w: 1.6, dash: '4 5' }], series });
@@ -693,34 +593,41 @@ function dibujar() {
 }
 
 /* ===================== M7 · Métricas y S3* · Verificación ===================== */
-let VERIF = null;
-function verificar() {
-  const q = { theta: 37, s: 1, N: 1000 };
-  const an = foldsAnaliticos(37, 1);
-  const b = barrido('v0', q, 5, 25, 1500, 1500, 10);
-  const ida = saltoMayor(b.D, b.ida), vuelta = saltoMayor(b.D, b.vuelta);
-  const b2 = barrido('v0', q, 5, 25, 1500, 3000, 10);   // contra artefactos: el doble de transitorio
-  const ida2 = saltoMayor(b2.D, b2.ida), vuelta2 = saltoMayor(b2.D, b2.vuelta);
+let VERIF = {};
+// Verificación ×2: fold analítico (F = e y F' = 1) frente al salto numérico del barrido de ida y vuelta
+function verificarVersion(id) {
+  const q = { ...NOMINAL }, an = T.foldsAnaliticos(id, q);
+  if (an.length < 2) return { id, pasa: false, filas: [] };
+  const b = barrido(id, q, 5, 25, 1500, 1500, 10), ida = saltoMayor(b.D, b.ida), vuelta = saltoMayor(b.D, b.vuelta);
+  const b2 = barrido(id, q, 5, 25, 1500, 3000, 10), ida2 = saltoMayor(b2.D, b2.ida), vuelta2 = saltoMayor(b2.D, b2.vuelta);
   const res = (n, a, m, d) => ({ n, a, m, err: Math.abs(m - a) / a * 100, d });
-  VERIF = { filas: [
-    res('Fold superior, v0, θ = 37 %, s = 1 pp', an.length > 1 ? an[1].D : NaN, ida, 'salto de ida'),
-    res('Fold inferior, v0, θ = 37 %, s = 1 pp', an.length ? an[0].D : NaN, vuelta, 'salto de vuelta')],
+  const v = { id, filas: [res(`Fold superior, ${id}`, an[1].D, ida, 'salto de ida'), res(`Fold inferior, ${id}`, an[0].D, vuelta, 'salto de vuelta')],
     artefacto: Math.abs(ida2 - ida) < 0.02 && Math.abs(vuelta2 - vuelta) < 0.02, ida2, vuelta2 };
-  VERIF.pasa = VERIF.filas.every(f => f.err < 1) && VERIF.artefacto;
-  const fil = VERIF.filas.map(f => `<tr><td>${f.n}</td><td class="num">${fmt(f.a, 3)} h</td><td class="num">${fmt(f.m, 3)} h <span class="nota">(${f.d})</span></td><td class="num">${fmt(f.err, 2)} %</td><td class="${f.err < 1 ? 'pasa' : 'falla'}">${f.err < 1 ? 'PASA' : 'FALLA'}</td></tr>`).join('');
-  $('tVerif').innerHTML = `<tr><th>Prueba</th><th>Analítico</th><th>Numérico</th><th>Error</th><th></th></tr>${fil}
-    <tr><td>Contra artefactos, el doble de transitorio (3000 rondas)</td><td colspan="2" class="num">ida ${fmt(VERIF.ida2, 3)} h · vuelta ${fmt(VERIF.vuelta2, 3)} h</td><td>sin cambio</td><td class="${VERIF.artefacto ? 'pasa' : 'falla'}">${VERIF.artefacto ? 'PASA' : 'FALLA'}</td></tr>
-    <tr><td>Referencia MATLAB del Atlas V0</td><td class="num">11,894 · 9,121 h</td><td class="num">11,882 · 9,118 h</td><td colspan="2" class="nota">MS26_E13_verificacion.txt</td></tr>`;
-  const ins = $('insVerif');
-  ins.innerHTML = VERIF.pasa ? ICONO('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'Verificado ×2' : 'Verificación pendiente'; ins.className = 'insignia' + (VERIF.pasa ? ' ok' : '');
-  $('estVerif').textContent = VERIF.pasa ? 'pasa' : 'falla'; $('estVerif').className = 'estado ' + (VERIF.pasa ? 'verde' : 'ambar');
+  v.pasa = v.filas.every(f => f.err < 1) && v.artefacto;
+  return v;
+}
+function pintarInsigniaVerif() {
+  const iv = $('insVerif'), v = VERIF[estado.version], mv = REGISTRO[estado.version];
+  if (mv.tipo === 'externa') { iv.textContent = 'Versión de la literatura'; iv.className = 'insignia'; return; }
+  iv.innerHTML = v && v.pasa ? ICONO('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'Verificado ×2' : 'Verificación pendiente';
+  iv.className = 'insignia' + (v && v.pasa ? ' ok' : ' aviso');
+}
+function verificar() {
+  for (const id of T.opciones()) if (REGISTRO[id].dfde) VERIF[id] = verificarVersion(id);
+  const lista = Object.values(VERIF), pasa = lista.length > 0 && lista.every(v => v.pasa);
+  const fil = lista.map(v => v.filas.map(f => `<tr><td>${f.n}</td><td class="num">${fmt(f.a, 3)} h</td><td class="num">${fmt(f.m, 3)} h <span class="nota">(${f.d})</span></td><td class="num">${fmt(f.err, 2)} %</td><td class="${f.err < 1 ? 'pasa' : 'falla'}">${f.err < 1 ? 'PASA' : 'FALLA'}</td></tr>`).join('')
+    + `<tr><td>Contra artefactos, ${v.id} con el doble de transitorio (3000 rondas)</td><td colspan="2" class="num">ida ${fmt(v.ida2, 3)} h · vuelta ${fmt(v.vuelta2, 3)} h</td><td>sin cambio</td><td class="${v.artefacto ? 'pasa' : 'falla'}">${v.artefacto ? 'PASA' : 'FALLA'}</td></tr>`).join('');
+  $('tVerif').innerHTML = `<tr><th>Prueba (θ = 37 %, s = 1 pp, N = 1000)</th><th>Analítico</th><th>Numérico</th><th>Error</th><th></th></tr>${fil}
+    <tr><td>Referencia MATLAB del Atlas V0, v0</td><td class="num">11,894 · 9,121 h</td><td class="num">11,882 · 9,118 h</td><td colspan="2" class="nota">MS26_E13_verificacion.txt</td></tr>`;
+  $('estVerif').textContent = pasa ? 'pasa' : 'falla'; $('estVerif').className = 'estado ' + (pasa ? 'verde' : 'ambar');
+  pintarInsigniaVerif();
 }
 function metricas(q, r) {
   // 20 barridos completos seguidos: un solo barrido dura menos que la resolución del reloj del navegador
   const t0 = performance.now(); for (let i = 0; i < 20; i++) barrido(estado.version, q, 3, 120, 300, 400, 10); const med = (performance.now() - t0) / 20;
   let iguales = 0, total = 0;
   for (const dt of [-1, 0, 1]) for (const fs of [0.5, 1, 2]) { total++; if (clasificar(estado.version, { ...q, theta: q.theta + dt, s: q.s * fs, N: q.N / fs }).tipo === r.tipo) iguales++; }
-  const errV = VERIF ? Math.max(...VERIF.filas.map(f => f.err)) : NaN;
+  const vv = VERIF[estado.version], errV = vv && vv.filas.length ? Math.max(...vv.filas.map(f => f.err)) : NaN;
   $('tMetricas').innerHTML = `<tr><th>Métrica</th><th>Valor</th></tr>
     <tr><td>Error de la verificación ×2, el mayor</td><td class="num">${fmt(errV, 2)} %</td></tr>
     <tr><td>Tiempo de cómputo por barrido completo, promedio de 20</td><td class="num">${med < 0.05 ? 'menos de 0,1' : fmt(med, 1)} ms</td></tr>
@@ -774,7 +681,7 @@ function simularRondas() {
 // Ida y vuelta por las horas sin reiniciar el modelo: el rastro muestra la histéresis
 function recorrer() {
   if (sim.modo) { detener(); return; }
-  const { q, g3 } = ESC, paso = REGISTRO[estado.version].paso, N = 240;
+  const { q, g3 } = ESC, paso = pasoDe(estado.version), N = 240;
   const Ds = []; for (let j = 0; j < N; j++) Ds.push(3 * Math.pow(40, j / (N - 1)));
   const ruta = [...Ds, ...Ds.slice().reverse()];
   const capa = el('g', { style: 'pointer-events:none' }, $('gBif'));
