@@ -1,0 +1,38 @@
+{
+ "tipo": "Entrevista simulada con IA (prompt P-DB-12 de la guía del taller P3). No es la persona real: todo lo marcado [supuesto] se verifica con la coordinación del equipo de documentación y la autoridad comunitaria.",
+ "fecha": "2026-12-13",
+ "rol_simulado": "Coordinación del equipo de documentación lingüística ikun, que propone y lleva la decisión a la autoridad comunitaria [supuesto]",
+ "escenarios": [
+  {
+   "id": "A",
+   "D_h": 10,
+   "decision": "No encender todavía; transcribir 2 h más hasta llegar a 12 h; averiguar si existe un modelo de arranque mejor y si la comunidad lo permite; compuerta en 37 %",
+   "confianza": 3
+  },
+  {
+   "id": "B",
+   "D_h": 12,
+   "decision": "Encender el autoentrenamiento con compuerta en 37 %, con revisión semanal de una muestra por un hablante y sin parar la transcripción manual; planear apagarlo cerca de 26 h",
+   "confianza": 4
+  },
+  {
+   "id": "C",
+   "D_h": 30,
+   "decision": "No encender (apagar si venía encendido); no cambiar la compuerta sin ver el caso más exigente; pasar al equipo a corregir borradores del reconocedor si resulta más rápido [supuesto]",
+   "confianza": 4
+  }
+ ],
+ "confianza_media": 3.7,
+ "falta_para_decidir": [
+  "Semáforo por escenario con la zona gris entre las recomendaciones de v0 y v1 marcada",
+  "Margen de error de cada WER medido con 1000 palabras de validación",
+  "Qué es el modelo de arranque mejor, de dónde sale y si la comunidad lo permite",
+  "Horas transcritas convertidas a semanas y costo del equipo",
+  "Cuánto audio entra por la compuerta en cada vuelta y una muestra revisada por un hablante",
+  "Resultados con compuertas más exigentes, sobre todo con 30 h",
+  "Presentar lit-Gu2023 como referencia fuera de dominio y no en el tablero principal"
+ ],
+ "hallazgo": "Con el criterio anterior (bajar 0,3 pp) v1 recomendaba encender desde 9,8 h aunque con 10 h el lazo solo baja 0,4 pp. Se cambió el criterio de despegue a una baja de al menos 2 pp, mayor que el error de medir el WER con 1000 palabras; con él la recomendación coincide con el fold superior verificado ×2.",
+ "decisiones_distintas": "v0 y v1 solo se separan en el escenario A. En B y C coinciden. lit-Gu2023 llevaría a otra decisión en los tres porque no modela el lazo y dice que el 35 % no se alcanza ni con 120 h.",
+ "tiempo_para_decidir_min": 30
+}

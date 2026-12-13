@@ -185,10 +185,14 @@ select{width:100%;min-height:44px;padding:8px 36px 8px 14px;border-radius:var(--
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .panel:focus-visible{outline:3px solid var(--marca-acento);outline-offset:2px}
 .m6-cols{display:grid;grid-template-columns:1.1fr 1fr;gap:12px 28px}
+.m7-cols{display:grid;grid-template-columns:1.6fr 1fr;gap:12px 28px;align-items:start}
+#gRadar{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
+.celda-s{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.celda-s i{width:10px;height:10px;border-radius:50%;background:var(--tono);flex:none}
 .cita{font-size:13.5px;line-height:1.45;margin:4px 0 8px}
 .cita a{color:var(--c1s);word-break:break-all}
 table.equiv td,table.equiv th{font-size:13px;vertical-align:top}
-@media (max-width:900px){.m6-cols{grid-template-columns:1fr}}
+@media (max-width:900px){.m6-cols,.m7-cols{grid-template-columns:1fr}}
 .pila > section:last-child{flex:1}
 #fichaVersion{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
 .m5-sel{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;max-width:760px}
@@ -375,8 +379,17 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
   </section>
   <!-- M7 · Métricas -->
   <section class="superficie tarjeta panel" id="m7" role="tabpanel" aria-labelledby="tab-m7" tabindex="0" hidden>
-    <h2>Métricas de desempeño <span class="mod">M7</span> <span class="estado ambar">en parte</span></h2>
-    <table id="tMetricas"></table>
+    <h2>Métricas de desempeño <span class="mod">M7</span> <span class="estado ambar" id="estM7">…</span></h2>
+    <div class="m7-cols">
+      <div><table id="tMetricas"></table><p class="nota" id="m7Equipo"></p></div>
+      <div><svg id="gRadar" viewBox="0 0 360 330" role="img" aria-label="Radar de desempeño"></svg>
+        <div class="leyenda" id="leyRadar"></div><p class="nota">Cada eje va de 0 (malo) a 1 (bueno). Error y tiempo se invierten con su umbral; robustez es R; utilidad es la confianza de quien decide sobre 5.</p></div>
+    </div>
+    <h3>Utilidad · ¿cambia la decisión?</h3>
+    <table id="tUtilidad"></table>
+    <p class="nota" id="m7Utilidad"></p>
+    <h3>Robustez · ¿cuándo se rompe?</h3>
+    <p id="m7Robustez" style="margin:0"></p>
   </section>
   <!-- M8 · Roadmap TRL -->
   <section class="superficie tarjeta panel" id="m8" role="tabpanel" aria-labelledby="tab-m8" tabindex="0" hidden>
@@ -426,6 +439,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
 <script src="modules/m5_versiones.js"></script>
 <script src="../p1_modelo/models/lit_Gu2023.js"></script>
 <script src="modules/m6_literatura.js"></script>
+<script src="modules/m7_metricas.js"></script>
 <script>
 'use strict';
 const MOVIMIENTO = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -559,7 +573,7 @@ function pintarHeroe(r, q) {
 
 /* ===================== Dibujo ===================== */
 function rango(a, b, p) { const r = []; for (let x = a; x <= b + 1e-9; x += p) r.push(x); return r; }
-let ESC = null, tMet = 0;
+let ESC = null;
 function dibujarSerie(k = 40) {
   const { q, sp, so, ymax } = ESC, n = [...Array(k + 1).keys()];
   const g1 = grafica($('gSerie'), { xlim: [0, 40], ylim: [15, ymax], xticks: [0, 10, 20, 30, 40], yticks: rango(20, ymax, 10), xlabel: 'ronda de autoentrenamiento', ylabel: 'WER (%)',
@@ -647,23 +661,12 @@ function dibujar() {
     const c = id === estado.version ? r : clasificar(id, q), R = REGIMEN[c.tipo], dif = c.fp - c.h;
     return `<tr class="${id === estado.version ? 'actual' : ''}"><td>${id}${id === estado.version ? ' · elegida' : ''}</td><td class="num">${fmt(c.fp)} %</td><td class="num">${fmt(c.fo)} %</td><td class="num">${Math.abs(dif) < 0.05 ? '0,0' : (dif < 0 ? '−' : '+') + fmt(Math.abs(dif))} pp</td><td><span class="punto" style="--tono:${TONO[R.c]}"></span>${R.t}</td></tr>`;
   }).join('');
-  clearTimeout(tMet); tMet = setTimeout(() => metricas(q, r), 200);
 }
 
 /* ===================== M7 · Métricas y S3* · Verificación ===================== */
 let VERIF = {};
-// Verificación ×2: fold analítico (F = e y F' = 1) frente al salto numérico del barrido de ida y vuelta
-function verificarVersion(id) {
-  const q = { ...NOMINAL }, an = T.foldsAnaliticos(id, q);
-  if (an.length < 2) return { id, pasa: false, filas: [] };
-  const b = barrido(id, q, 5, 25, 1500, 1500, 10), ida = saltoMayor(b.D, b.ida), vuelta = saltoMayor(b.D, b.vuelta);
-  const b2 = barrido(id, q, 5, 25, 1500, 3000, 10), ida2 = saltoMayor(b2.D, b2.ida), vuelta2 = saltoMayor(b2.D, b2.vuelta);
-  const res = (n, a, m, d) => ({ n, a, m, err: Math.abs(m - a) / a * 100, d });
-  const v = { id, filas: [res(`Fold superior, ${id}`, an[1].D, ida, 'salto de ida'), res(`Fold inferior, ${id}`, an[0].D, vuelta, 'salto de vuelta')],
-    artefacto: Math.abs(ida2 - ida) < 0.02 && Math.abs(vuelta2 - vuelta) < 0.02, ida2, vuelta2 };
-  v.pasa = v.filas.every(f => f.err < 1) && v.artefacto;
-  return v;
-}
+// Verificación ×2: la misma función de M7 que usan scripts/calcular_metricas.js y las pruebas
+const verificarVersion = id => T.M7.verificacionX2(id, { ...NOMINAL });
 function pintarInsigniaVerif() {
   const iv = $('insVerif'), v = VERIF[estado.version], mv = REGISTRO[estado.version];
   if (mv.tipo === 'externa') { iv.textContent = 'Versión de la literatura'; iv.className = 'insignia'; return; }
@@ -673,25 +676,12 @@ function pintarInsigniaVerif() {
 function verificar() {
   for (const id of T.opciones()) if (REGISTRO[id].dfde) VERIF[id] = verificarVersion(id);
   const lista = Object.values(VERIF), pasa = lista.length > 0 && lista.every(v => v.pasa);
-  const fil = lista.map(v => v.filas.map(f => `<tr><td>${f.n}</td><td class="num">${fmt(f.a, 3)} h</td><td class="num">${fmt(f.m, 3)} h <span class="nota">(${f.d})</span></td><td class="num">${fmt(f.err, 2)} %</td><td class="${f.err < 1 ? 'pasa' : 'falla'}">${f.err < 1 ? 'PASA' : 'FALLA'}</td></tr>`).join('')
+  const fil = lista.map(v => v.filas.map(f => `<tr><td>${f.n}</td><td class="num">${fmt(f.a, 3)} h</td><td class="num">${fmt(f.m, 3)} h <span class="nota">(${f.d})</span></td><td class="num">${fmt(100 * f.err, 2)} %</td><td class="${f.err < 0.01 ? 'pasa' : 'falla'}">${f.err < 0.01 ? 'PASA' : 'FALLA'}</td></tr>`).join('')
     + `<tr><td>Contra artefactos, ${v.id} con el doble de transitorio (3000 rondas)</td><td colspan="2" class="num">ida ${fmt(v.ida2, 3)} h · vuelta ${fmt(v.vuelta2, 3)} h</td><td>sin cambio</td><td class="${v.artefacto ? 'pasa' : 'falla'}">${v.artefacto ? 'PASA' : 'FALLA'}</td></tr>`).join('');
   $('tVerif').innerHTML = `<tr><th>Prueba (θ = 37 %, s = 1 pp, N = 1000)</th><th>Analítico</th><th>Numérico</th><th>Error</th><th></th></tr>${fil}
     <tr><td>Referencia MATLAB del Atlas V0, v0</td><td class="num">11,894 · 9,121 h</td><td class="num">11,882 · 9,118 h</td><td colspan="2" class="nota">MS26_E13_verificacion.txt</td></tr>`;
   $('estVerif').textContent = pasa ? 'pasa' : 'falla'; $('estVerif').className = 'estado ' + (pasa ? 'verde' : 'ambar');
   pintarInsigniaVerif();
-}
-function metricas(q, r) {
-  // 20 barridos completos seguidos: un solo barrido dura menos que la resolución del reloj del navegador
-  const t0 = performance.now(); for (let i = 0; i < 20; i++) barrido(estado.version, q, 3, 120, 300, 400, 10); const med = (performance.now() - t0) / 20;
-  let iguales = 0, total = 0;
-  for (const dt of [-1, 0, 1]) for (const fs of [0.5, 1, 2]) { total++; if (clasificar(estado.version, { ...q, theta: q.theta + dt, s: q.s * fs, N: q.N / fs }).tipo === r.tipo) iguales++; }
-  const vv = VERIF[estado.version], errV = vv && vv.filas.length ? Math.max(...vv.filas.map(f => f.err)) : NaN;
-  $('tMetricas').innerHTML = `<tr><th>Métrica</th><th>Valor</th></tr>
-    <tr><td>Error de la verificación ×2, el mayor</td><td class="num">${fmt(errV, 2)} %</td></tr>
-    <tr><td>Tiempo de cómputo por barrido completo, promedio de 20</td><td class="num">${med < 0.05 ? 'menos de 0,1' : fmt(med, 1)} ms</td></tr>
-    <tr><td>Robustez, la lectura no cambia con θ ± 1 pp y ancho entre ×0,5 y ×2</td><td class="num">${iguales} de ${total}</td></tr>
-    <tr><td>Utilidad, diferencia frente a la ley de potencia sola</td><td class="num">${fmt(Math.abs(r.fp - r.h) < 0.05 ? 0 : r.fp - r.h)} pp</td></tr>
-    <tr><td colspan="2" class="nota">Pendiente para el 17‑dic. Robustez sobre todo el plano (D, θ) y utilidad medida como cambio en la decisión recomendada.</td></tr>`;
 }
 
 $('tParams').innerHTML = [
@@ -1010,10 +1000,58 @@ function pintarM6() {
   }
   $('bVerM5').addEventListener('click', () => { estado.version = 'v1'; estado.comp = id; aControles(); dibujar(); TABS.activar('m5'); });
 }
+/* ===================== M7 · Métricas (leídas de data/metricas.json, escrito por scripts/calcular_metricas.js) ===================== */
+const PEOR = l => l.includes('rojo') ? 'rojo' : l.includes('ambar') ? 'ambar' : 'verde';
+const TONO_S = { verde: 'var(--estable)', ambar: 'var(--alerta)', rojo: 'var(--inestable)' }, TXT_S = { verde: 'verde', ambar: 'ámbar', rojo: 'rojo' };
+const celda = (txt, s) => `<span class="celda-s"><i style="--tono:${TONO_S[s]}" aria-hidden="true"></i>${txt}<span class="sr-only"> (${TXT_S[s]})</span></span>`;
+function pintarM7() {
+  const M = DATOS.metricas;
+  if (!M) { $('tMetricas').innerHTML = '<tr><td>Por calcular: falta data/metricas.json (node scripts/calcular_metricas.js)</td></tr>'; semaforo('M7', 'ambar', 'sin metricas.json'); return; }
+  const ids = Object.keys(M.versiones).sort((a, b) => (REGISTRO[a].tipo === 'externa') - (REGISTRO[b].tipo === 'externa') || a.localeCompare(b));
+  const V = M.versiones, pc = 'por calcular';
+  const fila = (nombre, def, umbral, k, txt, script) => `<tr><td><b>${nombre}</b><div class="nota" style="margin:2px 0 0">${def}</div></td><td class="num nowrap">${umbral}</td>${ids.map(id => `<td class="num">${celda(txt(V[id]), V[id].semaforos[k])}</td>`).join('')}<td class="nota">${script}</td></tr>`;
+  $('tMetricas').innerHTML = `<tr><th>Métrica</th><th>Umbral</th>${ids.map(id => `<th>${id}</th>`).join('')}<th>Script</th></tr>`
+    + fila('Error', '¿Cuánto se equivoca? Fold numérico frente al analítico; en lit, reproducción de la curva publicada', '< 1 %', 'error', v => v.error.valor === null ? pc : fmt(100 * v.error.valor, 3) + ' %', 'test_verificacion_x2 · test_m6')
+    + fila('Tiempo', '¿Cuánto tarda? Mediana y p95 de 20 corridas del cálculo al mover un control', 't50 < 1 s', 'tiempo', v => v.tiempo.t50_s === null ? pc : `${fmt(1000 * v.tiempo.t50_s, 1)} · ${fmt(1000 * v.tiempo.t95_s, 1)} ms`, 'calcular_metricas')
+    + fila('Robustez', '¿Cuándo se rompe? Fracción de casos en que se sostiene la conclusión', 'R ≥ 0,9', 'robustez', v => v.robustez.R === null ? 'no aplica' : `R = ${fmt(v.robustez.R, 2)}`, 'test_artefactos')
+    + fila('Utilidad', '¿Para qué sirve? Cambio de decisión y horas de más si se decide con otra versión', 'en horas', 'utilidad', v => v.utilidad.frente_a_sin_lazo ? `${fmt(v.utilidad.frente_a_sin_lazo.arrepentimiento_h, 1)} h` : 'sin lazo', 'calcular_metricas');
+  $('m7Equipo').textContent = `Calculado el ${M.fecha} con ${M.equipo}, por ${M.script}. Punto de operación D = ${fmt(M.punto_operacion.D)} h, θ = ${fmt(M.punto_operacion.theta)} %, s = ${fmt(M.punto_operacion.s)} pp, N = ${M.punto_operacion.N}.`;
+  // Radar
+  const ejes = ['error', 'tiempo', 'robustez', 'utilidad'], NOMBRE = { error: 'Error', tiempo: 'Tiempo', robustez: 'Robustez', utilidad: 'Utilidad' };
+  const svg = $('gRadar'), cx = 180, cy = 165, R = 118; svg.textContent = '';
+  const pt = (k, v) => { const a = -Math.PI / 2 + k * Math.PI / 2; return [cx + R * v * Math.cos(a), cy + R * v * Math.sin(a)]; };
+  for (const s of [0.25, 0.5, 0.75, 1]) el('polygon', { points: ejes.map((_, k) => pt(k, s).join(',')).join(' '), style: 'fill:none;stroke:var(--rejilla);stroke-width:1.2' }, svg);
+  ejes.forEach((e, k) => { const [x, y] = pt(k, 1); el('line', { x1: cx, y1: cy, x2: x, y2: y, style: 'stroke:var(--rejilla)' }, svg); const [lx, ly] = pt(k, 1.2); el('text', { x: lx, y: ly + 5, 'text-anchor': 'middle', style: 'font-family:var(--fuente-ui);font-size:14px;font-weight:650;fill:var(--marca-primario)' }, svg).textContent = NOMBRE[e]; });
+  const ESTILO = { v0: ['var(--texto-tenue)', 'none'], v1: ['var(--c1s)', 'none'] }, faltan = [];
+  ids.forEach(id => {
+    const rd = V[id].radar, [col, dash] = ESTILO[id] || ['var(--c1n)', '7 5'];
+    const pts = ejes.map((e, k) => rd[e] === null ? null : pt(k, Math.max(0, rd[e]))), ok = pts.filter(Boolean);
+    ejes.forEach((e, k) => { if (rd[e] === null) faltan.push(`${NOMBRE[e].toLowerCase()} de ${id}`); });
+    if (ok.length >= 2) el('polygon', { points: ok.map(p => p.join(',')).join(' '), style: `fill:${col};fill-opacity:.10;stroke:${col};stroke-width:2.4;stroke-dasharray:${dash};stroke-linejoin:round` }, svg);
+    ok.forEach(p => el('circle', { cx: p[0], cy: p[1], r: 3.5, style: `fill:${col}` }, svg));
+  });
+  $('leyRadar').innerHTML = ids.map(id => { const [col, dash] = ESTILO[id] || ['var(--c1n)', '7 5']; return `<span><i style="border-color:${col};border-top-style:${dash === 'none' ? 'solid' : 'dashed'}"></i>${id}</span>`; }).join('') + (faltan.length ? `<span style="color:var(--alerta)">por calcular: ${faltan.join(', ')}</span>` : '');
+  svg.setAttribute('aria-label', 'Radar de desempeño. ' + ids.map(id => `${id}: ` + ejes.map(e => `${NOMBRE[e]} ${V[id].radar[e] === null ? 'por calcular' : fmt(V[id].radar[e], 2)}`).join(', ')).join('. '));
+  // Utilidad
+  const sl = V.v0 && V.v0.utilidad.frente_a_sin_lazo ? V.v0.utilidad.frente_a_sin_lazo.horas_sin_lazo : null, d = id => V[id].utilidad.decision, h = x => x === null ? '—' : fmt(x, 1) + ' h';
+  $('tUtilidad').innerHTML = `<tr><th>Recomendación</th><th>sin lazo</th>${ids.map(id => `<th>${id}</th>`).join('')}</tr>
+    <tr><td>Encender el autoentrenamiento desde</td><td class="num">—</td>${ids.map(id => `<td class="num">${h(d(id).D_encender)}</td>`).join('')}</tr>
+    <tr><td>Apagarlo desde (empieza a contaminar)</td><td class="num">—</td>${ids.map(id => `<td class="num">${h(d(id).D_apagar)}</td>`).join('')}</tr>
+    <tr><td>Horas transcritas para llegar al ${M.meta_wer_supuesto} % de WER</td><td class="num">${h(sl)}</td>${ids.map(id => `<td class="num">${d(id).horas_meta === null ? 'no llega en 120 h' : h(d(id).horas_meta)}</td>`).join('')}</tr>`;
+  const u0 = V.v0.utilidad, u1 = V.v1.utilidad;
+  $('m7Utilidad').textContent = `La decisión cambia entre versiones. v0 recomienda encender desde ${h(u0.decision.D_encender)} y v1 desde ${h(u1.decision.D_encender)}: decidir con la versión equivocada cuesta ${h(u1.frente_a_otra_version.arrepentimiento_h)} transcritas. Frente a no usar el lazo, v1 llega a la meta con ${h(u1.frente_a_sin_lazo.arrepentimiento_h)} menos (${h(u1.frente_a_sin_lazo.horas_con_version)} frente a ${h(sl)}). ${u1.frente_a_literatura ? u1.frente_a_literatura.nota + '.' : ''} La meta del ${M.meta_wer_supuesto} % es un supuesto que se acuerda con la comunidad. Confianza de quien decide: ${u1.confianza === null ? 'por calcular (falta la entrevista P‑DB‑12)' : fmt(u1.confianza, 1) + ' de 5, en una entrevista simulada con IA que se verifica con la persona real'}.`;
+  // Robustez
+  const rb = V.v1.robustez, rb0 = V.v0.robustez, f = rb.familias;
+  const SIM = { a: 'a', alfa: 'α', c: 'c', U: 'U', phi: 'φ', kappa: 'κ' }, causas = Object.entries(rb.sensibilidad || {}).filter(([k, x]) => x.fallas !== null && Math.abs(x.fallas - x.pasan) >= 0.15).map(([k, x]) => `${SIM[k] || k} ${x.fallas < x.pasan ? 'bajo' : 'alto'}`);
+  $('m7Robustez').textContent = `Conclusión que se pone a prueba: ${rb.conclusion.toLowerCase()}, con una baja de al menos ${M.umbrales.ayuda_pp} pp (más que el error de medir el WER). En v1 se sostiene en ${f['numérico'].ok} de ${f['numérico'].total} casos de artefactos numéricos (el umbral se mueve ${fmt(100 * rb.desviacion_numerica_rel, 2)} %), en ${f['ida y vuelta'].ok} de ${f['ida y vuelta'].total} barrido de ida y vuelta y en ${f['parámetros ±20 %'].ok} de ${f['parámetros ±20 %'].total} combinaciones de parámetros ±20 %: R = ${fmt(rb.R, 2)} (v0: ${fmt(rb0.R, 2)}). El cálculo es robusto; lo frágil es la calibración. Los casos que fallan son aquellos en que el lazo casi no ayuda, y se concentran en ${causas.join(', ')}. Cuando sí despega, el umbral queda entre ${h(rb.D_enc_lhs_h.p5)} y ${h(rb.D_enc_lhs_h.p95)} (percentiles 5 y 95), y la histéresis aparece en el ${fmt(100 * rb.histeresis_lhs, 0)} % de los casos. Por eso el siguiente hito es calibrar α, c y κ con datos del ikun.`;
+  const peor = PEOR(['v0', 'v1'].flatMap(id => Object.values(V[id].semaforos)));
+  const sR = V.v1.semaforos.robustez, sU = V.v1.semaforos.utilidad;
+  $('estM7').textContent = `error y tiempo en verde · robustez en ${TXT_S[sR]} · utilidad en ${TXT_S[sU]}`; $('estM7').className = 'estado ' + (peor === 'verde' ? 'verde' : 'ambar');
+  semaforo('M7', peor, `error y tiempo ${TXT_S[PEOR([V.v0.semaforos.error, V.v0.semaforos.tiempo])]}, robustez R = ${fmt(rb.R, 2)}`);
+}
 function pintarSemaforosBase() {
   const ok5 = T.M5.opciones().length >= 2 && T.M5.comparar(T.M5.opciones()[0], T.M5.opciones()[0], NOMINAL).max_abs < 1e-12;
   semaforo('M5', ok5 ? 'verde' : 'ambar', `${T.M5.opciones().length} versiones en el registro`);
-  semaforo('M7', 'ambar', 'métricas en construcción (I4)');
   semaforo('M8', 'ambar', 'TRL en construcción (I5)');
 }
 
@@ -1021,7 +1059,7 @@ cargarDatos().then(D => {
   DATOS = D;
   T.M1.pintarM1(document, DATOS.identidad, DATOS.trl);
   pintarSigla('es');
-  pintarSemaforosBase(); pintarM6();
+  pintarSemaforosBase(); pintarM6(); pintarM7();
   aControles(); verificar(); dibujar();
 });
 </script>

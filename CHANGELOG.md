@@ -4,6 +4,22 @@ Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **release
 
 ## Releases del Dashboard
 
+### [0.5.0] · 13‑dic‑2026 · I4 · métricas de desempeño (M7, P3.4)
+
+#### Agregado
+- Módulo `p3_dashboard/modules/m7_metricas.js` con las cuatro métricas como funciones puras: verificación ×2, cálculo al mover un control y su tiempo, decisión (horas para encender y apagar el lazo y horas para una meta de WER), robustez por familias y por hipercubo latino, semáforos y radar.
+- `scripts/calcular_metricas.js`, el único que escribe `p3_dashboard/data/metricas.json`, con fecha, equipo (Apple M4, Node 24) y punto de operación.
+- Pestaña M7 con la tarjeta de métricas de la guía (definición, umbral, v0, v1, lit y script), radar, tabla de decisiones y lectura de la robustez.
+- Entrevista simulada P‑DB‑12 en `p3_dashboard/data/entrevista_utilidad.json`, marcada como simulada.
+- Pruebas `tests/test_m7.test.js`, `tests/test_artefactos.test.js` y `tests/test_verificacion_x2.test.js`.
+
+#### Cambiado
+- El lazo se considera encendido con éxito si baja el WER al menos 2 pp, más que el error de medirlo con 1000 palabras. Con 0,3 pp, v1 recomendaba encender a las 9,8 h aunque el lazo casi no ayudaba; la entrevista simulada lo detectó. Ahora la recomendación coincide con el fold superior verificado ×2.
+- La verificación ×2 de la Lente usa la misma función de M7 que el script y las pruebas.
+
+#### Resultado
+- Error y tiempo en verde. Robustez R = 0.69 en rojo: los 13 casos numéricos pasan y fallan las combinaciones de parámetros en que el lazo casi no ayuda (α bajo, c alto, κ alto). Utilidad en ámbar hasta verificar la confianza con la persona real.
+
 ### [0.4.0] · 13‑dic‑2026 · I3 · contraste con la literatura (M6, P3.3)
 
 #### Agregado
