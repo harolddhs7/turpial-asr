@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TURPIAL · Tarjeta de Identidad y Propósito</title>
+<link rel="icon" href="design-system/favicon.svg">
+<link rel="stylesheet" href="design-system/tokens.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { background: #F4F6F8; }
+  body { margin: 0; min-height: 100vh; color: var(--marca-primario); font-family: var(--fuente-ui); font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+         background: radial-gradient(55% 32% at 6% 0%, var(--luz-1), transparent 62%), radial-gradient(50% 30% at 98% 4%, var(--luz-2), transparent 62%), radial-gradient(60% 30% at 55% 100%, var(--luz-3), transparent 60%), #F4F6F8; }
+  .hoja { max-width: 840px; margin: 0 auto; padding: 26px 22px 30px; }
+  .caja { background: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.9); border-radius: 18px; box-shadow: 0 1px 1px rgba(21,24,28,.04), 0 10px 26px rgba(21,24,28,.07); }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
+  header img { height: 84px; }
+  .marca { font-size: 38px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .sub { color: var(--texto-tenue); font-size: 13px; margin-top: 5px; }
+  .tag { margin-left: auto; text-align: right; font-size: 12px; color: var(--texto-tenue); }
+  .tag b { display: inline-block; background: var(--marca-acento); color: #1B1917; padding: 4px 12px; border-radius: 99px; font-size: 12px; margin-bottom: 5px; }
+  h2 { font-size: 13px; font-weight: 600; margin: 16px 4px 7px; color: var(--texto-tenue); }
+  .proposito { padding: 16px 20px; font-size: 18px; line-height: 1.42; font-weight: 500; letter-spacing: -.01em; border-left: 6px solid var(--marca-acento); }
+  .proposito small { display: block; margin-top: 8px; font-size: 11.5px; font-weight: 400; color: var(--texto-tenue); letter-spacing: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 14px; border-bottom: 1px solid rgba(21,24,28,.08); }
+  th { width: 25%; font-weight: 600; color: var(--texto-tenue); font-size: 12px; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  .familia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .familia div { padding: 10px 12px; }
+  .familia b { display: block; font-size: 14px; letter-spacing: -.01em; }
+  .familia span { font-size: 11px; color: var(--texto-tenue); }
+  .acro { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .acro div { padding: 10px 12px; font-size: 12.5px; }
+  .acro em { font-style: normal; font-weight: 700; color: var(--marca-acento-texto); }
+  .paleta { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .paleta div { border-radius: 14px; padding: 30px 7px 7px; font-size: 10.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(21,24,28,.08); }
+  .paleta span { display: block; font-family: var(--fuente-codigo); font-weight: 400; }
+  .dos { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
+  footer { margin: 16px 4px 0; display: flex; justify-content: space-between; font-size: 11px; color: var(--texto-tenue); }
+  @media (max-width: 640px) { .familia, .paleta { grid-template-columns: repeat(2, 1fr); } .acro, .dos { grid-template-columns: 1fr; } .tag { display: none; } }
+  @media print { html, body { height: 297mm; } .hoja { zoom: .83; max-width: none; padding: 30px 34px; } }
+</style>
+</head>
+<body>
+<main class="hoja">
+  <header class="caja">
+    <div><img src="design-system/logotipo_horizontal.svg" alt="TURPIAL, un turpial amarillo posado sobre la curva del error" style="width:auto;height:84px;display:block">
+      <div class="sub">Tarjeta de Identidad y Propósito · Paquete Técnico‑científico M&amp;S v1</div></div>
+    <div class="tag"><b>TRL 3 → meta 4</b><br>E13 · Harold Hernández · Tríada T2<br>12 de diciembre de 2026</div>
+  </header>
+
+  <h2>Propósito en 35 palabras</h2>
+  <div class="proposito caja">
+    Para la comunidad ikun que decide cuántas horas transcribir, TURPIAL muestra cuándo el autoentrenamiento ayuda o contamina. A diferencia de la ley de potencia, modela la compuerta. Lo sabremos cuando el umbral se verifique dos veces.
+    <small>Versión para leer a la tríada. Se ajusta con la entrevista empática y la ronda socrática con ALUNA.</small>
+  </div>
+
+  <h2>Significado del nombre</h2>
+  <div class="acro">
+    <div class="caja"><b>Español</b><br><em>T</em>ranscripción con <em>U</em>mbral de <em>R</em>eentrenamiento por <em>P</em>seudoetiquetas e <em>I</em>nferencia para el <em>A</em>utoentrenamiento en <em>L</em>enguas</div>
+    <div class="caja"><b>English</b><br><em>T</em>hreshold‑gated <em>U</em>nlabeled <em>R</em>etraining with <em>P</em>seudo‑labels for <em>I</em>ndigenous <em>A</em>udio <em>L</em>earning</div>
+  </div>
+
+  <h2>Familia de nombres</h2>
+  <div class="familia">
+    <div class="caja"><b>TURPIAL‑Core</b><span>P1 · Modelo · v1.0.0</span></div>
+    <div class="caja"><b>Atlas TURPIAL</b><span>P2 · Láminas A01… v1</span></div>
+    <div class="caja"><b>Lente TURPIAL</b><span>P3 · Dashboard</span></div>
+    <div class="caja"><b>TURPIAL Abierto</b><span>P4 · Ciencia abierta</span></div>
+  </div>
+
+  <h2>Identidad</h2>
+  <div class="caja"><table>
+    <tr><th>Usuario que decide</th><td>El equipo de documentación lingüística y la comunidad ikun</td></tr>
+    <tr><th>Decisión que apoya</th><td>Fijar cuántas horas transcribir a mano antes de encender el autoentrenamiento y qué tan exigente hacer la compuerta de confianza</td></tr>
+    <tr><th>Valor</th><td>Saber desde qué punto el lazo ayuda (despega entre 9 y 12 h) y desde cuál empieza a contaminar (cerca de 24 h), sin gastar horas de transcripción de más</td></tr>
+    <tr><th>Diferencial</th><td>La ley de potencia (Shi et al., 2021) solo dice que el error baja con las horas. TURPIAL agrega el lazo con compuerta y muestra la histéresis, la cúspide y el punto en que la ayuda se vuelve contaminación</td></tr>
+    <tr><th>Límites</th><td>a, α y c vienen del náhuatl y κ de un solo dato del gronings. Las 100 h sin transcribir son un escenario sintético. Es un modelo de un solo estado que no representa la calidad del audio ni la variación entre hablantes</td></tr>
+    <tr><th>Inspiración biológica</th><td>El turpial amarillo (Icterus nigrogularis), como otras aves cantoras, aprende el canto de un tutor con pocos ejemplos y descarta sus propios errores. En TURPIAL la compuerta cumple ese papel de filtro</td></tr>
+    <tr><th>Valores</th><td>Ciencia abierta, soberanía de datos (solo datos publicados y ningún audio de la comunidad) y uso declarado de IA</td></tr>
+    <tr><th>Promesa medible</th><td>El despegue numérico coincide con el analítico (11,88 h frente a 11,89 h, error de 0,10 %), con la insignia Verificado ×2 en el Dashboard</td></tr>
+  </table></div>
+
+  <div class="dos">
+    <div>
+      <h2>Paleta del turpial</h2>
+      <div class="paleta">
+        <div style="background:#1B1917;color:#FFFDF5">Negro ala<span>#1B1917</span></div>
+        <div style="background:#F5B718;color:#1B1917">Amarillo<span>#F5B718</span></div>
+        <div style="background:#4A6274;color:#FFFFFF">Pico<span>#4A6274</span></div>
+        <div style="background:#3A4E3C;color:#FFFFFF">Follaje<span>#3A4E3C</span></div>
+        <div style="background:#1E7A55;color:#FFFFFF">Estable<span>#1E7A55</span></div>
+        <div style="background:#B42D3C;color:#FFFFFF">Inestable<span>#B42D3C</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>Semáforo biocultural</h2>
+      <div class="caja"><table>
+        <tr><th>Color</th><td>Verde. Nombre común de un ave del Caribe colombiano, sin carga sagrada ni nombre de pueblo</td></tr>
+        <tr><th>Disponibilidad</th><td>Consultada el 12 de diciembre. En la SIC no hay marcas con ese nombre en las clases 9 ni 42 (software). En Zenodo no hay software así llamado. En GitHub existe en otros ámbitos, por eso el repositorio será turpial‑asr</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Design System TURPIAL v1.3.0 · contraste WCAG AA en todos los textos</span>
+    <span>un paquete M&amp;S 2026‑II · PROTOPIA</span>
+  </footer>
+</main>
+</body>
+</html>

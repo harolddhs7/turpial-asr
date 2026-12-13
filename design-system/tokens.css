@@ -1,0 +1,98 @@
+/* TURPIAL · Design System v1.3.0 · tokens.css · estilo Liquid Glass
+   Paleta del turpial amarillo del Caribe colombiano (Icterus nigrogularis), unificada con el proyecto de Stitch:
+   cuerpo amarillo, cara, babero, alas y cola negras, pico y patas gris azulado.
+   Contraste WCAG medido sobre el fondo claro #FAF7F2 (ver tokens.json).
+   un paquete M&S 2026-II · PROTOPIA */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Marca */
+  --marca-primario: #1B1917;       /* negro ala · texto · 16,2:1 */
+  --marca-secundario: #4A6274;     /* gris azulado del pico y las patas · enlaces y datos · 6,0:1 */
+  --marca-acento: #F5B718;         /* amarillo turpial · solo rellenos, texto encima en negro ala (9,7:1) */
+  --marca-follaje: #3A4E3C;        /* verde follaje · color de apoyo · 8,3:1 */
+  --marfil: #FFFDF5;               /* papel marfil · fondo de logos y documentos */
+  --marca-acento-texto: #7A5600;   /* ocre dorado para texto sobre claro · 6,2:1 */
+  --neutro-claro: #F4F6F8;         /* fondo claro, fresco */
+  --neutro-superficie: #FFFFFF;    /* tarjetas */
+  --neutro-oscuro: #2B2A28;        /* rama */
+  --texto-tenue: #5C5750;          /* texto secundario · 6,7:1 */
+  --borde: rgba(21, 24, 28, .10);
+
+  /* Materiales Liquid Glass. El vidrio va en cabecera y controles; el contenido usa la superficie */
+  --vidrio: rgba(255, 255, 255, .50);
+  --vidrio-borde: rgba(255, 255, 255, .80);
+  --vidrio-brillo: rgba(255, 255, 255, .95);
+  --superficie: rgba(255, 255, 255, .84);
+  --desenfoque: blur(24px) saturate(180%);
+  --luz-1: rgba(245, 183, 24, .38);   /* amarillo turpial */
+  --luz-2: rgba(116, 170, 214, .38);  /* cielo */
+  --luz-3: rgba(30, 122, 85, .14);    /* follaje */
+  --pista: rgba(21, 24, 28, .12);
+  --rejilla: rgba(21, 24, 28, .09);
+
+  /* Semánticos del Atlas (no dependen solo del color: ver estilo de línea) */
+  --estable: #1E7A55;              /* línea continua · 5,0:1 */
+  --inestable: #B42D3C;            /* línea discontinua · 5,8:1 */
+  --bifurcacion: #6A4BA3;          /* marcador relleno · 6,2:1 */
+  --alerta: #A35200;               /* aviso con icono · 5,2:1 */
+
+  /* Colores fijos del curso por tipo de fenómeno (guía W3-2, sección 7.2) */
+  --c1s: #2A7DB8;                  /* codim 1 suave */
+  --c1n: #B5801E;                  /* codim 1 no suave */
+  --c2s: #7C6BB0;                  /* codim 2 suave */
+  --c2n: #C2566B;                  /* codim 2 no suave */
+
+  /* Tipografía (SIL OFL). Plus Jakarta Sans para todo el texto y DM Mono para códigos y etiquetas técnicas */
+  --fuente-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --fuente-codigo: 'DM Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  --texto-xs: 12px; --texto-sm: 14px; --texto-base: 16px; --texto-lg: 20px; --texto-xl: 28px; --texto-2xl: 40px;
+  --interlineado: 1.5;
+
+  /* Espaciado (densidad de dashboard) */
+  --esp-1: 4px; --esp-2: 8px; --esp-3: 12px; --esp-4: 16px; --esp-5: 24px; --esp-6: 32px; --esp-7: 48px;
+  --radio: 24px; --radio-sm: 14px;
+  --sombra: 0 1px 1px rgba(21, 24, 28, .04), 0 12px 32px rgba(21, 24, 28, .08);
+  --transicion: 200ms cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --marca-primario: #F4F0E8;
+    --marca-secundario: #A9BDCC;
+    --marca-acento-texto: #F5B718;
+    --neutro-claro: #0E1014;
+    --neutro-superficie: #1B1E23;
+    --vidrio: rgba(34, 38, 46, .55); --vidrio-borde: rgba(255, 255, 255, .12); --vidrio-brillo: rgba(255, 255, 255, .14);
+    --superficie: rgba(27, 30, 36, .82); --pista: rgba(255, 255, 255, .16); --rejilla: rgba(255, 255, 255, .09);
+    --luz-1: rgba(245, 183, 24, .16); --luz-2: rgba(74, 128, 180, .22); --luz-3: rgba(30, 122, 85, .14);
+    --texto-tenue: #B9B2A7;
+    --borde: rgba(255, 255, 255, .10);
+    --estable: #4FBF8D; --inestable: #F0727F; --bifurcacion: #A98BE0; --alerta: #F7A646;
+  }
+}
+:root[data-theme="dark"] {
+  --marca-primario: #F4F0E8;
+  --marca-secundario: #A9BDCC;
+  --marca-acento-texto: #F5B718;
+  --neutro-claro: #0E1014;
+  --neutro-superficie: #1B1E23;
+  --vidrio: rgba(34, 38, 46, .55); --vidrio-borde: rgba(255, 255, 255, .12); --vidrio-brillo: rgba(255, 255, 255, .14);
+  --superficie: rgba(27, 30, 36, .82); --pista: rgba(255, 255, 255, .16); --rejilla: rgba(255, 255, 255, .09);
+  --luz-1: rgba(245, 183, 24, .16); --luz-2: rgba(74, 128, 180, .22); --luz-3: rgba(30, 122, 85, .14);
+  --texto-tenue: #B9B2A7;
+  --borde: rgba(255, 255, 255, .10);
+  --estable: #4FBF8D; --inestable: #F0727F; --bifurcacion: #A98BE0; --alerta: #F7A646;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --transicion: 0ms; }
+}
+
+/* Clases de material */
+.vidrio { background: var(--vidrio); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); border: 1px solid var(--vidrio-borde); border-radius: var(--radio); box-shadow: var(--sombra), inset 0 1px 0 var(--vidrio-brillo); }
+.superficie { background: var(--superficie); border: 1px solid var(--vidrio-borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+@media (prefers-reduced-transparency: reduce) {
+  .vidrio, .superficie { background: var(--neutro-superficie); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--borde); }
+}

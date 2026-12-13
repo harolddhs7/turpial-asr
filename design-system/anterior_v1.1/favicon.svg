@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TURPIAL"><title>TURPIAL</title>
+ <circle cx="32" cy="34" r="25" fill="#F5C211"/>
+ <path d="M33 21 C40 18.5 47 20.5 50 26.5 C51.5 34 49 44 42 51 C37.5 48 34 41 33 34 Z" fill="#15181C"/>
+ <path d="M49 23 L63 27.5 L50 32 Z" fill="#4A6274"/>
+ <circle cx="42.5" cy="27" r="2.2" fill="#FAF7F2"/><circle cx="42.8" cy="27.2" r="1" fill="#15181C"/>
+</svg>

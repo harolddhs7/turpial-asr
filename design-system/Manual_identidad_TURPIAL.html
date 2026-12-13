@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TURPIAL · Manual de identidad</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { background: #F4F6F8; }
+  body { margin: 0; min-height: 100vh; color: var(--marca-primario); font-family: var(--fuente-ui); font-size: 12.5px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+         background: radial-gradient(55% 30% at 6% 0%, var(--luz-1), transparent 62%), radial-gradient(50% 28% at 98% 4%, var(--luz-2), transparent 62%), radial-gradient(60% 28% at 55% 100%, var(--luz-3), transparent 60%), #F4F6F8; }
+  .hoja { max-width: 900px; margin: 0 auto; padding: 24px 22px 26px; }
+  .caja { background: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.9); border-radius: 18px; box-shadow: 0 1px 1px rgba(27,25,23,.04), 0 10px 26px rgba(27,25,23,.07); padding: 14px 16px; }
+  header { display: flex; align-items: center; gap: 18px; }
+  header img { height: 78px; }
+  header .tag { margin-left: auto; text-align: right; font-size: 11.5px; color: var(--texto-tenue); }
+  header .tag b { display: inline-block; background: var(--marca-acento); color: #1B1917; padding: 4px 12px; border-radius: 99px; margin-bottom: 5px; }
+  h2 { font-size: 12.5px; font-weight: 700; margin: 0 0 8px; color: var(--texto-tenue); }
+  .fila { display: grid; gap: 12px; margin-top: 12px; }
+  .concepto { grid-template-columns: 1.15fr 1fr; }
+  .concepto p { margin: 0 0 6px; font-size: 14.5px; line-height: 1.45; font-weight: 500; }
+  .concepto small { color: var(--texto-tenue); font-size: 12px; }
+  .logos { grid-template-columns: repeat(5, 1fr); }
+  .logo { text-align: center; padding: 10px; }
+  .logo img { width: 100%; height: 96px; object-fit: contain; display: block; }
+  .logo b { display: block; font-size: 12px; margin-top: 6px; }
+  .logo span { font-size: 10.5px; color: var(--texto-tenue); line-height: 1.3; display: block; }
+  .logo.oscuro { background: #1B1917; border-color: #1B1917; color: #FFFDF5; }
+  .logo.oscuro span { color: #C9C4BA; }
+  .dos { grid-template-columns: 1.2fr 1fr; }
+  .paleta { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .paleta div { border-radius: 12px; padding: 26px 7px 6px; font-size: 10px; font-weight: 700; line-height: 1.25; }
+  .paleta span { display: block; font-family: var(--fuente-codigo); font-weight: 400; font-size: 9.5px; }
+  .barra { display: flex; height: 10px; border-radius: 99px; overflow: hidden; margin: 10px 0 4px; border: 1px solid rgba(27,25,23,.12); }
+  .leyenda { display: flex; justify-content: space-between; font-family: var(--fuente-codigo); font-size: 9.5px; color: var(--texto-tenue); }
+  .tipo .grande { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  .tipo .media { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin-top: 4px; }
+  .tipo .mono { font-family: var(--fuente-codigo); font-size: 11.5px; color: var(--texto-tenue); margin-top: 6px; }
+  .atlas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 10px; font-size: 11px; }
+  .atlas i { display: inline-block; width: 26px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+  ul { margin: 0; padding-left: 16px; } li { margin-bottom: 3px; }
+  .si h2 { color: var(--estable); } .no h2 { color: var(--inestable); }
+  .aplica img { width: 100%; border-radius: 12px; display: block; border: 1px solid rgba(27,25,23,.08); }
+  footer { margin: 14px 4px 0; display: flex; justify-content: space-between; gap: 16px; font-size: 10.5px; color: var(--texto-tenue); }
+  @media (max-width: 700px) { .concepto, .dos { grid-template-columns: 1fr; } .logos { grid-template-columns: repeat(2, 1fr); } .paleta, .atlas { grid-template-columns: repeat(3, 1fr); } header .tag { display: none; } }
+  @media print { html, body { height: 297mm; } .hoja { zoom: .90; max-width: none; padding: 30px 34px; } }
+</style>
+</head>
+<body>
+<main class="hoja">
+  <header class="caja">
+    <img src="logotipo_horizontal.svg" alt="TURPIAL, un turpial amarillo posado sobre la curva del error">
+    <div class="tag"><b>Manual de identidad</b><br>Design System v1.3.0 · estilo Liquid Glass<br>E13 · Harold Hernández · 12 de diciembre de 2026</div>
+  </header>
+
+  <div class="fila concepto">
+    <div class="caja">
+      <h2>El concepto</h2>
+      <p>El turpial amarillo aprende su canto de un tutor con pocos ejemplos y descarta sus propios errores. El modelo hace lo mismo con el audio sin transcribir.</p>
+      <p>En el logo el ave se posa sobre la curva del error contra las horas de audio, justo donde el error deja de bajar. Esa es la decisión que el paquete ayuda a tomar.</p>
+      <small>Especie de referencia, <i>Icterus nigrogularis</i>, ave común del Caribe colombiano. Semáforo biocultural verde.</small>
+    </div>
+    <div class="caja aplica">
+      <h2>La marca aplicada · Lente TURPIAL</h2>
+      <img src="aplicacion_lente.png" alt="Captura del dashboard Lente TURPIAL con la cabecera, la lectura para quien decide y los indicadores">
+    </div>
+  </div>
+
+  <div class="fila logos">
+    <div class="caja logo"><img src="logo.svg" alt="Logo principal"><b>Principal</b><span>Portadas, cabecera de la Lente y pitch</span></div>
+    <div class="caja logo"><img src="sello.svg" alt="Sello con la letra T"><b>Sello</b><span>Avatar, esquina de lámina y repositorio</span></div>
+    <div class="caja logo"><img src="logotipo_horizontal.svg" alt="Logotipo horizontal"><b>Horizontal</b><span>Informe, Tarjeta y encabezados</span></div>
+    <div class="caja logo oscuro"><img src="logo_negativo.svg" alt="Logo para fondo oscuro"><b>Negativo</b><span>Fondos oscuros y modo noche</span></div>
+    <div class="caja logo"><img src="logo_mono.svg" alt="Logo a una tinta"><b>Una tinta</b><span>Impresión en blanco y negro</span></div>
+  </div>
+
+  <div class="fila dos">
+    <div class="caja">
+      <h2>Paleta del turpial</h2>
+      <div class="paleta">
+        <div style="background:#F5B718;color:#1B1917">Amarillo turpial<span>#F5B718</span></div>
+        <div style="background:#1B1917;color:#FFFDF5">Negro ala<span>#1B1917</span></div>
+        <div style="background:#7A5600;color:#FFFFFF">Ocre dorado<span>#7A5600</span></div>
+        <div style="background:#4A6274;color:#FFFFFF">Gris pico<span>#4A6274</span></div>
+        <div style="background:#3A4E3C;color:#FFFFFF">Verde follaje<span>#3A4E3C</span></div>
+        <div style="background:#FFFDF5;color:#1B1917;border:1px solid rgba(27,25,23,.12)">Marfil<span>#FFFDF5</span></div>
+      </div>
+      <div class="barra" aria-hidden="true"><span style="flex:60;background:#FFFDF5"></span><span style="flex:25;background:#1B1917"></span><span style="flex:15;background:#F5B718"></span></div>
+      <div class="leyenda"><span>60 % fondos claros</span><span>25 % negro ala</span><span>15 % amarillo</span></div>
+      <p style="margin:8px 0 0;font-size:11.5px;color:var(--texto-tenue)">El amarillo solo va en rellenos, con texto negro encima (contraste 9,7 a 1). Para texto en color se usa el ocre (6,1 a 1). Todos los textos cumplen WCAG AA.</p>
+    </div>
+    <div class="caja tipo">
+      <h2>Tipografía</h2>
+      <div class="grande">Plus Jakarta Sans</div>
+      <div class="media">Títulos, lectura y controles</div>
+      <div class="mono">DM Mono · 11,894 h · #F5B718 · v1.3.0</div>
+      <p style="margin:8px 0 0;font-size:11.5px;color:var(--texto-tenue)">Las dos son libres (SIL OFL). Las letras gruesas de TURPiAL se usan solo en el logotipo.</p>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="caja">
+      <h2>Colores del Atlas, iguales en todas las láminas</h2>
+      <div class="atlas">
+        <span><i style="border-color:#1E7A55"></i>estable, línea continua</span>
+        <span><i style="border-color:#B42D3C;border-top-style:dashed"></i>inestable, discontinua</span>
+        <span><i style="border-color:#6A4BA3"></i>bifurcación, marcador</span>
+        <span><i style="border-color:#A35200"></i>alerta, con icono</span>
+        <span><i style="border-color:#2A7DB8"></i>codim 1 suave</span>
+        <span><i style="border-color:#B5801E"></i>codim 1 no suave</span>
+        <span><i style="border-color:#7C6BB0"></i>codim 2 suave</span>
+        <span><i style="border-color:#C2566B"></i>codim 2 no suave</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="fila dos" style="grid-template-columns:1fr 1fr">
+    <div class="caja si">
+      <h2>Qué hacer</h2>
+      <ul>
+        <li>Usar vidrio translúcido solo en cabeceras y controles, y superficies opacas para el contenido</li>
+        <li>Dejar aire alrededor del logo, al menos el alto de la cabeza del ave</li>
+        <li>Acompañar cada pieza con el respaldo del curso</li>
+      </ul>
+    </div>
+    <div class="caja no">
+      <h2>Qué evitar</h2>
+      <ul>
+        <li>Tonos naranjas o el ojo azul, que son de otra especie de turpial</li>
+        <li>Texto amarillo o blanco sobre fondos claros</li>
+        <li>Palabras de la lengua ikun como marca sin consultar a la comunidad</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <span>Origen y uso de IA. La ilustración del ave y las letras del logotipo se generaron con Stitch a partir de fotos de referencia, se vectorizaron por capas y se combinaron con la curva del modelo. El nombre, la especie, el estilo y la combinación final los decidió el autor.</span>
+    <span style="white-space:nowrap">un paquete M&amp;S 2026‑II · PROTOPIA</span>
+  </footer>
+</main>
+</body>
+</html>

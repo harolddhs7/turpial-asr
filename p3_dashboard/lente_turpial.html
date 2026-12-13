@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lente TURPIAL</title>
+<meta name="description" content="Lente TURPIAL. Simulador para decidir cuántas horas de audio transcribir antes de encender el autoentrenamiento de un reconocedor de voz.">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../design-system/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Tokens del Design System TURPIAL v1.3.0 · estilo Liquid Glass
+   (copia de design-system/tokens.css para que el archivo sea autónomo) */
+:root{
+  --marca-primario:#1B1917; --marca-secundario:#4A6274; --marca-acento:#F5B718; --marca-acento-texto:#7A5600;
+  --neutro-claro:#F4F6F8; --neutro-superficie:#FFFFFF; --texto-tenue:#5C5750; --borde:rgba(21,24,28,.10);
+  --estable:#1E7A55; --inestable:#B42D3C; --bifurcacion:#6A4BA3; --alerta:#A35200;
+  --c1s:#2A7DB8; --c1n:#B5801E; --c2s:#7C6BB0; --c2n:#C2566B;
+  --vidrio:rgba(255,255,255,.50); --vidrio-borde:rgba(255,255,255,.80); --vidrio-brillo:rgba(255,255,255,.95);
+  --superficie:rgba(255,255,255,.84); --pista:rgba(21,24,28,.12); --rejilla:rgba(21,24,28,.09);
+  --sombra:0 1px 1px rgba(21,24,28,.04),0 12px 32px rgba(21,24,28,.08);
+  --desenfoque:blur(24px) saturate(180%);
+  --luz-1:rgba(245,183,24,.38); --luz-2:rgba(116,170,214,.38); --luz-3:rgba(30,122,85,.14);
+  --fuente-ui:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',system-ui,sans-serif;
+  --fuente-codigo:'DM Mono','SF Mono',ui-monospace,Menlo,Consolas,monospace;
+  --radio:24px; --radio-sm:14px; --transicion:200ms cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --marca-primario:#F4F2EC; --marca-secundario:#A9BDCC; --marca-acento-texto:#F5B718;
+    --neutro-claro:#0E1014; --neutro-superficie:#1B1E23; --texto-tenue:#B9B6AE; --borde:rgba(255,255,255,.10);
+    --estable:#4FBF8D; --inestable:#F0727F; --bifurcacion:#A98BE0; --alerta:#F7A646;
+    --vidrio:rgba(34,38,46,.55); --vidrio-borde:rgba(255,255,255,.12); --vidrio-brillo:rgba(255,255,255,.14);
+    --superficie:rgba(27,30,36,.82); --pista:rgba(255,255,255,.16); --rejilla:rgba(255,255,255,.09);
+    --sombra:0 1px 1px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
+    --luz-1:rgba(245,183,24,.16); --luz-2:rgba(74,128,180,.22); --luz-3:rgba(30,122,85,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --marca-primario:#F4F2EC; --marca-secundario:#A9BDCC; --marca-acento-texto:#F5B718;
+  --neutro-claro:#0E1014; --neutro-superficie:#1B1E23; --texto-tenue:#B9B6AE; --borde:rgba(255,255,255,.10);
+  --estable:#4FBF8D; --inestable:#F0727F; --bifurcacion:#A98BE0; --alerta:#F7A646;
+  --vidrio:rgba(34,38,46,.55); --vidrio-borde:rgba(255,255,255,.12); --vidrio-brillo:rgba(255,255,255,.14);
+  --superficie:rgba(27,30,36,.82); --pista:rgba(255,255,255,.16); --rejilla:rgba(255,255,255,.09);
+  --sombra:0 1px 1px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
+  --luz-1:rgba(245,183,24,.16); --luz-2:rgba(74,128,180,.22); --luz-3:rgba(30,122,85,.14);
+}
+@media (prefers-reduced-motion: reduce){ :root{ --transicion:0ms; } }
+
+*{box-sizing:border-box}
+html{background:var(--neutro-claro)}
+body{margin:0;min-height:100vh;color:var(--marca-primario);font-family:var(--fuente-ui);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(55% 45% at 8% 0%,var(--luz-1),transparent 62%),
+    radial-gradient(50% 42% at 96% 6%,var(--luz-2),transparent 62%),
+    radial-gradient(60% 50% at 55% 100%,var(--luz-3),transparent 60%),
+    var(--neutro-claro);
+  background-attachment:fixed}
+a{color:var(--marca-secundario)}
+:focus-visible{outline:3px solid var(--marca-secundario);outline-offset:3px;border-radius:8px}
+.envoltura{max-width:1340px;margin:0 auto;padding:20px 16px 12px;position:relative;z-index:1}
+#cielo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+@media print{#cielo{display:none}}
+
+/* Materiales. El vidrio va en la cabecera y los controles; el contenido usa una superficie más opaca */
+.vidrio{background:var(--vidrio);-webkit-backdrop-filter:var(--desenfoque);backdrop-filter:var(--desenfoque);border:1px solid var(--vidrio-borde);border-radius:var(--radio);box-shadow:var(--sombra),inset 0 1px 0 var(--vidrio-brillo)}
+.superficie{background:var(--superficie);border:1px solid var(--vidrio-borde);border-radius:var(--radio);box-shadow:var(--sombra)}
+@media (prefers-reduced-transparency: reduce){
+  .vidrio,.superficie{background:var(--neutro-superficie);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--borde)}
+}
+.entra{animation:entra 480ms cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 50ms)}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion: reduce){.entra{animation:none}}
+
+/* M1 · Cabecera de Identidad y Propósito */
+.cabecera{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 20px}
+.cabecera > svg{width:72px;height:72px;flex:none;color:var(--marca-primario)}
+.cabecera h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.cabecera .proposito{font-size:14px;color:var(--texto-tenue);max-width:620px}
+.insignias{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.boton-tema{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--vidrio-borde);background:var(--superficie);color:var(--marca-primario);cursor:pointer;transition:transform var(--transicion),background var(--transicion)}
+.boton-tema:hover{background:var(--neutro-superficie)}.boton-tema:active{transform:scale(.94)}
+.boton-tema svg{width:20px;height:20px}
+.boton-tema[aria-pressed="false"]{opacity:.5}
+.insignia{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--superficie);border:1px solid var(--vidrio-borde);white-space:nowrap}
+.insignia svg{width:14px;height:14px}
+.insignia.acento{background:var(--marca-acento);color:#1B1917;border-color:transparent}
+.insignia.ok{background:#1E7A55;color:#fff;border-color:transparent}
+.insignia.aviso{background:color-mix(in srgb,var(--alerta) 18%,var(--neutro-superficie));color:var(--alerta);border-color:transparent}
+.mod{font-family:var(--fuente-codigo);font-size:11px;color:var(--texto-tenue);font-weight:500;padding:1px 6px;border-radius:6px;background:var(--pista)}
+
+/* Lectura para quien decide e indicadores */
+.heroe{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}
+.lectura{padding:20px 22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.lectura .rotulo{font-size:13px;font-weight:600;color:var(--texto-tenue)}
+.regimen{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:15px;font-weight:700;padding:6px 14px 6px 10px;border-radius:99px;color:#fff;background:var(--tono)}
+.regimen svg{width:20px;height:20px}
+.regimen.estable{--tono:#1E7A55}.regimen.inestable{--tono:#B42D3C}.regimen.bifurcacion{--tono:#6A4BA3}.regimen.alerta{--tono:#A35200}.regimen.neutro{--tono:#4A6274}
+#lectura{margin:0;font-size:20px;line-height:1.4;font-weight:500;letter-spacing:-.01em}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:132px}
+.kpi-et{font-size:13px;font-weight:600;color:var(--texto-tenue);min-height:2.7em;line-height:1.35}
+.kpi-num{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi-num small{font-size:18px;font-weight:600;margin-left:2px;letter-spacing:0}
+.kpi-nota{font-size:12.5px;color:var(--texto-tenue)}
+.kpi-num.baja{color:var(--estable)}.kpi-num.sube{color:var(--inestable)}
+
+.sigla{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-top:12px;border-top:1px solid var(--borde)}
+.letra{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--texto-tenue)}
+.letra b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--marca-acento);color:#1B1917;font-size:16px;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 8px rgba(245,183,24,.3)}
+.letra strong{color:var(--marca-primario);font-weight:600}
+.idioma{margin-left:auto;display:inline-flex;padding:3px;border-radius:99px;background:var(--pista)}
+.idioma button{min-width:48px;min-height:44px;border:0;border-radius:99px;background:transparent;font-weight:700;font-size:13px;transition:background var(--transicion)}
+.idioma button[aria-pressed="true"]{background:var(--neutro-superficie);box-shadow:0 1px 3px rgba(21,24,28,.18)}
+
+/* Barra de simulación */
+.transporte{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin-bottom:16px}
+.boton-sim{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:1px solid transparent;border-radius:99px;font-weight:700;background:var(--marca-primario);color:var(--neutro-claro);transition:transform var(--transicion),opacity var(--transicion)}
+.boton-sim svg{width:18px;height:18px}
+.boton-sim.sec{background:var(--superficie);color:var(--marca-primario);border-color:var(--borde)}
+.boton-sim:active{transform:scale(.97)}
+.boton-sim[disabled]{opacity:.4;cursor:not-allowed}
+.boton-vel{min-width:54px;min-height:44px;border-radius:99px;border:1px solid var(--borde);background:var(--superficie);font-weight:700;font-family:var(--fuente-codigo)}
+.sim-estado{flex:1;min-width:220px;font-size:14px;font-weight:500;padding:0 6px}
+.barra{height:4px;border-radius:99px;background:var(--pista);margin-top:6px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;border-radius:99px;background:var(--marca-acento)}
+#gBif{cursor:ew-resize;touch-action:pan-y}
+
+.rejilla{display:grid;grid-template-columns:340px 1fr;gap:16px;margin-top:16px}
+.tarjeta{padding:18px 20px}
+.tarjeta h2{font-size:16px;font-weight:650;letter-spacing:-.01em;margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.estado{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px}
+.estado.verde{background:color-mix(in srgb,var(--estable) 14%,transparent);color:var(--estable)}
+.estado.ambar{background:color-mix(in srgb,var(--alerta) 14%,transparent);color:var(--alerta)}
+
+/* M2 · Panel de control */
+.control{margin-bottom:10px}
+.control label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;font-size:14.5px}
+.control output{font-family:var(--fuente-codigo);font-weight:600;font-size:14px;color:var(--marca-primario);font-variant-numeric:tabular-nums;white-space:nowrap}
+.control small{display:block;color:var(--texto-tenue);font-size:12.5px;line-height:1.35}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--marca-acento) var(--p,50%),var(--pista) var(--p,50%));box-shadow:inset 0 0 0 .5px rgba(21,24,28,.18)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--marca-acento) var(--p,50%),var(--pista) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:1px solid rgba(21,24,28,.28);box-shadow:0 2px 8px rgba(21,24,28,.25);transition:transform var(--transicion)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid rgba(21,24,28,.28);box-shadow:0 2px 8px rgba(21,24,28,.25)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+select,button{font:inherit;font-size:14.5px;color:var(--marca-primario);cursor:pointer;touch-action:manipulation}
+.salto{position:absolute;left:-9999px;top:12px;z-index:20;padding:10px 16px;border-radius:99px;background:var(--marca-primario);color:var(--neutro-claro);font-weight:700;text-decoration:none}
+.salto:focus{left:16px}
+select{width:100%;min-height:44px;padding:8px 36px 8px 14px;border-radius:var(--radio-sm);border:1px solid var(--borde);background:var(--superficie) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238A8F96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center/14px;-webkit-appearance:none;appearance:none}
+.segmentos{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:6px 0 12px;border-radius:18px;background:var(--pista)}
+.segmentos button{min-height:44px;border:0;border-radius:14px;background:transparent;font-weight:600;transition:background var(--transicion),transform var(--transicion),box-shadow var(--transicion)}
+.segmentos button:hover{background:color-mix(in srgb,var(--superficie) 60%,transparent)}
+.segmentos button:active{transform:scale(.97)}
+.segmentos button[aria-pressed="true"]{background:var(--neutro-superficie);box-shadow:0 1px 3px rgba(21,24,28,.18)}
+.boton-marca{width:100%;min-height:46px;border:0;border-radius:99px;background:var(--marca-acento);color:#1B1917;font-weight:700;box-shadow:0 6px 16px rgba(245,183,24,.35),inset 0 1px 0 rgba(255,255,255,.6);transition:transform var(--transicion),filter var(--transicion)}
+.boton-marca:hover{filter:brightness(1.04)}.boton-marca:active{transform:scale(.98)}
+.params td{padding:6px 4px;font-size:13px}.params td:first-child{font-family:var(--fuente-codigo);font-weight:600;white-space:nowrap}.params td:last-child{color:var(--texto-tenue);font-size:12.5px}
+
+.graficas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grafica svg{width:100%;height:auto;display:block}
+.nota{font-size:12.5px;color:var(--texto-tenue);margin-top:8px;line-height:1.4}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--texto-tenue);margin-top:6px}
+.leyenda i{display:inline-block;width:22px;height:0;border-top:3px solid;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+.modulos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.modulos .ancho{grid-column:span 2}
+.modulos .todo{grid-column:1 / -1}
+.pila{display:flex;flex-direction:column;gap:16px}
+.pila > section:last-child{flex:1}
+#fichaVersion{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
+.nowrap{white-space:nowrap}
+.tarjeta h3{font-size:14px;font-weight:650;margin:18px 0 6px}
+#tComparacion tr.actual td{background:color-mix(in srgb,var(--marca-acento) 14%,transparent)}
+#tComparacion td:first-child{font-weight:600}
+.punto{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--tono)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--borde);vertical-align:top}
+tr:last-child td,tr:last-child th{border-bottom:0}
+th{color:var(--texto-tenue);font-weight:600;font-size:13px}
+code,.num{font-family:var(--fuente-codigo);font-size:13px;font-variant-numeric:tabular-nums}
+.pasa{color:var(--estable);font-weight:700}.falla{color:var(--inestable);font-weight:700}
+.trl{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0 6px}
+.trl div{text-align:center;font-size:11.5px;line-height:1.25;padding:9px 2px;border-radius:12px;background:var(--pista)}
+.trl div b{display:block;font-size:15px}
+.trl div.hecho{background:#1E7A55;color:#fff}
+.trl div.meta{background:transparent;outline:2px dashed var(--marca-acento-texto);outline-offset:-2px}
+pre{white-space:pre-wrap;font-family:var(--fuente-codigo);font-size:12.5px;background:var(--pista);padding:10px 12px;border-radius:12px;margin:6px 0}
+footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--texto-tenue)}
+@media (max-width:1100px){.modulos .todo{grid-column:auto}#fichaVersion{grid-template-columns:1fr}.heroe,.rejilla{grid-template-columns:1fr}.graficas{grid-template-columns:1fr}.modulos{grid-template-columns:1fr}.modulos .ancho{grid-column:auto}.cabecera{position:static}}
+@media (max-width:560px){.kpis{grid-template-columns:1fr}.kpi{min-height:0;gap:4px}#lectura{font-size:18px}.insignias{margin-left:0}}
+</style>
+</head>
+<body>
+<a class="salto" href="#resultado">Saltar al resultado</a>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<div class="envoltura">
+
+<!-- M1 · Cabecera de Identidad y Propósito -->
+<header class="vidrio cabecera" aria-label="Identidad del paquete">
+  <svg viewBox="0 0 1024 1024" role="img" aria-label="Logo TURPIAL, un turpial amarillo posado sobre la curva del error"><path d="M 64 150 C 104 540 290 756 540 776 L 964 776" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round" mask="url(#huecoCab)"/><use href="#ave" transform="scale(.5)"/></svg>
+  <div>
+    <h1>Lente TURPIAL <span class="mod">M1</span></h1>
+    <div class="proposito">Para la comunidad ikun y su equipo de documentación. Cuántas horas transcribir a mano antes de encender el autoentrenamiento y qué tan exigente hacer la compuerta.</div>
+  </div>
+  <div class="insignias">
+    <span class="insignia acento" id="insVersion">TURPIAL‑Core v1.0.0</span>
+    <span class="insignia">TRL 3 · meta 4</span>
+    <span class="insignia" id="insVerif">Verificando…</span>
+    <button class="boton-tema" id="bFondo" type="button" aria-pressed="true" aria-label="Quitar el fondo animado" title="Quitar el fondo animado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17l5-9 5 5 4-7"/><circle cx="5" cy="17" r="1.8" fill="currentColor"/><circle cx="10" cy="8" r="1.8" fill="currentColor"/><circle cx="15" cy="13" r="1.8" fill="currentColor"/><circle cx="19" cy="6" r="1.8" fill="currentColor"/></svg></button>
+    <button class="boton-tema" id="bTema" type="button" aria-label="Cambiar a modo oscuro"></button>
+  </div>
+  <div class="sigla" aria-label="Significado del nombre TURPIAL">
+    <span id="siglaLetras" style="display:contents"></span>
+    <span class="idioma" role="group" aria-label="Idioma del significado">
+      <button id="bES" aria-pressed="true">ES</button><button id="bEN" aria-pressed="false">EN</button>
+    </span>
+  </div>
+</header>
+
+<!-- Ave reutilizable. Ilustración del turpial amarillo (Icterus nigrogularis) creada en Stitch y vectorizada por capas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="aveSilueta"><path d="M1528,461c.6,.7,.6,.7,3.8,4c7.4,6.9,19.1,7.5,28.8,9.4c3.2,.6,6.4,1.2,9.5,1.9c1.6,.3,3.1,.6,4.7,.9c102.5,20.2,102.5,20.2,134.2,46.8c0,1.3,0,2.6,0,4c-3,1-3,1-7.7,1.3c-5.9,.5-11.2,1.9-16.8,3.5c-5.4,1.4-10.7,2.8-16.1,4.1c-.5,.2-.5,.2-3.1,.8c-6.8,1.7-13.7,3.3-20.6,4.9c-6.4,1.4-12.8,2.9-19.2,4.7c-6.6,1.7-13.1,3.3-19.7,4.9c-1.7,.4-3.4,.8-5.1,1.2c-3.4,.7-6.8,1.5-10.2,2.3c-23.5,5.5-23.5,5.5-30.6,12.4c-.5,.5-.5,.5-3.1,3c-4,4.2-8,8.5-11.8,12.9c-.9,1-1.8,2-2.8,3.1c-28.5,32.1-50.1,74.2-49.8,117.7c0,1.8,.1,3.7,.1,5.5c.2,15.1,1.9,29.6,4.3,44.4c7.7,49.5,3.8,101.7-7.8,150.3c-.3,1.1-.5,2.2-.8,3.3c-23,97-73.1,191.7-150.2,256.7c-1,.9-2,1.8-3.1,2.7c-42.6,37-92.1,68.1-144.9,88.3c-12.2,4.8-19.5,9.9-27.7,20.2c-2.8,3.4-5.8,6.8-8.9,10.1c-2.8,3.1-5.5,6.3-8.2,9.5c-5.1,6-10.4,11.8-15.9,17.5c-2.3,2.7-2.3,2.7-3.3,6.7c6,5.5,12.3,10.6,18.8,15.6c2.8,2.1,5.5,4.2,8.2,6.4c3.7,3,7.4,5.8,11.1,8.7c6.4,4.9,12.7,10,18.9,15.1c4.8,3.9,9.7,7.7,14.5,11.5c5,3.8,9.9,7.8,14.8,11.7c3.6,3,7.4,5.9,11.1,8.8c3.8,2.9,7.4,5.9,11,9.3c20.8,18.8,45.4,24,72.5,24.4c22.5,.3,41.5,1.2,58.3,17.6c5.6,6.5,8.8,14.3,8.8,22.9c-1.3,.3-2.6,.7-4,1c-1.9-1.9-3.9-3.9-5.7-5.9c-7.4-6.9-17.4-9.2-27.2-10.2c-1.5-.2-3-.4-4.6-.5c-1.1-.2-2.3-.3-3.5-.4c-.3,1.3-.7,2.6-1,4c1.7,.7,3.3,1.3,5,2c9.9,7.5,16.6,15.9,20,28c.8,7.5-.3,14.6-2,22c-1.3,.3-2.6,.7-4,1c-.6-1.1-1.1-2.1-1.7-3.2c-14.1-26.2-45.2-40.7-73.1-49.3c-24-6.6-46.5-6.2-71.1-3.7c-1.7,.1-3.3,.3-5,.4c-26.1,2.8-26.1,2.8-34.1,8.8c-.1,2.7-.1,2.7,1,6c10.3,6.3,21.8,9.4,33.7,11.1c.5,0,.5,0,3.4,.5c12.7,1.7,25.5,2.5,38.4,3.2c17,1,30.2,3.2,42.8,15.3c5.7,8.1,9.9,16.9,9.7,26.9c-5-1-5-1-8.7-4.2c-10.9-9.5-24.3-11.9-38.2-14c-.5-.1-.5-.1-3.3-.5c-7.6-1.2-15-1.5-22.8-1.3c-.3,.7-.7,1.3-1,2c1.3,.7,2.6,1.3,4,2c33.2,20.4,33.2,20.4,39,40c1.3,11.1-.2,23-7,32c-4-2-4-2-5.3-5.1c-.3-1.3-.7-2.6-1.1-3.9c-7.5-23.8-27-34.2-47.6-46c-1.3-.7-2.5-1.5-3.8-2.2c-35.9-20.8-65.9-25.5-106.7-18.1c-11.4,1.9-21.7,2.8-32.5-1.7c-5.3-.4-8,1.5-12,4.8c-4.7,4.4-7.6,9.2-10.4,14.9c-.5,.8-1.1,1.5-1.6,2.3c-1.3,0-2.6,0-4,0c-3.3-9.8,.4-20.1,4.1-29.2c4.9-8.2,10.7-13.2,19.9-16.1c13.1-2.9,27.3-1.7,40.7-1.5c.7,0,.7,0,4.5,.1c1.3,0,2.7,0,4,0c4.2-.3,7.1-1.3,10.8-3.3c3-4,3-4,2.9-7.4c-2.9-11.3-13.1-20.4-21.2-28.3c-1.1-1.1-2.1-2.1-3.2-3.2c-3.4-3.4-6.7-6.7-10.1-10c-2.2-2.2-4.5-4.5-6.7-6.7c-2.2-2.2-4.3-4.3-6.5-6.5c-1-.9-2-1.9-3.1-3c-5.2-5.1-10.5-10.1-16.1-14.9c-1.8-1.7-3.6-3.5-5.3-5.2c-.9-1-1.9-1.9-2.8-2.9c-1.9-1.9-3.9-3.9-5.8-5.8c-5.2-5.3-10.5-10.2-16.1-15.1c-3.1-3-6.2-6.1-9.2-9.2c-.8-.8-1.6-1.6-2.4-2.4c-2.2-2.1-4.3-4.3-6.4-6.4c-4-4-4-4-8.7-6.7c-12.4-7.3-19.3-18.2-22.9-32c-.8-6.1-.3-12.2,0-18.2c-.1-1.4-.3-2.7-.4-4.1c-5.1-3.1-6.4-3.3-12-3.4c-18.1-.8-36.4-3.6-54-8c-8.2-1.3-14.5,.7-21.8,4.2c-1.7,.8-3.4,1.6-5.1,2.4c-1.8,.8-3.5,1.7-5.3,2.6c-2.8,1.3-5.6,2.6-8.4,3.9c-1.9,.9-3.7,1.7-5.6,2.6c-7.5,3.6-15.1,7-22.7,10.4c-21.2,9.4-42.2,19.1-63.3,28.8c-7.6,3.5-15.2,7-22.8,10.5c-1.4,.7-2.8,1.3-4.3,2c-4,1.8-8,3.6-12,5.4c-.6,.3-.6,.3-3.6,1.7c-4.5,2-8.7,3.8-13.6,5c-4,1-5.2,2.1-7.7,5.3c-.7,1-1.5,2-2.3,3c-4.1,5.8-8.1,11.7-12,17.6c-4.5,6.5-9.3,12.9-14,19.3c-8.7,11.7-17.1,23.5-25.5,35.4c-4.2,6-8.6,12-12.9,18c-2.8,3.9-5.6,7.8-8.4,11.7c-3.5,5-7.1,9.9-10.6,14.8c-2.4,3.2-4.6,6.3-6.9,9.6c-3.5,4.8-7,9.7-10.6,14.5c-7,9.6-13.9,19.3-20.7,29.1c-6.1,8.7-12.3,17.2-18.9,25.6c-.7,.9-1.4,1.8-2.1,2.7c-20.1,25.6-46.2,48.4-79.3,54.1c-16,.8-30.3-.7-45.6-5.8c-5.9-.8-9.1,1.1-14.1,4.2c-21.6,13.2-47.2,18.5-72.1,13.8c-6.2-1.8-10.9-3.7-15.8-8c.4-5.2,1.8-7.3,5.6-10.9c4.4-4.2,8.4-8.5,12.4-13.1c2.7-3,5.4-5.9,8.2-8.9c2.1-2.3,4.1-4.6,6.2-7c3.5-4,7.1-7.9,10.8-11.8c16.7-17.8,16.7-17.8,23.3-25.3c7.4-8.5,15.1-16.6,22.8-24.8c4.7-5,9.2-10.1,13.7-15.2c6.6-7.2,13.3-14.3,20-21.4c6-6.3,11.7-12.8,17.3-19.4c3.3-3.9,6.8-7.4,10.5-11c3.2-3.2,6.2-6.7,9.2-10.2c3-3.3,6-6.5,9-9.8c2.5-2.7,5-5.4,7.5-8.2c3.5-3.9,7.1-7.8,10.6-11.6c3.2-3.5,6.3-6.9,9.4-10.4c7.4-8.5,15.1-16.6,22.8-24.8c4.7-5,9.2-10.1,13.7-15.2c6.5-7.1,13.1-14.2,19.7-21.2c6.3-6.7,12.5-13.4,18.6-20.4c3.4-4,6.6-7.3,10.9-10.5c4.2-3.2,6.7-6.6,9.8-10.9c3.7-4.3,7.5-8.4,11.4-12.6c.7-.8,1.5-1.7,2.3-2.5c.7-.8,1.4-1.5,2.1-2.3c1.7-2,3.4-4.2,5-6.4c4.5-5.9,9.7-11.2,14.9-16.6c3.3-3.6,3.3-3.6,5.3-7.6c-7.5,1.6-14.5,4.4-21.7,7.2c-1.3,.5-2.7,1-4.1,1.6c-10.7,4.2-21.4,8.5-32.1,12.8c-1.5,.7-3.1,1.3-4.7,1.9c-7.1,2.9-14.1,5.8-21.2,8.7c-2.2,.9-4.5,1.9-6.8,2.8c-.5,.2-.5,.2-3,1.3c-6.9,2.8-6.9,2.8-11.4,1.7c5-25.2,36.1-51.8,55-68c1.9-1.8,3.9-3.6,5.8-5.4c7.6-6.9,15.5-13.3,23.6-19.6c4.7-3.6,9.3-7.4,13.9-11.1c4-3.1,8.1-6,12.4-8.8c5.2-4.8,7.2-12.2,9.7-18.5c8.6-20.4,19.4-39.2,31.6-57.6c.5-.7,.5-.7,2.8-4.2c9.1-14,19.6-26.9,30.2-39.8c.8-1,1.6-2,2.4-3c4.8-5.9,9.8-11.5,14.9-17.1c2.4-2.6,4.8-5.2,7.2-7.9c4.2-4.7,8.4-9.3,12.6-13.9c1.9-2,3.8-4.1,5.7-6.2c7.2-7.8,14.6-15.4,22.2-22.9c3.8-3.8,7.4-7.9,11-12c7.1-7.3,14.3-14.3,22-21c2.5-2.5,5-5,7.4-7.5c2.6-2.5,2.6-2.5,6.1-5.3c3.7-3.3,6.3-6.7,9.2-10.7c4.9-6.7,10.1-13.1,15.6-19.4c3.4-3.9,6.5-8,9.7-12.1c3.6-4.4,7.3-8.7,11-13c1-1.2,2-2.4,3.1-3.6c5.2-6.1,10.5-12.2,15.9-18.2c4-4.4,7.8-8.8,11.7-13.4c9.2-10.8,18.6-21.4,28.9-31.3c1.8-1.9,3.6-3.9,5.3-5.9c5.7-6.5,11.9-12.6,18-18.7c1.3-1.2,2.5-2.4,3.8-3.7c5.9-6,11.9-11.7,18.3-17.2c2.1-2,4.2-3.9,6.3-5.9c4.9-4.5,9.9-8.8,15.1-13c2.6-2.1,5.1-4.3,7.6-6.6c5.2-4.7,10.6-9.1,16-13.5c1.2-1,2.5-2,3.8-3.1c9.8-8,19.7-15.9,29.7-23.6c7.2-5.6,14-11.4,20.6-17.6c2.3-2.1,4.7-4.2,7.1-6.3c28.2-25.4,43.4-63.8,57.4-98.2c15.6-38.2,34.2-76.3,62.8-106.4c2.1-2.3,4.2-4.7,6.2-7c11.2-12.5,24.9-22.5,39.4-30.8c.6-.3,.6-.3,3.6-2.1c76.4-42.6,176.9-40.2,243.4,19.1Zm-119.7,31.2c-.8,.9-1.5,1.8-2.3,2.8c1,5,1,5,4,8c3.6-.1,3.6-.1,7-1c2-3,2-3,2-8c-2.3-2.3-2.3-2.3-5-4c-3,0-3,0-5.7,2.2ZM1063,1296c-5.8,6.3-11.2,12.7-16.4,19.5c-3.7,4.9-7.5,9.7-11.3,14.5c-1.8,2.3-3.5,4.7-5.3,7c2,5,3.4,6.7,7.2,10.3c3.2,3.1,6.2,6.2,9.1,9.5c3.9,4.4,8,8.6,12.2,12.7c5.4,5.3,10.5,10.8,15.5,16.5c.7,.6,.7,.6,4,3.5c4.1,3.6,7.5,7.4,11,11.5c1.2,1.2,2.3,2.3,3.5,3.5c3.5,3.5,3.5,3.5,6.7,7.2c4.1,4.6,8.4,9,12.8,13.3c5.6,5.5,10.9,11.1,16,17c3.8,4,7.6,7.7,12,11c2.9,.1,2.9,.1,6-1c1.7-2,3.3-4,5-6c11.9-8.5,24.1-9.3,38.3-9.6c14.9-.4,14.9-.4,20.8-4.6c1.9-2.8,1.9-2.8,2.2-5.5c-3.6-8.9-12-14.7-19.3-20.3c-1.6-1.3-3.3-2.6-4.9-3.9c-4.6-3.7-9.3-7.2-14-10.8c-6.4-4.8-12.8-9.7-19.1-14.7c-9.6-7.3-19.3-14.5-29-21.6c-9.7-7.1-19.3-14.2-28.7-21.6c-3.8-2.8-7.8-5.4-11.7-8c-9.8-6.6-13.7-13.7-17.3-24.7c-1.3-2.7-1.3-2.7-5.3-4.7Z"/></g>
+    <g id="ave">
+      <use href="#aveSilueta" fill="none" stroke-width="36" stroke-linejoin="round" style="stroke:var(--neutro-superficie)"/>
+      <use href="#aveSilueta" fill="#F5B718"/>
+      <path d="M1251,467c1,.3,2,.7,3,1c-.9,6-2.5,11.8-4.1,17.7c-8.1,37.1,.5,78.5,19.9,110.6c4.8,7.4,10.2,14.2,16.2,20.7c.6,.7,.6,.7,3.8,4.1c19.6,17.9,41.6,27.7,67.6,32c.8,.3,1.7,.6,2.6,.9c.7,1.3,1.3,2.6,2,4c-.6,.7-1.1,1.4-1.7,2.1c-3.7,4.5-7.5,9.1-11.2,13.8c-4,5-8.1,9.9-12.2,14.7c-2,2.3-3.9,4.6-5.7,7c-1,1.1-1.9,2.3-2.8,3.5c-.4,.5-.4,.5-2.5,3.1c-12.6,12.1-36.3,12.7-52.9,15.3c-7.7,1.2-15.3,2.6-23,4c-3.1,.5-6.2,1-9.3,1.5c-48.2,8.2-96.4,26-136.7,54c6.2-.9,11.6-3.2,17.3-5.6c48-19.5,105.3-33.4,155.7-15.4c9.7,4.2,17.6,9.4,25,17c1.2,1.3,2.5,2.5,3.8,3.8c10.9,14.2,14.4,30.9,15.8,48.5c.1,.6,.1,.6,.4,3.8c.6,9.1,.6,9.1-2.3,13.1c-.5,.3-.5,.3-2.7,1.8c-3.1,2.4-5.5,4.6-8.1,7.6c-11.9,13.5-26.5,23.3-41.9,32.4c-1,.6-2,1.3-3,1.9c-25,15.3-55.4,23.2-84,28.1c-.6,.1-.6,.1-3.8,.6c-54.5,8.6-121.9,1.2-172.2-21.8c-9.6-2.5-18.9,2.6-27.6,6.2c-3,1.2-6,2.4-9,3.6c-1.4,.6-2.8,1.2-4.3,1.8c-5.3,2.1-10.6,4.2-15.9,6.2c-1.8,.7-3.6,1.4-5.5,2.2c-3,1.1-6,2.3-9.1,3.5c-23.6,9.2-23.6,9.2-34.6,14C872.7,941,872.7,941,864,941c1.3-6.3,3.7-8.3,8-13c5.1-6.1,10-12.3,15-18.5c7.1-8.8,14.1-17.6,21.8-26c2.2-2.5,4.3-5.1,6.5-7.7c4.6-5.7,9.5-11,14.6-16.4c3.5-3.9,6.8-7.9,10.1-12c2.8-3.4,5.9-6.4,9-9.4c1.1-1.3,2.3-2.6,3.4-3.9c3.7-4.2,7.6-8.1,11.6-12.1c1-1.1,1.9-2.2,2.9-3.4c5.7-6.5,11.9-12.5,18-18.7c1.3-1.2,2.5-2.4,3.8-3.7c5.9-6,11.9-11.7,18.3-17.2c2.6-2.4,5.2-4.9,7.8-7.4c5.4-5.1,10.9-9.9,16.7-14.6c2.6-2.1,5.1-4.3,7.6-6.6c5.8-5.3,12-10.1,18.2-15c5.7-4.4,11.3-8.8,16.8-13.5c4-3.3,8.1-6.6,12.3-9.8c40.6-31,63.4-67,82.7-113.8c47.3-114,47.3-114,81.9-131.3Z" fill="#E3A20F"/><path d="M1446,849c7.8,1.9,12.6,10.7,17,17c1.5,2.3,3.1,4.5,4.8,6.7c20.6,28.3,20.6,28.3,19.2,39.3c-.9,3.9-1.9,7.7-3.1,11.5c-.3,1.1-.6,2.2-.9,3.3c-.7,2.3-1.4,4.6-2,6.9c-.9,3-1.8,6-2.6,9c-6.7,22.8-15.3,44.9-25.4,66.3c-.9,2-1.8,4-2.7,5.9c-9.5,20.4-20.5,39.7-33.3,58.1c-1,1.4-1.9,2.8-2.9,4.2c-8.5,12.2-17.5,23.8-27,35.2c-2.1,2.6-4.1,5.1-6.1,7.7c-3.4,4.2-7,8-10.9,11.8c-1.8,1.8-3.5,3.8-5.2,5.7c-8.3,9.4-17.3,18.3-26.9,26.4c-1,.9-2,1.8-3.1,2.7c-31.7,27.5-66.7,50.5-104,69.7c-1.5,.8-2.9,1.5-4.4,2.3c-12.3,6.3-24.8,12.2-37.6,17.3c-14.1,5.6-20.8,12.5-29.9,24.3c-4.1,5-8.5,9.7-12.9,14.4c-2.8,3-5.4,6-7.9,9.2c-9.3,11.5-19.4,20-34.2,23.1c-10.3,.9-17.3-.4-26.2-6c-6.7-7.1-9.8-16.6-11.8-26c1.2-5.9,3.4-8.5,7.1-13.2c1.1-1.5,2.3-3,3.6-4.6c3-3.9,6.1-7.7,9.2-11.6c2.7-3.4,5.3-6.9,7.9-10.4c4.7-6.3,9.7-12.4,14.8-18.4c3-3.5,5.7-7.1,8.4-10.8c19.6-24.9,19.6-24.9,29.4-28.6c1.3-.5,2.6-1,3.9-1.5c1.4-.5,2.7-1,4.1-1.5c26.7-10.2,52.2-21.5,76.6-36.4c1.5-.9,3-1.8,4.5-2.7c10.1-6.1,19.9-12.5,29.5-19.3c1.2-.8,2.3-1.6,3.5-2.4c9.6-6.7,18.5-14.1,27.5-21.6c2-1.6,4-3.2,5.9-4.8c5.2-4.3,10.2-8.7,15.1-13.2c1.3-1.2,2.6-2.4,4-3.7c22.3-20.7,41.6-43.7,58-69.3c.5-.8,.5-.8,3-4.6c6.3-10,12.3-20,18-30.4c.7-1.3,1.4-2.5,2.2-3.8c20.4-37,32-79.2,39.8-120.5c.2-1.2,.5-2.4,.7-3.7c.1-.5,.1-.5,.6-3.3c.7-2.7,.7-2.7,2.7-5.7Z" fill="#E3A20F"/><path d="M1312,880c1.3,0,2.6,0,4,0c-5,49.7-35,101.2-68.2,136.9c-1.9,2.1-3.8,4.2-5.7,6.3c-5.1,5.7-10.2,10.9-16.1,15.8c-.4,.4-.4,.4-2.7,2.4c-9.2,8.1-19.1,14.9-29.3,21.6c-1.3,.9-2.6,1.7-4,2.6c-21.8,14.1-45.6,24.5-69.3,34.9c-3.7,1.6-7.3,3.2-11,4.8c-1.8,.8-3.6,1.6-5.4,2.4c-7.7,3.4-15.3,6.7-23,10.1c-14.1,6.2-28.2,12.4-42.3,18.5c-4.3,1.8-8.6,3.7-12.9,5.5c-21,9.1-42,18.2-63.1,27.2c-1.1,.5-2.1,.9-3.2,1.4c-15.1,6.4-30.3,12.4-45.5,18.3c-8.2,3.2-16.3,6.6-24.3,10.3c1.6,6.3,6.7,8.7,12,12c25.4,14.6,53.7,24.7,83.1,26.4c5.9,.6,5.9,.6,8.9,3.6c-.4,6.3-3.6,11.4-6.6,16.9c-1.1,2-2.2,4.1-3.2,6.1c-.6,1-1.1,2.1-1.7,3.1c-2.7,5.2-5.3,10.6-7.8,15.9c-1.7,3-1.7,3-5.7,6c-21.2,1.2-44.8-3-65.2-8.3c-8-1.5-13.8-.8-21.1,2.7c-1.5,.7-3,1.4-4.6,2.2c-.8,.4-.8,.4-4.9,2.3c-3.4,1.6-6.7,3.2-10.1,4.8c-1.6,.7-3.2,1.5-4.8,2.3c-4.8,2.2-9.6,4.4-14.4,6.6c-20,8.9-39.8,18.1-59.7,27.2c-5.9,2.7-11.8,5.4-17.7,8.1c-.7,.3-.7,.3-4.5,2.1c-3.1,1.4-6.1,2.7-9.2,4.1c-6.6,3.1-13.2,6.1-19.8,9.2c-1,.5-2,.9-3.1,1.4c-2.6,1.3-5.3,2.5-7.9,3.8c-4,1.5-4,1.5-8,.5c1-5.1,2.8-7.8,5.8-11.9c2.6-3.6,5.1-7.3,7.6-11c3.9-5.7,8-11.3,12.2-16.8c6.8-9.2,13.4-18.4,19.9-27.8c8.6-12.4,17.5-24.6,26.6-36.7c15.9-21.2,15.9-21.2,15.9-24.8c-4.6,1.8-7.2,3.5-11,6.5c-1.2,.9-2.3,1.8-3.5,2.8c-2.1,1.6-4.2,3.3-6.3,5c-18.3,14.5-38.3,26.8-58.6,38.2c-2.3,1.3-4.6,2.7-6.8,4c-28.1,16.4-60.1,28.5-92.8,27.5c-.3-1.6-.7-3.3-1-5c2.2-2.9,2.2-2.9,5.4-6.1c3.8-4,7.6-8,11-12.3c8.2-10.1,16.7-20,26.1-29c2.5-2.6,2.5-2.6,5.2-6.1c4.1-4.3,7.7-5.8,13.2-7.9c2.2-.9,4.3-1.7,6.5-2.6c.6-.2,.6-.2,3.6-1.4c6.2-2.5,12.4-5,18.6-7.6c13.2-5.5,26.5-10.8,39.9-15.9c5.8-2.2,11.6-4.6,17.3-7.1c16-6.7,32.1-13,48.3-19.1c18-6.6,35.9-13.7,53.6-21.1c9.9-4.1,19.8-8.2,29.8-12.2c9.9-4.1,19.7-8.3,29.5-12.6c16.3-7.1,32.6-14.1,49-21c24.6-10.2,49-20.8,73.3-31.4c3.7-1.6,7.4-3.2,11.1-4.8c2.5-1.1,5-2.2,7.5-3.2c1.2-.6,2.4-1.1,3.7-1.7c6.5-2.7,12.9-5.5,19.3-8.4c13.1-5.7,26.3-11.4,39.5-16.9c59.8-25,59.8-25,83.6-44.6c1.3-1,2.6-2.1,4-3.1c7.3-5.8,14.2-11.8,20.7-18.6c2.3-2.3,4.7-4.3,7.3-6.3c2.4-2.6,4.7-5.3,7-8c.8-.9,1.7-1.9,2.5-2.8c24.1-27.7,42.1-61.4,53.5-96.2Z" fill="#E3A20F"/><path d="M1413.3,462.6c1.1,0,2.2,0,3.3,.1c21.7,.4,41.8,9.1,61.8,16.7c30.6,11.5,30.6,11.5,45.6,6.6c4.6-2.3,5.5-5,7-9.7c.7-1.7,1.3-3.5,2-5.3c1.7-.3,3.3-.7,5-1c1.2,5.8,.5,6.6-2.2,11.6c-2.5,4.6-4.3,8.7-5.4,13.8c-4.2,16.6-21.7,24.4-35.4,32.6c-5,3-5,3-6,6c1.5-.4,3-.7,4.5-1.1c18.4-4.4,36.8-7.9,55.5-10.9c1.3-.2,2.6-.4,3.9-.7c37.5-6,78.2-5.8,115.9-.7c3.4,.4,6.8,.8,10.3,1.2c16.1,1.9,16.1,1.9,19.9,3.2c0,1.3,0,2.6,0,4c-8.5,1.3-8.5,1.3-13-1c-12.6-1.3-25.4-1.2-38.1-1.2c-1.8,0-3.5,0-5.3,0c-3.8,0-7.5,0-11.2,0c-5.5,0-11.1,0-16.7,0c-46.1-.1-89.8,4.6-134.7,15.2c.3,1,.7,2,1,3c1.7,.1,3.4,.2,5.2,.3c6.4,.8,9.3,2.2,13.8,6.7c2.5,8.1-1.6,15.4-5.3,22.4c-1.7,3.6-1.7,3.6-.7,7.6c.5-.2,.5-.2,3-1c53.7-17.9,53.7-17.9,63-16c-1.3,5.4-4.7,8.2-8.5,12.1c-32.8,34.2-59.5,79.1-59.1,127.7c0,1.8,.1,3.7,.1,5.5c.2,15.1,1.9,29.6,4.3,44.4c7.5,48.7,3.6,99.4-6.8,147.3c-1.6,.3-3.3,.7-5,1c-.6-1.2-1.2-2.4-1.8-3.6c-5.8-11.4-12.3-21.3-20.2-31.4c-1.4-1.9-2.7-3.8-4.1-5.7c-3.8-5.3-7.9-10.2-12.2-15.1c-3.2-3.8-6.3-7.6-9.4-11.4c-2.5-3.1-5.2-6.1-7.8-9.2c-8.1-9.5-14.9-20-21.5-30.6c-.7-1.1-1.4-2.3-2.2-3.5c-17.9-29.2-31.5-64.5-25.8-99.5c1.4-5.5,3.1-10.7,5-16c.5-1.3,.9-2.5,1.4-3.9c9.8-25.7,26.9-43.6,48.6-60.1c10.4-8,16.5-18.2,19-31c.7-7.2-1.2-13.4-5.3-19.4c-4.5-4.4-7.2-5.5-13.6-5.8c-3.3,0-6.6,.2-9.9,.5c-21.6,1.7-35.4-4.6-52.5-17.6c-24.4-17.9-51.3-20.4-80.7-21.7c-.3-1.3-.7-2.6-1-4c9.3-4.8,18.8-8.9,28.6-12.9c1.5-.6,3-1.2,4.5-1.9c6.2-2.5,12.4-5,18.6-7.4c9.5-3.8,17.8-8.4,26.2-14.1c14.1-9.5,27.3-15.3,44.4-15.1ZM1391,491c-.2,.7-.2,.7-1,4c5.4-1.1,8.3-3.1,13-6c2.6-1.1,5.3-2.1,8-3c0-1,0-2,0-3c-7.9-.9-14.5,2.5-20,8Zm31-6c1.5,5.9,5.2,7.6,10,11c1,0,2,0,3,0c-2.2-5.6-4.3-7.5-9-11c-1.3,0-2.6,0-4,0Zm-13.7,7.2c-.8,.9-1.5,1.8-2.3,2.8c1,5,1,5,4,8c3.6-.1,3.6-.1,7-1c2-3,2-3,2-8c-2.3-2.3-2.3-2.3-5-4c-3,0-3,0-5.7,2.2ZM1435,511c-.2,.9-.5,1.7-.7,2.6c-2.5,6.5-6.5,10.6-11.3,15.4c0,.7,0,1.3,0,2c5-1.3,7.7-3,11-7c2.5-4.5,4-7.9,5-13c-1.3,0-2.6,0-4,0Zm-49,2c.3,6.2,3.3,10.2,7,15c4.1,2.9,6,4,11,4c0-1,0-2,0-3c-2.6-2-5.3-4-8-6c-2.9-3.2-4.7-6.2-7-10c-1,0-2,0-3,0Zm24,18c.3,1.3,.7,2.6,1,4c1.2-.2,1.2-.2,7-1c.3-1,.7-2,1-3c-3,0-5.9,0-9,0Z" fill="#1B1917"/><path d="M1316,843c1.3,.7,2.6,1.3,4,2c-3.5,44-26,89.4-54,123c-.7,.9-1.5,1.8-2.2,2.8c-7.9,9.8-16.2,19-25.8,27.2c-1.2,1.2-2.4,2.5-3.6,3.8c-5.7,5.6-12,10.4-18.4,15.2c-1.1,.9-2.2,1.8-3.4,2.7c-27.5,21.1-60.8,33.5-92.6,46.7c-10,4.1-19.8,8.4-29.6,12.8c-10.9,4.8-21.8,9.5-32.7,14.2c-3.4,1.5-6.9,3-10.4,4.5c-16.8,7.3-33.7,14.5-50.5,21.7c-1.2,.5-2.3,1-3.5,1.5c-11.2,4.8-22.5,9.5-33.7,14.3c-10,4.2-19.9,8.4-29.8,12.8c-15,6.5-30.2,12.8-45.4,19c-5.7,2.3-11.3,4.6-16.9,7c-17.1,7.2-34.5,13.7-51.9,20.2c-18.1,6.8-36.1,13.9-54,21.6c-7.3,3.1-14.8,6-22.3,8.9c-9.7,3.7-19.3,7.6-28.9,11.6c-9.5,4-19,8-28.6,11.9c-1,.3-1,.3-5.6,2.2c-4.9,1.9-9.8,3.7-14.8,5.5c-11.3,4.2-22.5,8.7-33.6,13.1c-3.7,1.5-7.3,3-11,4.4c-10.3,4.2-20.6,8.3-30.9,12.5c-1.4,.6-2.8,1.2-4.3,1.8c-2.4,1-4.9,2-7.4,3c-7.8,3.2-7.8,3.2-12.2,2.1c5-25.2,36.1-51.8,55-68c1.9-1.8,3.9-3.6,5.8-5.4c7.6-6.9,15.5-13.3,23.6-19.6c4.7-3.6,9.3-7.4,13.9-11.1c4-3.1,8.1-6,12.4-8.8c5.2-4.8,7.2-12.2,9.7-18.5c8.6-20.4,19.4-39.2,31.6-57.6c.9-1.4,1.8-2.8,2.8-4.2c9.1-14,19.6-26.9,30.2-39.8c.8-1,1.6-2,2.4-3c4.8-5.9,9.8-11.5,14.9-17.1c2.4-2.6,4.8-5.2,7.2-7.9c4.2-4.7,8.4-9.3,12.6-13.9c1.9-2,3.8-4.1,5.7-6.2c7.2-7.8,14.6-15.4,22.2-22.9c3.8-3.8,7.4-7.9,11-12c7.1-7.3,14.3-14.3,22-21c2.4-2.5,4.8-5.1,7.2-7.7c6.8-5.6,16-7.8,24.3-10.7c10.9-3.8,21.6-8.1,32.3-12.7c10.9-4.7,21.8-9.1,33-13.2c6.2-2.3,12.4-4.8,18.6-7.3c3.1-1.2,6.3-2.5,9.4-3.8c2.1-.8,4.2-1.6,6.2-2.5c3-1.2,5.9-2.4,8.9-3.6c1.7-.7,3.5-1.4,5.2-2.1c8-2.3,13.9-.7,21.4,2.4c8.3,3.2,16.6,5.6,25.3,7.8c1.4,.4,2.9,.8,4.5,1.2c76,19.5,159.1,18.3,228.3-22.2c17.5-10.7,33-23.1,46.4-38.6Z" fill="#1B1917"/><path d="M800,1228c1,.3,2,.7,3,1c-4.5,11.1-12.5,20.4-19.8,29.8c-3.6,4.8-7.1,9.6-10.6,14.6c-2.9,4.1-5.9,8.2-8.9,12.3c-4.6,6.4-9.1,12.8-13.5,19.3c-3.8,5.6-7.7,11-12,16.2c-3.7,4.8-7,9.8-10.4,14.8c-5.2,7.6-10.5,15-16.1,22.2c-9.3,11.9-18,24.2-26.7,36.6c-5.3,7.4-10.6,14.8-16,22.2c-7.7,10.6-15.4,21.3-23,32c-2.5,3.5-5,7-7.5,10.5c-1.7,2.4-3.4,4.7-5.1,7.1c-4.4,6.2-8.9,12.4-13.3,18.6c-2.4,3.2-4.6,6.3-6.9,9.6c-3.5,4.8-7,9.7-10.6,14.5c-7,9.6-13.9,19.3-20.7,29.1c-6.1,8.7-12.3,17.2-18.9,25.6c-.7,.9-1.4,1.8-2.1,2.7c-20.1,25.6-46.2,48.4-79.3,54.1c-16,.8-30.3-.7-45.6-5.8c-5.9-.8-9.1,1.1-14.1,4.2c-21.6,13.2-47.2,18.5-72.1,13.8c-6.2-1.8-10.9-3.7-15.8-8c.4-5.2,1.8-7.3,5.6-10.9c4.4-4.2,8.4-8.5,12.4-13.1c2.7-3,5.4-5.9,8.2-8.9c2.1-2.3,4.1-4.6,6.2-7c3.5-4,7.1-7.9,10.8-11.8c16.7-17.8,16.7-17.8,23.3-25.3c7.4-8.5,15.1-16.6,22.8-24.8c4.7-5,9.2-10.1,13.7-15.2c6.6-7.2,13.3-14.3,20-21.4c6-6.3,11.7-12.8,17.3-19.4c3.3-3.9,6.8-7.4,10.5-11c3.2-3.2,6.2-6.7,9.2-10.2c3-3.3,6-6.5,9-9.8c2.5-2.7,5-5.4,7.5-8.2c3.5-3.9,7.1-7.8,10.6-11.6c3.2-3.5,6.3-6.9,9.4-10.4c7.4-8.5,15.1-16.6,22.8-24.8c4.7-5,9.2-10.1,13.7-15.2c6.5-7.1,13.1-14.2,19.7-21.2c6.3-6.7,12.6-13.5,18.6-20.5c.8-.9,1.5-1.8,2.3-2.7c.7-.8,1.4-1.6,2.1-2.4c6.2-5.9,11.3-6.7,19.7-6.8c33.3-1,64.1-15.1,92.6-31.4c1.1-.6,2.1-1.2,3.3-1.9c20-11.5,39.5-23.7,57.4-38.4c5.6-4.5,11.3-8.7,17.3-12.7Z" fill="#1B1917"/><path d="M1541,472c14.2,.2,28.6,4.3,42.4,7.2c3.6,.8,7.3,1.5,11,2.2c7.9,1.6,15.7,3.6,23.5,5.8c1.4,.4,2.8,.8,4.3,1.2c28.2,7.8,57.1,16.5,81.8,32.6c.3,1.3,.7,2.6,1,4c-5,1.3-9,.5-14-.4c-4.6-.9-9.1-1.5-13.7-2.1c-1.7-.2-3.5-.5-5.3-.7c-19.8-2.3-39.4-3.2-59.4-3.2c-.6,0-.6,0-3.8,0c-20.2,.1-39.9,1.2-59.8,4.4c-2.1,.3-4.2,.6-6.3,.9c-13,2-25.7,4.8-38.5,7.8c-1.2,.3-2.5,.6-3.8,.9c-1.1,.3-2.2,.5-3.4,.8c-3,.6-3,.6-8,.6c1-4,1-4,4-6.1c.6-.3,.6-.3,3.8-2.1c27.5-16,27.5-16,32.2-27.8c.7-2.7,1.3-5.3,2-8c2.1-6.3,5.3-13.3,10-18Zm-4,23c0,5,0,5,1.8,7.3c6.6,3.5,13.5,2.2,20.5,.2c1.2-.5,2.4-1,3.7-1.5c-.3-1.6-.7-3.3-1-5c-19.3-6.7-19.3-6.7-25-1Z" fill="#66737D"/><path d="M1620.3,525.8c5.6,0,11.1,0,16.7,0c3.7,0,7.3,0,10.9,0c.8,0,.8,0,5,0c11,.1,22,.5,33.1,1.2c.3,1.3,.7,2.6,1,4c-15.2,4.8-30.5,9-46.1,12.5c-14.5,3.3-29.1,6.9-43.6,10.4c-3.9,1-7.8,2-11.7,2.9c-2.1,.5-4.3,1.1-6.4,1.6c-1.8,.4-3.6,.9-5.5,1.3c-4.7,1.3-4.7,1.3-8.6,2.8c-5.3,1.9-10.8,3.1-16.3,4.3c-18.7,4.2-36.7,10.1-54.8,16.2c-.7-.7-1.3-1.3-2-2c.9-4.5,2-7.3,4-11.3c2.3-5,4.1-9.1,4-14.7c-3-5-3-5-8-8c-3.7-.4-7.3-.8-11-1c-.3-1.3-.7-2.6-1-4c9.1-3,18.2-5.2,27.6-7c1.4-.3,2.7-.5,4.1-.8c36.2-6.7,71.7-8.5,108.6-8.4Z" fill="#66737D"/><path d="M1130,1325c3.6,2.2,3.6,2.2,7.5,5.3c1.4,1.1,2.8,2.2,4.3,3.4c.7,.5,.7,.5,4.2,3.3c1.2,.9,2.3,1.8,3.6,2.8c6.3,4.9,12.6,10,18.8,15.1c6.8,5.7,13.8,11,20.9,16.3c4.4,3.3,8.5,6.8,12.7,10.3c3.2,2.7,6.6,5.3,9.9,7.9c4.8,3.8,9.6,7.7,14.2,11.7c27.4,23.7,52.6,30.4,88.4,31.5c17.5,.6,34.2,1.2,47.3,14c5.8,6.4,10.2,12.7,10.2,21.4c-1.3,.3-2.6,.7-4,1c-2.7-1.9-5.4-4-8-6c-9.5-5.7-20.2-6.1-31-7c0,1.3,0,2.6,0,4c2.2,1.8,4.3,3.5,6.6,5.2c8.9,6.6,14.2,14.9,16.4,25.8c.5,11.6,.5,11.6-3,17c-4.2-2.1-5.2-3.4-7.8-7.2c-10.3-14.5-24.5-21.2-40.2-28.8c-.7-.3-.7-.3-4.2-2.1c-29.2-14.2-59-17.9-91.1-14.4c-2.6,.3-5.3,.6-7.9,.8c-1.1,.2-2.3,.3-3.4,.4c-3.4,.3-3.4,.3-7,.3c-4.7,0-8.7,1.4-13.1,2.8c-1.7,.5-3.4,1.1-5.1,1.6c-4.2,1.6-4.2,1.6-7.2,4.6c0,3,0,3,1,6c22.4,13.9,52.5,13.5,78,15.4c16.2,1.3,28.8,3.6,40.8,15.4c4.4,6.4,7.2,12.2,7.2,20.2c-.7,.7-1.3,1.3-2,2c-5-1-5-1-9.5-4.3c-15.5-11.1-40.9-12.7-59.5-11.7c-.3,.7-.7,1.3-1,2c1.3,.7,2.6,1.3,4,2c32,20,32,20,38,38c.5,10.1,.9,19.6-3,29c-.7,.7-1.3,1.3-2,2c-1.3,0-2.6,0-4,0c-.5-1.2-1-2.4-1.5-3.7c-10.5-24.2-26.4-35.2-48.5-48.3c-1.3-.8-2.6-1.5-3.9-2.3c-23.9-13.9-46.2-23.2-74.1-22.7c-1.2,0-2.4,0-3.6,.1c-8.5,.3-16.6,1.8-25,3.5c-23.3,4.5-23.3,4.5-35.4-.6c-4.2-.5-6.3-.4-10,1.6c-6.3,5.1-11.3,10.8-16,17.4c-1.3-.7-2.6-1.3-4-2c-.8-11.5,1.7-21.6,9.2-30.6c8.5-8.6,18.7-11.2,30.5-11.5c7.4,0,14.9,.1,22.3,.3c1.8,0,3.6,0,5.5,0c1.7,.1,3.3,.1,5,.1c4.6-.3,7.5-1.1,11.5-3.3c3-4,3-4,2.9-7.4c-3.1-12.1-15-23.5-24.3-31.5c-8.3-7.2-15.9-15.3-23.6-23.2c-6.2-6.2-12.4-12.2-19-17.9c-1.7-2-3.3-4-5-6c-1.8-1.6-3.6-3.1-5.4-4.7c-3.5-3.1-6.8-6.5-10.1-9.8c-5-5.1-10.1-9.9-15.5-14.5c-3.5-3.1-3.5-3.1-6-6c0-1.6,0-3.3,0-5c1.4-.6,2.8-1.1,4.3-1.7c2.9-1.2,5.9-2.4,8.8-3.6c1.1-.5,2.1-.9,3.2-1.4c.9-.4,1.9-.8,2.8-1.2c3-1.2,5.7-1.8,8.9-2.1c4.3,2.9,7.4,6.6,10.8,10.5c2.9,3.3,6.1,6.4,9.2,9.5c4.9,4.8,9.5,9.8,14,15c3.7,3.8,7.3,7.5,11.4,10.8c2.9,2.6,5,4.9,7.4,8c5.1,6.3,10.8,12,16.6,17.7c4.8,4.6,9.2,9.5,13.6,14.5c3.2,3.3,6.4,6.6,9.7,9.8c.8,.9,1.7,1.7,2.5,2.6c9.7,9.6,9.7,9.6,15.8,9.6c2.4-2.3,4.7-4.6,7-7c12-8.1,22.8-8.3,36.7-8.5c6.9-.1,12.8-.6,19.3-3.5c3-4,3-4,3.1-7.2c-3.8-12.7-19.9-21.2-30-28.7c-5-3.8-9.9-7.6-14.8-11.5c-12.4-9.8-25.1-19.2-37.9-28.5c-1.7-1.3-3.5-2.6-5.2-3.8c-2.4-1.8-4.8-3.5-7.1-5.2c-1.4-1.1-2.7-2.1-4.1-3.1c-1.1-.9-2.3-1.7-3.5-2.6c-2.5-2.4-2.5-2.4-3.5-7.4c3.1-3.1,5-4,8.9-5.6c11.2-4.4,11.2-4.4,16.1-4.4Z" fill="#66737D"/>
+      <circle cx="1411" cy="507" r="19" fill="none" stroke="#FFFDF5" stroke-width="5"/><circle cx="1418" cy="499" r="5" fill="#FFFDF5"/>
+    </g>
+    <mask id="huecoCab" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><use href="#aveSilueta" transform="scale(.5)" fill="#000" stroke="#000" stroke-width="34" stroke-linejoin="round"/></mask>
+  </defs>
+</svg>
+
+<!-- Lectura para quien decide e indicadores -->
+<section class="heroe" id="resultado" tabindex="-1" aria-label="Resultado">
+  <div class="vidrio lectura entra" style="--i:1" aria-live="polite">
+    <span class="rotulo">Lectura para quien decide</span>
+    <span class="regimen neutro" id="chipRegimen"></span>
+    <p id="lectura">Calculando…</p>
+  </div>
+  <div class="kpis">
+    <div class="superficie kpi entra" style="--i:2"><span class="kpi-et">Sin autoentrenamiento</span><span class="kpi-num" id="kSin">—</span><span class="kpi-nota">error con solo las horas transcritas</span></div>
+    <div class="superficie kpi entra" style="--i:3"><span class="kpi-et">Con autoentrenamiento</span><span class="kpi-num" id="kCon">—</span><span class="kpi-nota" id="kConNota"></span></div>
+    <div class="superficie kpi entra" style="--i:4"><span class="kpi-et">Cambio en el error</span><span class="kpi-num" id="kCambio">—</span><span class="kpi-nota" id="kCambioNota"></span></div>
+  </div>
+</section>
+
+<div class="rejilla">
+  <!-- M2 · Panel de control -->
+  <aside class="vidrio tarjeta entra" style="--i:5" aria-label="Panel de control">
+    <h2>Panel de control <span class="mod">M2</span></h2>
+    <div class="control">
+      <label for="selVersion">Versión del modelo</label>
+      <select id="selVersion" style="margin-top:6px"></select>
+    </div>
+    <div class="control">
+      <label for="rD">Horas transcritas <output id="oD"></output></label>
+      <input id="rD" type="range" min="0" max="1000" step="1" aria-describedby="hD">
+      <small id="hD">Entre 3 y 120 h, el dominio de la ley de potencia de Shi et al. (2021)</small>
+    </div>
+    <div class="control">
+      <label for="rT">Compuerta, WER máximo <output id="oT"></output></label>
+      <input id="rT" type="range" min="20" max="50" step="0.1" aria-describedby="hT">
+      <small id="hT">Las transcripciones automáticas entran solo si el WER medido está por debajo</small>
+    </div>
+    <div class="control" id="ctrlS">
+      <label for="rS">Ancho de la compuerta <output id="oS"></output></label>
+      <input id="rS" type="range" min="0" max="3" step="0.05" aria-describedby="hS">
+      <small id="hS">Incertidumbre al medir el WER. Con 0 la compuerta es dura (no suave)</small>
+    </div>
+    <div class="control" id="ctrlN" hidden>
+      <label for="rN">Palabras de validación <output id="oN"></output></label>
+      <input id="rN" type="range" min="200" max="5000" step="100" aria-describedby="hN">
+      <small id="hN">En v1 el ancho de la compuerta sale del error de muestreo del WER</small>
+    </div>
+    <div class="segmentos" role="group" aria-label="Escenarios precargados">
+      <button data-esc="10,37" aria-pressed="false">Nominal</button>
+      <button data-esc="10,45" aria-pressed="false">Despegue útil</button>
+      <button data-esc="10,40" aria-pressed="false">Biestable</button>
+      <button data-esc="60,40" aria-pressed="false">Contaminación</button>
+    </div>
+    <button class="boton-marca" id="bRestaurar">Restaurar valores de la literatura</button>
+    <h2 style="margin:20px 0 4px">Parámetros calibrados <span class="mod">M0</span></h2>
+    <table class="params" id="tParams"></table>
+  </aside>
+
+  <section>
+    <div class="vidrio transporte entra" style="--i:5" role="group" aria-label="Simulación">
+      <button class="boton-sim" id="bRondas"></button>
+      <button class="boton-sim sec" id="bRecorrer"></button>
+      <button class="boton-vel" id="bVel" aria-label="Velocidad de la simulación, normal">1×</button>
+      <div class="sim-estado"><span id="simTexto">Pulsa Simular rondas para ver cómo cambia el error, o arrastra el turpial sobre el diagrama</span><div class="barra" aria-hidden="true"><i id="simBarra"></i></div></div>
+    </div>
+    <div class="graficas">
+      <!-- M3 · Simulación -->
+      <div class="superficie tarjeta grafica entra" style="--i:6">
+        <h2>Rondas de autoentrenamiento <span class="mod">M3</span></h2>
+        <svg id="gSerie" viewBox="0 0 480 300" role="img" aria-label="Serie del WER por ronda"></svg>
+        <div class="leyenda"><span><i style="border-color:var(--marca-primario)"></i>solo con sus horas</span><span><i style="border-color:var(--marca-secundario);border-top-style:dashed"></i>con un modelo mejor</span><span><i style="border-color:var(--texto-tenue);border-top-style:dotted"></i>sin lazo</span></div>
+        <div class="nota">Pasa el cursor para leer el valor de cada ronda. Iteración directa del mapa, sin paso de integración porque el modelo es discreto.</div>
+      </div>
+      <div class="superficie tarjeta grafica entra" style="--i:7">
+        <h2>Mapa de retorno <span class="mod">M3</span></h2>
+        <svg id="gRetorno" viewBox="0 0 480 300" role="img" aria-label="Mapa de retorno del WER"></svg>
+        <div class="leyenda"><span><i style="border-color:var(--marca-acento-texto)"></i>una ronda F(e)</span><span><i style="border-color:var(--texto-tenue);border-top-style:dotted"></i>diagonal</span><span>● estable &nbsp; ○ inestable</span></div>
+        <div class="nota">Los cruces con la diagonal son los equilibrios. Pendiente menor que 1, equilibrio estable.</div>
+      </div>
+    </div>
+    <!-- M4 · Atlas embebido -->
+    <div class="superficie tarjeta grafica entra" style="--i:8;margin-top:16px">
+      <h2>Diagrama de bifurcación en las horas <span class="mod">M4</span> <span class="estado verde">Atlas embebido</span></h2>
+      <svg id="gBif" viewBox="0 0 1000 380" role="img" aria-label="Diagrama de bifurcación del WER frente a las horas transcritas"></svg>
+      <div class="leyenda"><span><i style="border-color:var(--marca-primario)"></i>barrido de ida</span><span><i style="border-color:var(--marca-acento-texto)"></i>barrido de vuelta</span><span><i style="border-color:var(--texto-tenue);border-top-style:dotted"></i>ley de potencia sin lazo</span><span><i style="border-color:var(--c1s)"></i>fold analítico (Atlas A1)</span><span><i style="border-color:var(--bifurcacion);opacity:.35;border-top-width:8px"></i>zona biestable</span><span id="leyComp"></span></div>
+      <div class="nota">El turpial se posa en el punto de operación. Pasa el cursor para leer los valores exactos y arrastra para mover las horas. Barrido en 300 valores de D entre 3 y 120 h (escala logarítmica), 400 rondas de transitorio y 40 registradas. Láminas del Atlas V0 relacionadas, A1 codim 1 suave, A3 cúspide y A4 compuerta dura.</div>
+    </div>
+  </section>
+</div>
+
+<div class="modulos">
+  <!-- M5 · Selector y comparador -->
+  <section class="superficie tarjeta ancho">
+    <h2>Versiones del modelo <span class="mod">M5</span></h2>
+    <div class="control" style="max-width:460px"><label for="selComp">Superponer con</label><select id="selComp" style="margin-top:6px"></select></div>
+    <div id="fichaVersion"></div>
+    <h3>Las tres versiones en el punto de operación actual</h3>
+    <table id="tComparacion"></table>
+  </section>
+  <div class="pila">
+  <!-- M6 · Contraste con la literatura -->
+  <section class="superficie tarjeta">
+    <h2>Contraste con la literatura <span class="mod">M6</span></h2>
+    <p style="margin:0 0 8px">La versión externa <code>lit‑Shi2021</code> es la ley de potencia sin lazo, e = c + a·D<sup>−α</sup>, ajustada a la tabla 7 de</p>
+    <p class="nota" style="margin:0">Shi, J., Amith, J. D., Castillo García, R., Guadalupe Sierra, E., Duh, K., &amp; Watanabe, S. (2021). Leveraging end-to-end ASR for endangered language documentation: An empirical study on Yoloxóchitl Mixtec. En <i>Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics</i> (pp. 1134–1145). ACL. https://doi.org/10.18653/v1/2021.eacl-main.96</p>
+    <p class="nota">Supuestos de esa versión. Cada hora vale lo mismo y no hay audio sin transcribir. RMSE del ajuste 0,277 pp (verificación V0 del Atlas).</p>
+  </section>
+  <!-- M7 · Métricas -->
+  <section class="superficie tarjeta">
+    <h2>Métricas de desempeño <span class="mod">M7</span> <span class="estado ambar">en parte</span></h2>
+    <table id="tMetricas"></table>
+  </section>
+  </div>
+  <!-- S3* · Verificación ×2 -->
+  <section class="superficie tarjeta ancho">
+    <h2>Verificación ×2 de la versión v0 y pruebas contra artefactos <span class="mod">S3*</span> <span class="estado verde" id="estVerif">…</span></h2>
+    <table id="tVerif"></table>
+    <div class="nota">Vía analítica, las condiciones F(e) = e y F′(e) = 1 resueltas sobre la curva paramétrica exacta de puntos fijos. Vía numérica, el salto de rama en barridos de ida y vuelta con 1500 valores de D entre 5 y 25 h. Criterio de aceptación, error relativo menor a 1 %.</div>
+  </section>
+  <!-- M8 · Roadmap TRL -->
+  <section class="superficie tarjeta">
+    <h2>Roadmap TRL <span class="mod">M8</span> <span class="estado ambar">esqueleto</span></h2>
+    <div class="trl" aria-label="Escalera TRL">
+      <div class="hecho" title="Principios básicos"><b>1</b>principios</div><div class="hecho" title="Concepto formulado"><b>2</b>concepto</div><div class="hecho" title="Prueba de concepto"><b>3</b>prueba</div><div class="meta" title="Validación en laboratorio"><b>4</b>laboratorio</div><div title="Validación en entorno relevante"><b>5</b>entorno</div><div title="Prototipo demostrado, sombra digital"><b>6</b>sombra</div>
+    </div>
+    <table>
+      <tr><th class="nowrap">Hoy · TRL 3</th><td>Atlas verificado ×2 (Reporte V0 y esta página)</td></tr>
+      <tr><th class="nowrap">Hito 1 · TRL 4</th><td>Contraste con la literatura y métricas completas en la Lente. Entrega del Paquete v1, jueves 17‑dic‑2026</td></tr>
+      <tr><th class="nowrap">Hito 2 · TRL 5</th><td>Calibrar a, α, c y κ con datos reales del ikun, con consentimiento libre, previo e informado de la comunidad. Fecha por acordar con la comunidad</td></tr>
+    </table>
+  </section>
+  <!-- M9 · Ciencia abierta -->
+  <section class="superficie tarjeta todo">
+    <h2>Ciencia abierta y créditos <span class="mod">M9</span> <span class="estado ambar">esqueleto</span></h2>
+    <table>
+      <tr><th>Cómo citar</th><td>Hernández Solórzano, H. D. (2026). <i>TURPIAL. Lazo de autoentrenamiento con compuerta de confianza para reconocimiento de voz en lenguas de tradición oral</i> (versión 1.0.0) [Software]. Universidad del Magdalena.</td></tr>
+      <tr><th>Licencia</th><td>Código MIT. Textos y figuras CC BY 4.0</td></tr>
+      <tr><th>DOI</th><td>Pendiente. Se publicará la versión v1.0.0 en Zenodo desde el repositorio</td></tr>
+      <tr><th>Soberanía de datos</th><td>El paquete usa solo datos publicados. No contiene ni publica audios ni transcripciones de la comunidad ikun</td></tr>
+      <tr><th>Uso de IA</th><td>Pendiente. Declaración de qué decidió el autor y qué se delegó a la IA</td></tr>
+    </table>
+  </section>
+</div>
+
+<footer>
+  <span>Lente TURPIAL · TURPIAL‑Core v1.0.0 · E13 · Harold Hernández · Maestría en Ingeniería, Universidad del Magdalena</span>
+  <span>un paquete M&amp;S 2026‑II · PROTOPIA</span>
+</footer>
+</div>
+
+<script>
+'use strict';
+const MOVIMIENTO = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===================== M0 · Núcleo y registro de versiones ===================== */
+// Parámetros calibrados, idénticos a MS26_E13_parametros.m del Atlas V0
+const BASE = { a: 140.40, alfa: 0.730, c: 17.24, U: 100, phi: 0.60 };
+BASE.Ue = BASE.phi * BASE.U;
+const H = D => BASE.c + BASE.a * Math.pow(D, -BASE.alfa);
+// kappa se calibra con la reducción del 20,5 % de Bartelds et al. (2023) con D = 10 h
+(function calibrarKappa() {
+  const eL = (D, k) => (BASE.c + BASE.a * Math.pow(D + BASE.Ue, -BASE.alfa)) / (1 - k * BASE.Ue / (D + BASE.Ue));
+  let lo = 0, hi = 0.99;
+  for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; (eL(10, m) / H(10) - 0.795 > 0) ? hi = m : lo = m; }
+  BASE.kappa = (lo + hi) / 2;
+})();
+
+const REGISTRO = {};
+function registrar(mv) { REGISTRO[mv.id] = mv; return mv; }
+
+// Una ronda del lazo con compuerta de ancho s (s = 0 es un escalón). Igual a MS26_E13_mapa.m
+function rondaLazo(e, D, theta, s) {
+  const g = s <= 0 ? (e < theta ? 1 : 0) : 1 / (1 + Math.exp((e - theta) / s));
+  const De = D + BASE.Ue * g;
+  const rho = BASE.Ue * g / De;
+  return BASE.c + BASE.kappa * rho * e + BASE.a * Math.pow(De, -BASE.alfa);
+}
+
+registrar({
+  id: 'v0', semver: '0.1.0', nombre: 'Modelo Semilla (Atlas V0)', fuente: 'propio',
+  ecuaciones: 'e(n+1) = c + κ·ρ(e)·e(n) + a·De(e)^(−α)\nDe = D + φU·g(e),  ρ = φU·g(e)/De\ng(e) = 1/(1 + exp((e − θ)/s))',
+  supuestos: ['Cada ronda reentrena con todo el audio aceptado por la compuerta', 'La fracción κ del error de las pseudoetiquetas pasa al modelo', 'El ancho s es fijo e igual a la incertidumbre al medir el WER'],
+  cambios: 'Versión inicial, la del Reporte V0 y el Atlas V0 (7‑dic‑2026).',
+  usaS: true, lazo: true,
+  paso: (e, q) => rondaLazo(e, q.D, q.theta, q.s)
+});
+registrar({
+  id: 'v1', semver: '1.0.0', nombre: 'TURPIAL‑Core, compuerta con ruido de validación', fuente: 'propio',
+  ecuaciones: 'Igual a v0, con s(e) = √(e·(100 − e)/N)\nN = palabras del conjunto de validación',
+  supuestos: ['El WER medido tiene error de muestreo binomial', 'Con N = 1000 y e = 30 % resulta s = 1,45 pp, cerca del s = 1 de v0'],
+  cambios: 'Cambia una ecuación. El ancho de la compuerta deja de ser un número fijo y depende del WER y del tamaño de la validación. Propuesta para el Atlas v1, por verificar.',
+  usaN: true, lazo: true,
+  paso: (e, q) => rondaLazo(e, q.D, q.theta, Math.sqrt(Math.max(e, 0) * Math.max(100 - e, 0) / q.N))
+});
+registrar({
+  id: 'lit-Shi2021', semver: 'externa', nombre: 'Ley de potencia sin lazo (Shi et al., 2021)', fuente: 'Shi et al. (2021), EACL, tabla 7',
+  ecuaciones: 'e = c + a·D^(−α)', supuestos: ['Sin autoentrenamiento', 'Cada hora transcrita vale lo mismo'],
+  cambios: 'Versión externa para el contraste del módulo M6.', lazo: false,
+  paso: (e, q) => H(q.D)
+});
+
+/* ===================== Utilidades numéricas ===================== */
+function atractor(version, q, e0, ntr = 1500, nk = 40) {
+  let e = e0; const paso = REGISTRO[version].paso;
+  for (let i = 0; i < ntr; i++) e = paso(e, q);
+  const v = []; for (let i = 0; i < nk; i++) { e = paso(e, q); v.push(e); }
+  return v;
+}
+function serie(version, q, e0, n = 40) {
+  const paso = REGISTRO[version].paso, v = [e0]; let e = e0;
+  for (let i = 0; i < n; i++) { e = paso(e, q); v.push(e); }
+  return v;
+}
+function barrido(version, q, Dmin, Dmax, n, ntr, nk) {
+  const D = [], ida = [], vuelta = [], paso = REGISTRO[version].paso;
+  for (let j = 0; j < n; j++) D.push(Dmin * Math.pow(Dmax / Dmin, j / (n - 1)));
+  let e = H(D[0]);
+  for (let j = 0; j < n; j++) { const qq = { ...q, D: D[j] }; for (let i = 0; i < ntr; i++) e = paso(e, qq); const v = []; for (let i = 0; i < nk; i++) { e = paso(e, qq); v.push(e); } ida.push(v); }
+  for (let j = n - 1; j >= 0; j--) { const qq = { ...q, D: D[j] }; for (let i = 0; i < ntr; i++) e = paso(e, qq); const v = []; for (let i = 0; i < nk; i++) { e = paso(e, qq); v.push(e); } vuelta[j] = v; }
+  return { D, ida, vuelta };
+}
+function saltoMayor(D, ramas) {
+  let k = 0, m = -1;
+  for (let j = 0; j < D.length - 1; j++) { const u = ramas[j], w = ramas[j + 1]; const d = Math.abs(w[w.length - 1] - u[u.length - 1]); if (d > m) { m = d; k = j; } }
+  return Math.sqrt(D[k] * D[k + 1]);
+}
+// Folds analíticos de v0 con compuerta suave: curva paramétrica exacta de puntos fijos y F'(e*) = 1
+function foldsAnaliticos(theta, s) {
+  if (s <= 0) return [];
+  const { a, alfa, c, Ue, kappa } = BASE, pts = [];
+  for (let i = 0; i <= 4000; i++) {
+    const z = -14 + 28 * i / 4000, g = 1 / (1 + Math.exp(-z)), e = theta - s * z;
+    if (e <= c) continue;
+    const h = De => e - kappa * Ue * g * e / De - c - a * Math.pow(De, -alfa);
+    let lo = Ue * g + 1e-9, hi = 1e7;
+    if (h(lo) > 0 || h(hi) < 0) continue;
+    for (let k = 0; k < 200; k++) { const m = (lo + hi) / 2; h(m) > 0 ? hi = m : lo = m; }
+    const De = (lo + hi) / 2, D = De - Ue * g;
+    const rho = Ue * g / De, dFdg = kappa * e * Ue * D / (De * De) - alfa * a * Ue * Math.pow(De, -alfa - 1);
+    pts.push({ D, e, dF: kappa * rho + dFdg * (-g * (1 - g) / s) });
+  }
+  const f = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const u = pts[i].dF - 1, w = pts[i + 1].dF - 1;
+    if (u * w < 0) { const t = u / (u - w); const D = pts[i].D + t * (pts[i + 1].D - pts[i].D); const e = pts[i].e + t * (pts[i + 1].e - pts[i].e); if (D >= 3 && D <= 120) f.push({ D, e }); }
+  }
+  return f.sort((p, r) => p.D - r.D);
+}
+
+/* ===================== Gráficas SVG sin librerías ===================== */
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, at, padre) { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (padre) padre.appendChild(n); return n; }
+function grafica(svg, o) {
+  svg.textContent = '';
+  const W = svg.viewBox.baseVal.width, Hh = svg.viewBox.baseVal.height, m = { l: 48, r: 12, t: 12, b: 42 };
+  const fx = o.xlog ? (x => Math.log10(x)) : (x => x);
+  const [x0, x1] = o.xlim.map(fx), [y0, y1] = o.ylim;
+  const X = x => m.l + (fx(x) - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = y => Hh - m.b - (y - y0) / (y1 - y0) * (Hh - m.t - m.b);
+  const ejes = el('g', { style: 'font-family:var(--fuente-ui);font-size:12.5px;fill:var(--texto-tenue)' }, svg);
+  for (const t of o.xticks) { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: Hh - m.b, style: 'stroke:var(--rejilla)' }, ejes); el('text', { x: X(t), y: Hh - m.b + 17, 'text-anchor': 'middle' }, ejes).textContent = t; }
+  for (const t of o.yticks) { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), style: 'stroke:var(--rejilla)' }, ejes); el('text', { x: m.l - 7, y: Y(t) + 4, 'text-anchor': 'end' }, ejes).textContent = t; }
+  el('text', { x: (m.l + W - m.r) / 2, y: Hh - 5, 'text-anchor': 'middle', style: 'fill:var(--marca-primario);font-weight:600' }, ejes).textContent = o.xlabel;
+  el('text', { x: 13, y: (m.t + Hh - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 13 ${(m.t + Hh - m.b) / 2})`, style: 'fill:var(--marca-primario);font-weight:600' }, ejes).textContent = o.ylabel;
+  const clip = 'c' + Math.random().toString(36).slice(2);
+  const cp = el('clipPath', { id: clip }, svg); el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: Hh - m.t - m.b, rx: 6 }, cp);
+  const capa = el('g', { 'clip-path': `url(#${clip})` }, svg);
+  for (const b of (o.bandas || [])) el('rect', { x: X(b.x0), y: m.t, width: X(b.x1) - X(b.x0), height: Hh - m.t - m.b, style: `fill:${b.color};opacity:.12` }, capa);
+  for (const v of (o.vlines || [])) el('line', { x1: X(v.x), x2: X(v.x), y1: m.t, y2: Hh - m.b, style: `stroke:${v.color};stroke-width:${v.w || 1.5};stroke-dasharray:${v.dash || 'none'}` }, capa);
+  for (const s of o.series) {
+    if (s.puntos) { for (let i = 0; i < s.x.length; i++) if (isFinite(s.y[i])) el('circle', { cx: X(s.x[i]), cy: Y(s.y[i]), r: s.r || 1.6, style: `fill:${s.color}` }, capa); continue; }
+    let d = ''; for (let i = 0; i < s.x.length; i++) if (isFinite(s.y[i])) d += (d ? 'L' : 'M') + X(s.x[i]).toFixed(1) + ' ' + Y(s.y[i]).toFixed(1);
+    el('path', { d, fill: 'none', style: `stroke:${s.color};stroke-width:${s.w || 2};stroke-dasharray:${s.dash || 'none'};stroke-linejoin:round;stroke-linecap:round` }, capa);
+  }
+  el('line', { x1: m.l, x2: W - m.r, y1: Hh - m.b, y2: Hh - m.b, style: 'stroke:var(--texto-tenue);stroke-width:1' }, svg);
+  return { X, Y, m, W, Hh };
+}
+
+/* ===================== El turpial posado en el punto de operación ===================== */
+let posAve = null, aveG = null;
+function colocarAve(x, y, salto = true, espejo = false) {
+  // Las patas del ave quedan en (1210, 1578) del dibujo de 2048 x 2048; escala 0,06 (unos 83 px de ancho)
+  const svg = $('gBif'), k = 0.06, FX = 1210, FY = 1578, tx = espejo ? x + FX * k : x - FX * k, ty = y - FY * k;
+  if (aveG && aveG.isConnected) aveG.remove();
+  aveG = el('g', { 'aria-hidden': 'true', style: 'pointer-events:none' }, svg);
+  const u = el('use', { href: '#ave' }, aveG);
+  aveG.setAttribute('transform', `translate(${tx} ${ty}) scale(${espejo ? -k : k} ${k})`);
+  if (MOVIMIENTO && salto && posAve && !espejo) {
+    const dx = posAve.tx - tx, dy = posAve.ty - ty, alto = Math.min(40, 12 + Math.hypot(dx, dy) * 0.25);
+    if (Math.hypot(dx, dy) > 0.5) u.animate([
+      { transform: `translate(${dx / k}px, ${dy / k}px)` },
+      { transform: `translate(${dx / (2 * k)}px, ${dy / (2 * k) - alto / k}px)`, offset: 0.5 },
+      { transform: 'translate(0, 0)' }
+    ], { duration: 380, easing: 'cubic-bezier(.3,.7,.4,1)' });
+  }
+  posAve = { tx: x - FX * k, ty };
+}
+
+/* ===================== Estado y controles ===================== */
+const $ = id => document.getElementById(id);
+const NOMINAL = { D: 10, theta: 37, s: 1, N: 1000 };
+const estado = { version: 'v0', comp: 'lit-Shi2021', ...NOMINAL };
+const Dde = v => 3 * Math.pow(40, v / 1000), vDe = D => Math.round(1000 * Math.log(D / 3) / Math.log(40));
+const fmt = (x, d = 1) => isFinite(x) ? x.toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+
+for (const id of Object.keys(REGISTRO)) {
+  const mv = REGISTRO[id], t = `${id} · ${mv.nombre}`;
+  $('selVersion').add(new Option(t, id)); $('selComp').add(new Option(t, id));
+}
+$('selComp').add(new Option('ninguna', ''));
+function aControles() {
+  $('selVersion').value = estado.version; $('selComp').value = estado.comp;
+  $('rD').value = vDe(estado.D); $('rT').value = estado.theta; $('rS').value = estado.s; $('rN').value = estado.N;
+}
+function deControles() {
+  estado.version = $('selVersion').value; estado.comp = $('selComp').value;
+  estado.D = Dde(+$('rD').value); estado.theta = +$('rT').value; estado.s = +$('rS').value; estado.N = +$('rN').value;
+}
+function pintarControles() {
+  document.querySelectorAll('input[type=range]').forEach(r => r.style.setProperty('--p', (100 * (r.value - r.min) / (r.max - r.min)) + '%'));
+  document.querySelectorAll('[data-esc]').forEach(b => { const [D, t] = b.dataset.esc.split(',').map(Number); b.setAttribute('aria-pressed', String(Math.abs(estado.D - D) < 0.06 && Math.abs(estado.theta - t) < 0.05)); });
+}
+let pendiente = false;
+function programar() { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; deControles(); dibujar(); }); } }
+['selVersion', 'selComp', 'rD', 'rT', 'rS', 'rN'].forEach(id => $(id).addEventListener('input', programar));
+document.querySelectorAll('[data-esc]').forEach(b => b.addEventListener('click', () => { const [D, t] = b.dataset.esc.split(',').map(Number); estado.D = D; estado.theta = t; aControles(); dibujar(); }));
+$('bRestaurar').addEventListener('click', () => { Object.assign(estado, NOMINAL); aControles(); dibujar(); });
+
+/* ===================== Lectura para quien decide ===================== */
+function clasificar(version, q) {
+  const p = atractor(version, q, H(q.D)), o = atractor(version, q, BASE.c + 1);
+  const min = Math.min(...p), max = Math.max(...p);
+  const fp = p[p.length - 1], fo = o[o.length - 1], h = H(q.D), r = { fp, fo, h, min, max };
+  if (!REGISTRO[version].lazo) return { ...r, tipo: 'sinlazo' };
+  if (max - min > 0.05) return { ...r, tipo: 'oscila' };
+  if (Math.abs(fp - fo) > 0.5) return { ...r, tipo: 'biestable' };
+  if (fp < h - 0.3) return { ...r, tipo: 'ayuda' };
+  if (fp > h + 0.3) return { ...r, tipo: 'contamina' };
+  return { ...r, tipo: 'apagado' };
+}
+const ICONO = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const REGIMEN = {
+  ayuda:     { t: 'El lazo ayuda',           c: 'estable',     i: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>' },
+  contamina: { t: 'El lazo contamina',       c: 'inestable',   i: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/>' },
+  biestable: { t: 'Depende del arranque',    c: 'bifurcacion', i: '<path d="M12 21v-8"/><path d="M12 13L6 4"/><path d="M12 13l6-9"/>' },
+  oscila:    { t: 'El lazo oscila',          c: 'alerta',      i: '<path d="M2 12c2-7 4-7 6 0s4 7 6 0 4-7 6 0"/>' },
+  apagado:   { t: 'El lazo no se enciende',  c: 'neutro',      i: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>' },
+  sinlazo:   { t: 'Modelo sin lazo',         c: 'neutro',      i: '<path d="M4 6c2 9 7 12 16 12"/>' }
+};
+function textoLectura(r, q) {
+  const D = fmt(q.D), h = fmt(r.h), fp = fmt(r.fp), fo = fmt(r.fo), red = fmt(100 * (r.h - r.fp) / r.h, 0);
+  switch (r.tipo) {
+    case 'ayuda': return `Con ${D} h transcritas el autoentrenamiento ayuda. El error baja de ${h} % a ${fp} %, un ${red} % menos. Vale la pena encenderlo.`;
+    case 'contamina': return `Con ${D} h transcritas el autoentrenamiento contamina. El error sube de ${h} % a ${fp} %. Conviene no encenderlo o hacer la compuerta más exigente.`;
+    case 'biestable': return `Con ${D} h el resultado depende del modelo con que se arranque. Solo con sus horas queda en ${fp} %. Con un modelo mejor, por ejemplo uno transferido de otra lengua, llega a ${fo} %.`;
+    case 'oscila': return `Con ${D} h el lazo no se estabiliza. La compuerta se abre y se cierra por turnos y el error oscila entre ${fmt(r.min)} % y ${fmt(r.max)} %. Una compuerta más suave o más horas lo calman.`;
+    case 'sinlazo': return `La ley de potencia sola predice un error de ${h} % con ${D} h. Esta versión no dice cuándo conviene encender el autoentrenamiento, y ahí está el aporte de TURPIAL.`;
+    default: return `Con ${D} h el modelo todavía no supera la compuerta, así que el autoentrenamiento no se enciende y el error se queda en ${h} %. Hace falta transcribir más horas o aceptar un umbral más alto.`;
+  }
+}
+function pintarHeroe(r, q) {
+  REG_ACTUAL = r.tipo;
+  const R = REGIMEN[r.tipo], chip = $('chipRegimen');
+  chip.className = 'regimen ' + R.c; chip.innerHTML = ICONO(R.i) + `<span>${R.t}</span>`;
+  $('lectura').textContent = textoLectura(r, q);
+  const pct = x => `${fmt(x)}<small>%</small>`;
+  $('kSin').innerHTML = pct(r.h);
+  const rangoKpi = (a, b) => `<span style="font-size:27px;white-space:nowrap">${fmt(Math.min(a, b))} – ${fmt(Math.max(a, b))}</span><small>%</small>`;
+  $('kCon').innerHTML = r.tipo === 'oscila' ? rangoKpi(r.min, r.max) : r.tipo === 'biestable' ? rangoKpi(r.fp, r.fo) : pct(r.fp);
+  $('kConNota').textContent = r.tipo === 'biestable' ? `${fmt(r.fp)} % solo con sus horas, ${fmt(r.fo)} % con un modelo mejor`
+    : r.tipo === 'sinlazo' ? 'esta versión no tiene lazo' : r.tipo === 'oscila' ? 'oscila entre esos dos valores' : 'después de estabilizarse';
+  const dif = r.tipo === 'oscila' ? (r.min + r.max) / 2 - r.h : r.tipo === 'biestable' ? r.fo - r.h : r.fp - r.h, k = $('kCambio');
+  if (r.tipo === 'biestable') { k.className = 'kpi-num baja'; k.innerHTML = `−${fmt(Math.abs(dif))}<small>pp</small>`; $('kCambioNota').textContent = 'solo si se arranca con un modelo mejor. Si no, sin cambio'; }
+  else if (Math.abs(dif) < 0.05) { k.className = 'kpi-num'; k.innerHTML = `0,0<small>pp</small>`; $('kCambioNota').textContent = 'sin cambio frente a no usar el lazo'; }
+  else { k.className = 'kpi-num ' + (dif < 0 ? 'baja' : 'sube'); k.innerHTML = `${dif < 0 ? '−' : '+'}${fmt(Math.abs(dif))}<small>pp</small>`; $('kCambioNota').textContent = `${fmt(100 * Math.abs(dif) / r.h, 0)} % ${dif < 0 ? 'menos' : 'más'} error que sin el lazo`; }
+}
+
+/* ===================== Dibujo ===================== */
+function rango(a, b, p) { const r = []; for (let x = a; x <= b + 1e-9; x += p) r.push(x); return r; }
+let ESC = null, tMet = 0;
+function dibujarSerie(k = 40) {
+  const { q, sp, so, ymax } = ESC, n = [...Array(k + 1).keys()];
+  const g1 = grafica($('gSerie'), { xlim: [0, 40], ylim: [15, ymax], xticks: [0, 10, 20, 30, 40], yticks: rango(20, ymax, 10), xlabel: 'ronda de autoentrenamiento', ylabel: 'WER (%)',
+    series: [{ x: [0, 40], y: [q.theta, q.theta], color: 'var(--alerta)', w: 1.4, dash: '6 5' }, { x: [0, 40], y: [H(q.D), H(q.D)], color: 'var(--texto-tenue)', w: 1.6, dash: '1 5' },
+      { x: n, y: so.slice(0, k + 1), color: 'var(--marca-secundario)', w: 2.2, dash: '7 6' }, { x: n, y: sp.slice(0, k + 1), color: 'var(--marca-primario)', w: 2.8 }] });
+  ESC.g1 = g1;
+  el('text', { x: g1.X(39.5), y: g1.Y(q.theta) - 7, 'text-anchor': 'end', style: 'font-family:var(--fuente-ui);font-size:12.5px;fill:var(--alerta);font-weight:600' }, $('gSerie')).textContent = 'compuerta θ';
+  if (k < 40) for (const [s, c] of [[so, 'var(--marca-secundario)'], [sp, 'var(--marca-primario)']])
+    el('circle', { cx: g1.X(k), cy: g1.Y(s[k]), r: 6, style: `fill:${c};stroke:var(--neutro-superficie);stroke-width:2.5` }, $('gSerie'));
+}
+function dibujarRetorno(k = 0) {
+  const { ee, ff, sp, so } = ESC;
+  const series = [{ x: [15, 80], y: [15, 80], color: 'var(--texto-tenue)', w: 1.4, dash: '1 5' }, { x: ee, y: ff, color: 'var(--marca-acento-texto)', w: 3 }];
+  // Trazo en escalera (telaraña): de la diagonal a la curva y de vuelta a la diagonal, una vez por ronda
+  if (k > 0) for (const [s, c, d] of [[so, 'var(--marca-secundario)', '5 4'], [sp, 'var(--marca-primario)', 'none']]) {
+    const x = [s[0]], y = [s[0]]; for (let i = 0; i < k; i++) { x.push(s[i], s[i + 1]); y.push(s[i + 1], s[i + 1]); }
+    series.push({ x, y, color: c, w: 1.8, dash: d });
+  }
+  const g2 = grafica($('gRetorno'), { xlim: [15, 80], ylim: [15, 80], xticks: [20, 40, 60, 80], yticks: [20, 40, 60, 80], xlabel: 'WER en la ronda n (%)', ylabel: 'WER en la ronda n+1 (%)', series });
+  for (let i = 0; i < ee.length - 1; i++) {
+    const u = ff[i] - ee[i], w = ff[i + 1] - ee[i + 1];
+    if (u * w < 0) { const t = u / (u - w), e = ee[i] + t * (ee[i + 1] - ee[i]); const pend = (ff[i + 1] - ff[i]) / (ee[i + 1] - ee[i]); const est = Math.abs(pend) < 1;
+      el('circle', { cx: g2.X(e), cy: g2.Y(e), r: 6.5, style: `fill:${est ? 'var(--estable)' : 'var(--neutro-superficie)'};stroke:${est ? 'var(--neutro-superficie)' : 'var(--inestable)'};stroke-width:2.5` }, $('gRetorno')); }
+  }
+  if (k > 0) for (const [s, c] of [[so, 'var(--marca-secundario)'], [sp, 'var(--marca-primario)']])
+    el('circle', { cx: g2.X(s[k]), cy: g2.Y(s[k]), r: 4.5, style: `fill:${c};stroke:var(--neutro-superficie);stroke-width:2` }, $('gRetorno'));
+}
+function dibujar() {
+  if (sim.modo) { if (sim.modo === 'rondas') clearTimeout(sim.id); else cancelAnimationFrame(sim.id); sim.modo = null; pintarTransporte(); estadoSim('Simulación detenida', 0); }
+  const q = { D: estado.D, theta: estado.theta, s: estado.s, N: estado.N };
+  const mv = REGISTRO[estado.version];
+  $('oD').textContent = fmt(q.D) + ' h'; $('oT').textContent = fmt(q.theta) + ' %'; $('oS').textContent = fmt(q.s, 2) + ' pp'; $('oN').textContent = q.N.toLocaleString('es-CO');
+  $('ctrlS').hidden = !mv.usaS; $('ctrlN').hidden = !mv.usaN;
+  $('insVersion').textContent = estado.version === 'lit-Shi2021' ? 'Versión externa · Shi 2021' : `TURPIAL‑Core v${mv.semver}`;
+  const iv = $('insVerif');   // la verificación ×2 se corrió sobre v0; las demás versiones no la heredan
+  if (estado.version === 'v0') { iv.innerHTML = VERIF && VERIF.pasa ? ICONO('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'Verificado ×2' : 'Verificación pendiente'; iv.className = 'insignia' + (VERIF && VERIF.pasa ? ' ok' : ''); }
+  else if (estado.version === 'v1') { iv.textContent = 'v1 por verificar en el Atlas'; iv.className = 'insignia aviso'; }
+  else { iv.textContent = 'Versión de la literatura'; iv.className = 'insignia'; }
+  pintarControles();
+
+  const r = clasificar(estado.version, q);
+  pintarHeroe(r, q);
+
+  // M3 · datos de la serie y del mapa de retorno
+  const sp = serie(estado.version, q, H(q.D)), so = serie(estado.version, q, BASE.c + 1);
+  const ee = [], ff = [], paso = mv.paso; for (let i = 0; i <= 300; i++) { const e = 17.5 + i * (80 - 17.5) / 300; ee.push(e); ff.push(paso(e, q)); }
+  ESC = { q, r, sp, so, ee, ff, ymax: Math.max(60, Math.ceil(Math.max(...sp, ...so, q.theta) / 10) * 10) };
+  dibujarSerie(); dibujarRetorno();
+
+  // M4 · bifurcación
+  const b = barrido(estado.version, q, 3, 120, 300, 400, 40);
+  const sx = [], sy = [], vx = [], vy = [];
+  b.D.forEach((D, j) => { b.ida[j].slice(-20).forEach(e => { sx.push(D); sy.push(e); }); b.vuelta[j].slice(-20).forEach(e => { vx.push(D); vy.push(e); }); });
+  const series = [{ x: b.D, y: b.D.map(H), color: 'var(--texto-tenue)', w: 1.6, dash: '1 5' },
+    { x: vx, y: vy, puntos: true, color: 'var(--marca-acento-texto)', r: 2.2 }, { x: sx, y: sy, puntos: true, color: 'var(--marca-primario)', r: 1.5 }];
+  if (estado.comp && estado.comp !== estado.version) {
+    const bc = barrido(estado.comp, q, 3, 120, 150, 300, 10);
+    series.unshift({ x: bc.D, y: bc.ida.map(v => v[v.length - 1]), color: 'var(--marca-secundario)', w: 2.2, dash: '8 6' });
+    $('leyComp').innerHTML = `<i style="border-color:var(--marca-secundario);border-top-style:dashed"></i>comparación · ${estado.comp}`;
+  } else $('leyComp').textContent = '';
+  const folds = (estado.version === 'v0') ? foldsAnaliticos(q.theta, q.s) : [];
+  const bandas = folds.length === 2 ? [{ x0: folds[0].D, x1: folds[1].D, color: 'var(--bifurcacion)' }] : [];
+  const g3 = grafica($('gBif'), { xlog: true, xlim: [3, 120], ylim: [15, 85], xticks: [3, 5, 10, 20, 50, 100], yticks: [20, 30, 40, 50, 60, 70, 80], xlabel: 'D · horas transcritas por personas (escala logarítmica)', ylabel: 'WER al que llega el lazo (%)',
+    bandas, vlines: [...folds.map(f => ({ x: f.D, color: 'var(--c1s)', w: 1.8 })), { x: q.D, color: 'var(--marca-secundario)', w: 1.6, dash: '4 5' }], series });
+  folds.forEach((f, i) => { el('circle', { cx: g3.X(f.D), cy: g3.Y(f.e), r: 6, style: 'fill:var(--bifurcacion);stroke:var(--neutro-superficie);stroke-width:2' }, $('gBif')); el('text', { x: g3.X(f.D) + (i ? 7 : -7), y: 30, 'text-anchor': i ? 'start' : 'end', style: 'font-family:var(--fuente-ui);font-size:13px;fill:var(--c1s);font-weight:600' }, $('gBif')).textContent = `fold ${fmt(f.D, 2)} h`; });
+  if (bandas.length) el('text', { x: (g3.X(folds[0].D) + g3.X(folds[1].D)) / 2, y: g3.Hh - g3.m.b - 10, 'text-anchor': 'middle', style: 'font-family:var(--fuente-ui);font-size:12.5px;fill:var(--bifurcacion);font-weight:700;paint-order:stroke;stroke:var(--neutro-superficie);stroke-width:5px;stroke-linejoin:round' }, $('gBif')).textContent = 'biestable';
+  ESC.g3 = g3; ESC.b = b; colocarAve(g3.X(q.D), g3.Y(r.fp));
+  $('gBif').setAttribute('aria-label', `Diagrama de bifurcación del WER frente a las horas transcritas. Con ${fmt(q.D)} h el lazo llega a ${fmt(r.fp)} %.` + (folds.length === 2 ? ` Zona biestable entre ${fmt(folds[0].D)} y ${fmt(folds[1].D)} h.` : ''));
+  $('gSerie').setAttribute('aria-label', `Serie del WER por ronda. Solo con sus horas termina en ${fmt(ESC.sp[40])} %, con un modelo mejor en ${fmt(ESC.so[40])} %.`);
+
+  // M5 · ficha de versiones
+  const fv = (m2, et) => `<div><p style="margin:8px 0 2px"><b>${et} ${m2.semver === 'externa' ? '' : 'v' + m2.semver}</b> · ${m2.nombre}</p><pre>${m2.ecuaciones}</pre><div class="nota"><b>Cambios.</b> ${m2.cambios}</div><div class="nota"><b>Supuestos.</b> ${m2.supuestos.join('. ')}.</div></div>`;
+  $('fichaVersion').innerHTML = fv(mv, 'Elegida') + (estado.comp ? fv(REGISTRO[estado.comp], 'Comparación') : '');
+
+  // M5 · las tres versiones con los mismos controles
+  const TONO = { estable: 'var(--estable)', inestable: 'var(--inestable)', bifurcacion: 'var(--bifurcacion)', alerta: 'var(--alerta)', neutro: 'var(--marca-secundario)' };
+  $('tComparacion').innerHTML = `<tr><th>Versión</th><th>Solo con sus horas</th><th>Con un modelo mejor</th><th>Cambio frente a no usar el lazo</th><th>Lectura</th></tr>` + Object.keys(REGISTRO).map(id => {
+    const c = id === estado.version ? r : clasificar(id, q), R = REGIMEN[c.tipo], dif = c.fp - c.h;
+    return `<tr class="${id === estado.version ? 'actual' : ''}"><td>${id}${id === estado.version ? ' · elegida' : ''}</td><td class="num">${fmt(c.fp)} %</td><td class="num">${fmt(c.fo)} %</td><td class="num">${Math.abs(dif) < 0.05 ? '0,0' : (dif < 0 ? '−' : '+') + fmt(Math.abs(dif))} pp</td><td><span class="punto" style="--tono:${TONO[R.c]}"></span>${R.t}</td></tr>`;
+  }).join('');
+  clearTimeout(tMet); tMet = setTimeout(() => metricas(q, r), 200);
+}
+
+/* ===================== M7 · Métricas y S3* · Verificación ===================== */
+let VERIF = null;
+function verificar() {
+  const q = { theta: 37, s: 1, N: 1000 };
+  const an = foldsAnaliticos(37, 1);
+  const b = barrido('v0', q, 5, 25, 1500, 1500, 10);
+  const ida = saltoMayor(b.D, b.ida), vuelta = saltoMayor(b.D, b.vuelta);
+  const b2 = barrido('v0', q, 5, 25, 1500, 3000, 10);   // contra artefactos: el doble de transitorio
+  const ida2 = saltoMayor(b2.D, b2.ida), vuelta2 = saltoMayor(b2.D, b2.vuelta);
+  const res = (n, a, m, d) => ({ n, a, m, err: Math.abs(m - a) / a * 100, d });
+  VERIF = { filas: [
+    res('Fold superior, v0, θ = 37 %, s = 1 pp', an.length > 1 ? an[1].D : NaN, ida, 'salto de ida'),
+    res('Fold inferior, v0, θ = 37 %, s = 1 pp', an.length ? an[0].D : NaN, vuelta, 'salto de vuelta')],
+    artefacto: Math.abs(ida2 - ida) < 0.02 && Math.abs(vuelta2 - vuelta) < 0.02, ida2, vuelta2 };
+  VERIF.pasa = VERIF.filas.every(f => f.err < 1) && VERIF.artefacto;
+  const fil = VERIF.filas.map(f => `<tr><td>${f.n}</td><td class="num">${fmt(f.a, 3)} h</td><td class="num">${fmt(f.m, 3)} h <span class="nota">(${f.d})</span></td><td class="num">${fmt(f.err, 2)} %</td><td class="${f.err < 1 ? 'pasa' : 'falla'}">${f.err < 1 ? 'PASA' : 'FALLA'}</td></tr>`).join('');
+  $('tVerif').innerHTML = `<tr><th>Prueba</th><th>Analítico</th><th>Numérico</th><th>Error</th><th></th></tr>${fil}
+    <tr><td>Contra artefactos, el doble de transitorio (3000 rondas)</td><td colspan="2" class="num">ida ${fmt(VERIF.ida2, 3)} h · vuelta ${fmt(VERIF.vuelta2, 3)} h</td><td>sin cambio</td><td class="${VERIF.artefacto ? 'pasa' : 'falla'}">${VERIF.artefacto ? 'PASA' : 'FALLA'}</td></tr>
+    <tr><td>Referencia MATLAB del Atlas V0</td><td class="num">11,894 · 9,121 h</td><td class="num">11,882 · 9,118 h</td><td colspan="2" class="nota">MS26_E13_verificacion.txt</td></tr>`;
+  const ins = $('insVerif');
+  ins.innerHTML = VERIF.pasa ? ICONO('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'Verificado ×2' : 'Verificación pendiente'; ins.className = 'insignia' + (VERIF.pasa ? ' ok' : '');
+  $('estVerif').textContent = VERIF.pasa ? 'pasa' : 'falla'; $('estVerif').className = 'estado ' + (VERIF.pasa ? 'verde' : 'ambar');
+}
+function metricas(q, r) {
+  // 20 barridos completos seguidos: un solo barrido dura menos que la resolución del reloj del navegador
+  const t0 = performance.now(); for (let i = 0; i < 20; i++) barrido(estado.version, q, 3, 120, 300, 400, 10); const med = (performance.now() - t0) / 20;
+  let iguales = 0, total = 0;
+  for (const dt of [-1, 0, 1]) for (const fs of [0.5, 1, 2]) { total++; if (clasificar(estado.version, { ...q, theta: q.theta + dt, s: q.s * fs, N: q.N / fs }).tipo === r.tipo) iguales++; }
+  const errV = VERIF ? Math.max(...VERIF.filas.map(f => f.err)) : NaN;
+  $('tMetricas').innerHTML = `<tr><th>Métrica</th><th>Valor</th></tr>
+    <tr><td>Error de la verificación ×2, el mayor</td><td class="num">${fmt(errV, 2)} %</td></tr>
+    <tr><td>Tiempo de cómputo por barrido completo, promedio de 20</td><td class="num">${med < 0.05 ? 'menos de 0,1' : fmt(med, 1)} ms</td></tr>
+    <tr><td>Robustez, la lectura no cambia con θ ± 1 pp y ancho entre ×0,5 y ×2</td><td class="num">${iguales} de ${total}</td></tr>
+    <tr><td>Utilidad, diferencia frente a la ley de potencia sola</td><td class="num">${fmt(Math.abs(r.fp - r.h) < 0.05 ? 0 : r.fp - r.h)} pp</td></tr>
+    <tr><td colspan="2" class="nota">Pendiente para el 17‑dic. Robustez sobre todo el plano (D, θ) y utilidad medida como cambio en la decisión recomendada.</td></tr>`;
+}
+
+$('tParams').innerHTML = [
+  ['a = 140,40', 'amplitud de la ley de potencia · Shi et al. (2021), náhuatl'],
+  ['α = 0,730', 'exponente de escala · Shi et al. (2021)'],
+  ['c = 17,24 %', 'piso del error · Shi et al. (2021)'],
+  [`κ = ${fmt(BASE.kappa, 4)}`, 'error que se hereda · calibrado con Bartelds et al. (2023), gronings'],
+  ['φ = 0,60', 'valor de una hora automática · Kahn et al. (2020)'],
+  ['U = 100 h', 'audio sin transcribir · escenario supuesto']
+].map(f => `<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('');
+/* ===================== Simulación animada ===================== */
+const sim = { modo: null, id: 0 };
+let REG_ACTUAL = 'apagado';
+let VEL = 1;
+const IC_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>';
+const IC_STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>';
+const IC_RUTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3"/></svg>';
+function pintarTransporte() {
+  const r = $('bRondas'), b = $('bRecorrer');
+  r.innerHTML = sim.modo === 'rondas' ? IC_STOP + '<span>Detener</span>' : IC_PLAY + '<span>Simular rondas</span>';
+  b.innerHTML = sim.modo === 'barrido' ? IC_STOP + '<span>Detener</span>' : IC_RUTA + '<span>Recorrer ida y vuelta</span>';
+  r.disabled = sim.modo === 'barrido'; b.disabled = sim.modo === 'rondas';
+}
+function estadoSim(texto, fraccion) { $('simTexto').textContent = texto; $('simBarra').style.width = (100 * fraccion) + '%'; }
+function detener() { if (sim.modo) { aControles(); dibujar(); } }
+
+// Ronda a ronda en el punto de operación: la serie crece, el mapa de retorno traza la escalera y el turpial sigue el error
+function simularRondas() {
+  if (sim.modo) { detener(); return; }
+  const { sp, so, q, g3 } = ESC;
+  let fin = 40;
+  for (let i = 10; i < 40; i++) if (Math.abs(sp[i] - sp[i - 1]) < 0.005 && Math.abs(so[i] - so[i - 1]) < 0.005) { fin = Math.min(40, i + 1); break; }
+  sim.modo = 'rondas'; pintarTransporte();
+  let k = 0;
+  const paso = () => {
+    if (sim.modo !== 'rondas') return;
+    dibujarSerie(k); dibujarRetorno(k); colocarAve(g3.X(q.D), g3.Y(sp[k]));
+    if (k >= fin) { sim.modo = null; pintarTransporte(); estadoSim(`Se estabiliza en ${fin} rondas. Solo con sus horas ${fmt(sp[fin])} %, con un modelo mejor ${fmt(so[fin])} %`, 1); return; }
+    estadoSim(`Ronda ${k} de ${fin} · solo con sus horas ${fmt(sp[k])} % · con un modelo mejor ${fmt(so[k])} %`, k / fin);
+    k++; sim.id = setTimeout(paso, 460 / VEL);
+  };
+  paso();
+}
+
+// Ida y vuelta por las horas sin reiniciar el modelo: el rastro muestra la histéresis
+function recorrer() {
+  if (sim.modo) { detener(); return; }
+  const { q, g3 } = ESC, paso = REGISTRO[estado.version].paso, N = 240;
+  const Ds = []; for (let j = 0; j < N; j++) Ds.push(3 * Math.pow(40, j / (N - 1)));
+  const ruta = [...Ds, ...Ds.slice().reverse()];
+  const capa = el('g', { style: 'pointer-events:none' }, $('gBif'));
+  const pIda = el('path', { fill: 'none', style: 'stroke:var(--marca-primario);stroke-width:6;opacity:.30;stroke-linecap:round;stroke-linejoin:round' }, capa);
+  const pVuelta = el('path', { fill: 'none', style: 'stroke:var(--marca-acento);stroke-width:6;opacity:.75;stroke-linecap:round;stroke-linejoin:round' }, capa);
+  let e = H(3), i = 0, dIda = '', dVuelta = '', D = 3;
+  sim.modo = 'barrido'; pintarTransporte();
+  const cuadro = () => {
+    if (sim.modo !== 'barrido') return;
+    for (let s = 0; s < VEL && i < ruta.length; s++, i++) {
+      D = ruta[i]; const qq = { ...q, D }; for (let n = 0; n < 120; n++) e = paso(e, qq);
+      const pt = g3.X(D).toFixed(1) + ' ' + g3.Y(e).toFixed(1);
+      if (i < N) dIda += (dIda ? 'L' : 'M') + pt; else dVuelta += (dVuelta ? 'L' : 'M') + pt;
+    }
+    pIda.setAttribute('d', dIda); if (dVuelta) pVuelta.setAttribute('d', dVuelta);
+    colocarAve(g3.X(D), g3.Y(e), false, i > N);
+    const r = $('rD'); r.value = vDe(D); r.style.setProperty('--p', (r.value / 10) + '%'); $('oD').textContent = fmt(D) + ' h';
+    if (i >= ruta.length) {
+      sim.modo = null; pintarTransporte(); aControles(); pintarControles(); $('oD').textContent = fmt(estado.D) + ' h';
+      estadoSim('Recorrido completo. Donde el rastro amarillo de la vuelta se separa del gris de la ida hay histéresis', 1); return;
+    }
+    estadoSim(`${i <= N ? 'Ida' : 'Vuelta'} · ${fmt(D)} h transcritas · WER ${fmt(e)} %`, i / ruta.length);
+    sim.id = requestAnimationFrame(cuadro);
+  };
+  cuadro();
+}
+$('bRondas').addEventListener('click', simularRondas);
+$('bRecorrer').addEventListener('click', recorrer);
+$('bVel').addEventListener('click', () => { VEL = VEL === 1 ? 2 : VEL === 2 ? 4 : 1; $('bVel').textContent = VEL + '×'; $('bVel').setAttribute('aria-label', 'Velocidad de la simulación, ' + VEL + ' veces'); });
+pintarTransporte();
+
+/* ===================== Valores exactos al pasar el cursor, y arrastre sobre el diagrama ===================== */
+let pistaG = null;
+function quitarPista() { if (pistaG && pistaG.isConnected) pistaG.remove(); }
+function pista(svg, g, x, lineas) {
+  quitarPista();
+  pistaG = el('g', { style: 'pointer-events:none' }, svg);
+  el('line', { x1: x, x2: x, y1: g.m.t, y2: g.Hh - g.m.b, style: 'stroke:var(--marca-primario);stroke-width:1;opacity:.35' }, pistaG);
+  const ancho = Math.max(...lineas.map(s => s.length)) * 7.2 + 22, alto = lineas.length * 18 + 12;
+  const bx = x + 14 + ancho > g.W - g.m.r ? x - 14 - ancho : x + 14, by = g.m.t + 8;
+  el('rect', { x: bx, y: by, width: ancho, height: alto, rx: 10, style: 'fill:var(--neutro-superficie);stroke:var(--borde);filter:drop-shadow(0 4px 10px rgba(27,25,23,.18))' }, pistaG);
+  lineas.forEach((s, i) => { el('text', { x: bx + 11, y: by + 20 + i * 18, style: `font-family:var(--fuente-ui);font-size:12.5px;font-weight:${i ? 500 : 700};fill:var(--marca-primario)` }, pistaG).textContent = s; });
+}
+const enSVG = (svg, ev) => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
+(function interaccionDiagrama() {
+  const svg = $('gBif'); let activo = false;
+  const fraccion = ev => { const pt = enSVG(svg, ev), { m, W } = ESC.g3; return Math.min(1, Math.max(0, (pt.x - m.l) / (W - m.l - m.r))); };
+  const mover = ev => { if (!ESC || !ESC.g3) return; $('rD').value = Math.round(1000 * fraccion(ev)); programar(); };
+  const leer = ev => {
+    if (!ESC || !ESC.g3 || !ESC.b || sim.modo) return;
+    const f = fraccion(ev), j = Math.round(f * (ESC.b.D.length - 1)), D = ESC.b.D[j], ida = ESC.b.ida[j], vuelta = ESC.b.vuelta[j], a = ida[ida.length - 1], v = vuelta[vuelta.length - 1];
+    pista(svg, ESC.g3, ESC.g3.X(D), Math.abs(a - v) < 0.05 ? [`${fmt(D)} h transcritas`, `WER ${fmt(a)} %`] : [`${fmt(D)} h transcritas`, `ida ${fmt(a)} %`, `vuelta ${fmt(v)} %`]);
+  };
+  svg.addEventListener('pointerdown', ev => { activo = true; quitarPista(); svg.setPointerCapture(ev.pointerId); mover(ev); });
+  svg.addEventListener('pointermove', ev => { if (activo) mover(ev); else leer(ev); });
+  ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, () => { activo = false; }));
+  svg.addEventListener('pointerleave', quitarPista);
+})();
+(function pistaSerie() {
+  const svg = $('gSerie');
+  svg.addEventListener('pointermove', ev => {
+    if (!ESC || !ESC.g1 || sim.modo) return;
+    const pt = enSVG(svg, ev), { m, W } = ESC.g1, n = Math.round(Math.min(1, Math.max(0, (pt.x - m.l) / (W - m.l - m.r))) * 40);
+    pista(svg, ESC.g1, ESC.g1.X(n), [`ronda ${n}`, `solo con sus horas ${fmt(ESC.sp[n])} %`, `con un modelo mejor ${fmt(ESC.so[n])} %`]);
+  });
+  svg.addEventListener('pointerleave', quitarPista);
+})();
+
+/* ===================== Fondo vivo: constelación de voces ===================== */
+// Bosque de noche abstracto. Las voces (nodos) se unen con filamentos curvos, por ellos viajan pulsos de luz
+// y suben cocuyos que parpadean. Todo responde al régimen del modelo: más pulsos cuando el lazo ayuda,
+// pulsos rojizos cuando contamina.
+(function cielo() {
+  const c = $('cielo'), x = c.getContext('2d'), raiz = document.documentElement, b = $('bFondo'), CLAVE = 'turpial.fondo';
+  const mqOsc = window.matchMedia('(prefers-color-scheme: dark)');
+  const ALCANCE = { ayuda: 190, biestable: 160, oscila: 160, apagado: 120, contamina: 130, sinlazo: 120 };
+  const RITMO = { ayuda: 2.4, biestable: 1.3, oscila: 1.8, apagado: 0.45, contamina: 1.4, sinlazo: 0.45 };   // pulsos por segundo
+  const TONOS = { dark: { oro: '250,205,80', verde: '110,230,170', cielo: '125,190,255', rojo: '255,120,135' },
+                  light: { oro: '205,145,0', verde: '40,125,88', cielo: '74,98,116', rojo: '180,45,60' } };
+  let W = 0, H = 0, nodos = [], cocuyos = [], pulsos = [], encendido = true, cuadro = 0, previo = 0, alcance = 150, acum = 0, mx = -999, my = -999, calma = 1;
+  const sprites = {};
+  function luz(rgb) {   // halo radial reutilizable, más barato que usar sombras
+    if (!sprites[rgb]) { const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      r.addColorStop(0, `rgba(${rgb},1)`); r.addColorStop(0.22, `rgba(${rgb},.5)`); r.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = r; g.fillRect(0, 0, 64, 64); sprites[rgb] = s; }
+    return sprites[rgb];
+  }
+  const azar = (a, z) => a + Math.random() * (z - a);
+  const nuevoNodo = () => { const a = azar(0, 6.283), v = azar(3, 8), u = Math.random(); return { x: azar(0, W), y: azar(0, H), vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: azar(1.1, 2.5), f: azar(0, 6.283), tono: u < 0.42 ? 'oro' : u < 0.78 ? 'verde' : 'cielo', e: 0 }; };
+  const nuevoCocuyo = inicio => ({ x: azar(0, W), y: inicio ? azar(0, H) : H + 24, vy: -azar(6, 16), amp: azar(8, 26), per: azar(2600, 5200), f: azar(0, 6.283), t: azar(9, 20), tono: Math.random() < 0.7 ? 'oro' : 'verde' });
+  function medir() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(58, Math.max(22, W * H / 27000))), m = Math.round(Math.min(18, Math.max(8, W * H / 90000)));
+    while (nodos.length < n) nodos.push(nuevoNodo()); nodos.length = n;
+    while (cocuyos.length < m) cocuyos.push(nuevoCocuyo(true)); cocuyos.length = m;
+    pulsos = [];
+  }
+  // Punto de control del filamento entre dos voces. Siempre se calcula del índice menor al mayor para que la curva sea la misma en los dos sentidos
+  function control(p, q, ts, k) { const o = Math.sin(ts / 2600 + k) * 0.16; return [(p.x + q.x) / 2 - (q.y - p.y) * o, (p.y + q.y) / 2 + (q.x - p.x) * o]; }
+  function pintar(ts, dt) {
+    const oscuro = (raiz.dataset.theme || (mqOsc.matches ? 'dark' : 'light')) === 'dark', T = TONOS[oscuro ? 'dark' : 'light'];
+    alcance += ((ALCANCE[REG_ACTUAL] || 150) - alcance) * Math.min(1, dt * 1.5);
+    calma += ((sim.modo ? 0.35 : 1) - calma) * Math.min(1, dt * 2.5);   // UI UX Pro Max: una sola animación protagonista por vista
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, W, H);
+    x.globalCompositeOperation = oscuro ? 'lighter' : 'source-over';
+    // Resplandor que respira
+    ['oro', 'verde', 'cielo'].forEach((tono, i) => {
+      const ax = W * (0.5 + 0.42 * Math.sin(ts / (17000 + i * 4100) + i * 2.1)), ay = H * (0.5 + 0.4 * Math.cos(ts / (21000 + i * 3700) + i * 1.3)), R = Math.max(W, H) * 0.36;
+      const g = x.createRadialGradient(ax, ay, 0, ax, ay, R), a0 = (oscuro ? 0.13 : 0.06) * (0.8 + 0.2 * Math.sin(ts / 5200 + i)) * calma;
+      g.addColorStop(0, `rgba(${T[tono]},${a0.toFixed(3)})`); g.addColorStop(1, `rgba(${T[tono]},0)`); x.fillStyle = g; x.fillRect(ax - R, ay - R, 2 * R, 2 * R);
+    });
+    x.globalAlpha = 1;
+    // Voces: se mueven, pierden energía poco a poco y se encienden cerca del cursor
+    for (const n of nodos) {
+      n.x += n.vx * dt; n.y += n.vy * dt; if (n.x < -20) n.x = W + 20; else if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;
+      n.e *= Math.exp(-dt * 1.6); const d = Math.hypot(n.x - mx, n.y - my); if (d < 170) n.e = Math.max(n.e, (1 - d / 170) * 0.9);
+    }
+    // Filamentos curvos entre voces cercanas
+    const vecinos = nodos.map(() => []);
+    x.lineWidth = oscuro ? 1.1 : 1; x.lineCap = 'round';
+    for (let i = 0; i < nodos.length; i++) {
+      const p = nodos[i];
+      for (let j = i + 1; j < nodos.length; j++) {
+        const q = nodos[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d >= alcance) continue;
+        vecinos[i].push(j); vecinos[j].push(i);
+        const a = (1 - d / alcance) * (oscuro ? 0.30 : 0.17) * (1 + 0.9 * Math.max(p.e, q.e)) * calma, [cx, cy] = control(p, q, ts, i * 7 + j);
+        x.strokeStyle = `rgba(${T[p.tono]},${Math.min(0.75, a).toFixed(3)})`; x.beginPath(); x.moveTo(p.x, p.y); x.quadraticCurveTo(cx, cy, q.x, q.y); x.stroke();
+      }
+    }
+    // Nacen pulsos según el régimen del modelo
+    if (dt > 0) {
+      acum += dt * (RITMO[REG_ACTUAL] || 1) * calma;
+      while (acum >= 1) {
+        acum -= 1; if (pulsos.length > 40) break;
+        const i = Math.floor(Math.random() * nodos.length); if (!vecinos[i].length) continue;
+        const rojo = (REG_ACTUAL === 'contamina' && Math.random() < 0.55) || (REG_ACTUAL === 'oscila' && Math.random() < 0.3);
+        pulsos.push({ a: i, b: vecinos[i][Math.floor(Math.random() * vecinos[i].length)], u: 0, dur: azar(0.9, 1.7), tono: rojo ? 'rojo' : 'oro', saltos: 0 });
+      }
+    }
+    // Los pulsos viajan por el filamento y encienden la voz a la que llegan
+    for (let k = pulsos.length - 1; k >= 0; k--) {
+      const s = pulsos[k], pa = nodos[s.a], pb = nodos[s.b];
+      if (!pa || !pb || Math.hypot(pa.x - pb.x, pa.y - pb.y) > alcance * 1.4) { pulsos.splice(k, 1); continue; }
+      s.u += dt / s.dur;
+      if (s.u >= 1) {
+        pb.e = Math.min(1.4, pb.e + 0.9);
+        const sig = vecinos[s.b].filter(v => v !== s.a);
+        if (s.saltos < 3 && sig.length && Math.random() < 0.6) { s.a = s.b; s.b = sig[Math.floor(Math.random() * sig.length)]; s.u = 0; s.saltos++; } else pulsos.splice(k, 1);
+        continue;
+      }
+      const lo = Math.min(s.a, s.b), hi = Math.max(s.a, s.b), P = nodos[lo], Q = nodos[hi], [cx, cy] = control(P, Q, ts, lo * 7 + hi);
+      const u = s.a === lo ? s.u : 1 - s.u, v = 1 - u, px = v * v * P.x + 2 * v * u * cx + u * u * Q.x, py = v * v * P.y + 2 * v * u * cy + u * u * Q.y, t = oscuro ? 9 : 6;
+      x.globalAlpha = (oscuro ? 0.95 : 0.7) * Math.sin(Math.PI * s.u) ** 0.5 * calma; x.drawImage(luz(T[s.tono]), px - t, py - t, 2 * t, 2 * t);
+    }
+    // Voces con su halo
+    for (const n of nodos) {
+      const brillo = 0.55 + 0.45 * Math.sin(ts / 1700 + n.f), t = (n.r * 5 + n.e * 16) * (oscuro ? 1 : 0.8);
+      x.globalAlpha = Math.min(1, (oscuro ? 0.55 : 0.34) * (0.55 + 0.45 * brillo) + n.e * 0.4) * calma; x.drawImage(luz(T[n.tono]), n.x - t, n.y - t, 2 * t, 2 * t);
+      x.globalAlpha = Math.min(1, (oscuro ? 0.9 : 0.6) * (0.6 + 0.4 * brillo) + n.e * 0.3) * calma; x.fillStyle = `rgb(${T[n.tono]})`; x.beginPath(); x.arc(n.x, n.y, n.r, 0, 6.283); x.fill();
+    }
+    // Cocuyos que suben y parpadean
+    for (let i = 0; i < cocuyos.length; i++) {
+      const k = cocuyos[i]; k.y += k.vy * dt; if (k.y < -30) cocuyos[i] = nuevoCocuyo(false);
+      const parpadeo = Math.max(0, Math.sin(ts / (k.per * 0.55) + k.f * 2)) ** 2, kx = k.x + Math.sin(ts / k.per + k.f) * k.amp;
+      x.globalAlpha = parpadeo * (oscuro ? 0.85 : 0.45) * calma; x.drawImage(luz(T[k.tono]), kx - k.t / 2, k.y - k.t / 2, k.t, k.t);
+    }
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  }
+  function bucle(ts) {
+    if (!encendido || document.hidden) { cuadro = 0; return; }
+    if (ts - previo >= 33) { pintar(ts, Math.min(0.1, (ts - previo) / 1000 || 0.033)); previo = ts; }   // unos 30 cuadros por segundo
+    cuadro = requestAnimationFrame(bucle);
+  }
+  function arrancar() {
+    cancelAnimationFrame(cuadro); cuadro = 0;
+    if (!encendido) { x.clearRect(0, 0, W, H); return; }
+    if (!MOVIMIENTO) { pintar(4000, 0); return; }               // con «reducir movimiento» queda quieto
+    previo = performance.now(); cuadro = requestAnimationFrame(bucle);
+  }
+  function estadoBoton() { b.setAttribute('aria-pressed', String(encendido)); const t = encendido ? 'Constelación de voces. Quitar el fondo animado' : 'Constelación de voces. Poner el fondo animado'; b.setAttribute('aria-label', t); b.title = t; }
+  try { if (localStorage.getItem(CLAVE) === 'no') encendido = false; } catch (e) {}
+  b.addEventListener('click', () => { encendido = !encendido; try { localStorage.setItem(CLAVE, encendido ? 'si' : 'no'); } catch (e) {} estadoBoton(); arrancar(); });
+  window.addEventListener('resize', () => { medir(); if (encendido) pintar(MOVIMIENTO ? performance.now() : 4000, 0); });
+  window.addEventListener('pointermove', ev => { mx = ev.clientX; my = ev.clientY; }, { passive: true });
+  document.addEventListener('pointerleave', () => { mx = my = -999; });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && encendido && MOVIMIENTO && !cuadro) arrancar(); });
+  new MutationObserver(() => { if (!MOVIMIENTO && encendido) pintar(4000, 0); }).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
+  medir(); estadoBoton(); arrancar();
+})();
+
+/* ===================== Modo claro y oscuro ===================== */
+(function tema() {
+  const raiz = document.documentElement, b = $('bTema'), CLAVE = 'turpial.tema';
+  const SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>';
+  const LUNA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+  const actual = () => raiz.dataset.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const pintar = () => { const oscuro = actual() === 'dark'; b.innerHTML = oscuro ? SOL : LUNA; const txt = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'; b.setAttribute('aria-label', txt); b.title = txt; };
+  try { const g = localStorage.getItem(CLAVE); if (g === 'dark' || g === 'light') raiz.dataset.theme = g; } catch (e) {}
+  b.addEventListener('click', () => { const nuevo = actual() === 'dark' ? 'light' : 'dark'; raiz.dataset.theme = nuevo; try { localStorage.setItem(CLAVE, nuevo); } catch (e) {} pintar(); });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pintar);
+  pintar();
+})();
+
+/* ===================== Significado del nombre ===================== */
+const SIGLA = {
+  es: [['T', 'Transcripción', 'con'], ['U', 'Umbral', 'de'], ['R', 'Reentrenamiento', 'por'], ['P', 'Pseudoetiquetas', 'e'], ['I', 'Inferencia', 'para el'], ['A', 'Autoentrenamiento', 'en'], ['L', 'Lenguas', '']],
+  en: [['T', 'Threshold‑gated', ''], ['U', 'Unlabeled', ''], ['R', 'Retraining', 'with'], ['P', 'Pseudo‑labels', 'for'], ['I', 'Indigenous', ''], ['A', 'Audio', ''], ['L', 'Learning', '']]
+};
+function pintarSigla(idioma) {
+  $('siglaLetras').innerHTML = SIGLA[idioma].map((f, i) => `<span class="letra entra" style="--i:${i}" lang="${idioma}"><b>${f[0]}</b><span><strong>${f[1]}</strong>${f[2] ? ' ' + f[2] : ''}</span></span>`).join('');
+  $('bES').setAttribute('aria-pressed', String(idioma === 'es')); $('bEN').setAttribute('aria-pressed', String(idioma === 'en'));
+}
+$('bES').addEventListener('click', () => pintarSigla('es')); $('bEN').addEventListener('click', () => pintarSigla('en'));
+pintarSigla('es');
+
+aControles();
+verificar();
+dibujar();
+</script>
+</body>
+</html>
