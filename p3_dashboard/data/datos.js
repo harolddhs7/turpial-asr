@@ -6,7 +6,7 @@ window.TURPIAL_DATOS = {
   "significado_en": "Threshold-gated Unlabeled Retraining with Pseudo-labels for Indigenous Audio Learning",
   "dashboard": "Lente TURPIAL",
   "modelo": "TURPIAL-Core",
-  "release_tablero": "0.9.0",
+  "release_tablero": "1.0.0-rc",
   "usuario": "El equipo de documentación lingüística y la comunidad ikun",
   "usuario_corto": "la comunidad ikun y su equipo de documentación",
   "decision": "Cuántas horas transcribir a mano antes de encender el autoentrenamiento y qué tan exigente hacer la compuerta de confianza",
@@ -186,8 +186,8 @@ window.TURPIAL_DATOS = {
      "script": "tests/test_m6.test.js"
     },
     "tiempo": {
-     "t50_s": 0.00769,
-     "t95_s": 0.00831,
+     "t50_s": 0.00772,
+     "t95_s": 0.00822,
      "n": 20,
      "umbral_s": 1,
      "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -223,7 +223,7 @@ window.TURPIAL_DATOS = {
     },
     "radar": {
      "error": 0.942,
-     "tiempo": 0.99231,
+     "tiempo": 0.99228,
      "robustez": null,
      "utilidad": null
     }
@@ -250,8 +250,8 @@ window.TURPIAL_DATOS = {
      "script": "tests/test_verificacion_x2.test.js"
     },
     "tiempo": {
-     "t50_s": 0.01762,
-     "t95_s": 0.01814,
+     "t50_s": 0.01775,
+     "t95_s": 0.01838,
      "n": 20,
      "umbral_s": 1,
      "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -355,9 +355,9 @@ window.TURPIAL_DATOS = {
     },
     "radar": {
      "error": 0.954,
-     "tiempo": 0.98238,
+     "tiempo": 0.98225,
      "robustez": 0.69484,
-     "utilidad": 0.74
+     "utilidad": null
     }
    },
    "v1": {
@@ -382,8 +382,8 @@ window.TURPIAL_DATOS = {
      "script": "tests/test_verificacion_x2.test.js"
     },
     "tiempo": {
-     "t50_s": 0.01882,
-     "t95_s": 0.01932,
+     "t50_s": 0.01908,
+     "t95_s": 0.01963,
      "n": 20,
      "umbral_s": 1,
      "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -487,9 +487,9 @@ window.TURPIAL_DATOS = {
     },
     "radar": {
      "error": 0.978,
-     "tiempo": 0.98118,
+     "tiempo": 0.98092,
      "robustez": 0.69484,
-     "utilidad": 0.74
+     "utilidad": null
     }
    }
   }
@@ -607,9 +607,13 @@ window.TURPIAL_DATOS = {
      {
       "texto": "Entrevista de utilidad simulada con IA, no con la persona real",
       "enlace": "p3_dashboard/data/entrevista_utilidad.json"
+     },
+     {
+      "texto": "Prueba que recalcula R completo (213 casos, semilla 2026) y lo compara con metricas.json",
+      "enlace": "tests/test_robustez.test.js"
      }
     ],
-    "falta": "R ≥ 0,9 en v0 y v1: hoy es 0,69, porque pasan los 13 casos numéricos pero fallan 65 de 200 combinaciones de parámetros ±20 % (α bajo, c alto, κ alto). Robustez y utilidad calculadas para lit‑Gu2023, que hoy están en null. Contraste de la dinámica del lazo con una curva publicada de WER por ronda de autoentrenamiento, que supuestos.md (S2) asigna a este hito; el test de Gu solo prueba que la ley de Gu quedó bien implementada, y Gu no tiene lazo. κ calibrado con más de un dato (hoy uno solo, del gronings). Una prueba que recalcule R, porque metricas.json atribuye la robustez a test_artefactos y esa prueba cubre 13 de los 213 casos. La confianza de la utilidad sigue simulada."
+    "falta": "R ≥ 0,9 en v0 y v1: hoy es 0,69, porque pasan los 13 casos numéricos pero fallan 65 de 200 combinaciones de parámetros ±20 % (α bajo, c alto, κ alto). Robustez y utilidad calculadas para lit‑Gu2023, que hoy están en null. Contraste de la dinámica del lazo con una curva publicada de WER por ronda de autoentrenamiento, que supuestos.md (S2) asigna a este hito; el test de Gu solo prueba que la ley de Gu quedó bien implementada, y Gu no tiene lazo. κ calibrado con más de un dato (hoy uno solo, del gronings). La confianza de la utilidad sigue simulada."
    },
    {
     "trl": 5,
@@ -629,8 +633,8 @@ window.TURPIAL_DATOS = {
   "hitos": [
    {
     "trl": 4,
-    "entregable": "TURPIAL‑Core contrastado con una curva publicada de WER por ronda de autoentrenamiento: κ recalibrado con más de un punto y validado con rondas que no se usaron para calibrar; rangos de a, α, c, φ y κ tomados de datos publicados y escritos en supuestos.md antes de recalcular; metricas.json recalculado con las cuatro métricas para v0, v1 y lit‑Gu2023; una prueba nueva que recalcula R con la semilla 2026.",
-    "criterio": "Lo comprueba el profesor en la due diligence con npm test en verde sobre el código etiquetado: (1) R ≥ 0,9 en v0 y v1 con la misma conclusión (desde un umbral entre 3 y 120 h el lazo baja el WER al menos 2 pp), sobre los rangos fijados antes del cálculo, informando también el R con ±20 %; (2) las cuatro métricas con valor numérico para v0, v1 y lit‑Gu2023, sin null; (3) TURPIAL predice al menos dos rondas que no se usaron para calibrar κ, de una curva publicada con tres rondas o más, con error absoluto medio de 2 pp o menos; (4) la prueba nueva reproduce el R de metricas.json con diferencia menor que 0,001. Datos: solo publicados (Shi et al., 2021; Bartelds et al., 2023; la fuente de la curva por rondas) y U = 100 h como escenario sintético.",
+    "entregable": "TURPIAL‑Core contrastado con una curva publicada de WER por ronda de autoentrenamiento: κ recalibrado con más de un punto y validado con rondas que no se usaron para calibrar; rangos de a, α, c, φ y κ tomados de datos publicados y escritos en supuestos.md antes de recalcular; metricas.json recalculado con las cuatro métricas para v0, v1 y lit‑Gu2023.",
+    "criterio": "Lo comprueba el profesor en la due diligence con npm test en verde sobre el código etiquetado: (1) R ≥ 0,9 en v0 y v1 con la misma conclusión (desde un umbral entre 3 y 120 h el lazo baja el WER al menos 2 pp), sobre los rangos fijados antes del cálculo, informando también el R con ±20 %; (2) las cuatro métricas con valor numérico para v0, v1 y lit‑Gu2023, sin null; (3) TURPIAL predice al menos dos rondas que no se usaron para calibrar κ, de una curva publicada con tres rondas o más, con error absoluto medio de 2 pp o menos (la prueba test_robustez, que ya existe, debe seguir reproduciendo el R de metricas.json con diferencia menor que 0,001). Datos: solo publicados (Shi et al., 2021; Bartelds et al., 2023; la fuente de la curva por rondas) y U = 100 h como escenario sintético.",
     "fecha": "2026-12-22",
     "riesgo": "Que no exista una curva publicada de WER por ronda con tres rondas o más en régimen de pocos recursos, o que con rangos justificados R siga por debajo de 0,9, porque las fallas vienen de la calibración (α bajo, c alto, κ alto) y no de la numérica. El calendario aprieta: Paquete v1 el 17‑dic y Feria el 19‑dic.",
     "plan_b": "Si no hay una curva publicada útil, contrastar con datos sintéticos de una microsimulación por enunciado (cada enunciado con su propio WER y la compuerta aplicada uno a uno), escrita aparte del registro y con el mismo umbral de 2 pp; eso pone a prueba la aproximación de un solo estado, no los parámetros. Si R sigue por debajo de 0,9, no se declara TRL 4: el 22‑dic se presenta TRL 3 con el mapa de la región que falla y la conclusión condicionada a esa región, y el hito pasa a la tesis con fecha nueva.",

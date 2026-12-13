@@ -4,6 +4,25 @@ Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **release
 
 ## Releases del Dashboard
 
+### [1.0.0‑rc] · 13‑dic‑2026 · I6 · integrar y defender
+
+#### Resultado del cierre
+- **Demo cruzada con la bina (E04):** pendiente. El guion P‑DB‑15 está en `p3_dashboard/demo_cruzada.md` y la meta es al menos 4 de 5 «sí».
+- **Shark Capital relámpago (P‑DB‑14, con IA):** contraoferta de 10 HMP por el 5 % atada al criterio TRL 4 del 22‑dic; los 50 HMP restantes quedan en opción por el 15 % si se cumple TRL 4 y hay consentimiento documentado. Registro en `02…/Mi entrega/2. Soporte/`.
+- **Declaración de uso de IA (P‑DB‑16):** en `BITACORA.md`, en `p4_ciencia_abierta/declaracion_uso_IA.md` y en M9.
+
+#### Cambiado
+- M7 muestra el ahorro de horas según la meta (30, 35 y 40 %) y la banda del umbral de encendido con parámetros ±20 %. Con meta de 30 % el lazo cuesta horas de más, porque la meta cae después del apagado.
+- La confianza de la entrevista simulada ya no entra al radar de utilidad.
+- `trl.json` al día con la prueba que recalcula R; v2 pasa a enero de 2027 para no cargar el hito del 22‑dic.
+- El pitch y la ponencia dicen «error de 0,10 % o menos» (el 0,10 % es de MATLAB) y «cinco a seis horas menos».
+- Las tablas de las pestañas se desplazan dentro de su tarjeta en pantallas angostas.
+
+#### Tres cambios priorizados para el Paquete v1
+1. Antes del jueves 17‑dic, preregistrar la validación del hito TRL 4: la curva publicada de WER por ronda de autoentrenamiento (referencia, figura, rondas que calibran κ y rondas reservadas) y los rangos de a, α, c, φ y κ con su fuente, en `supuestos.md`, con commit y etiqueta git antes de recalcular. Viene del auditor TRL y del Shark Capital.
+2. Mostrar la decisión con su incertidumbre: semáforo por escenario (encender, esperar o apagar) con la zona gris entre v0 y v1, margen de error del WER con N palabras y banda del encendido. El ahorro según la meta y la banda p5 a p95 ya están en M7, y la confianza simulada salió del radar. Viene de la entrevista simulada y del Shark Capital.
+3. Llevarle a la comunidad lo que pidió la entrevista: cuánto audio entra por la compuerta en cada ronda, compuertas más exigentes (v2, con control) y lit‑Gu2023 presentada como referencia fuera de dominio; repetir la entrevista y la demo con personas reales.
+
 ### [0.9.0] · 13‑dic‑2026 · I5 · Roadmap TRL (M8, P3.5)
 
 #### Agregado

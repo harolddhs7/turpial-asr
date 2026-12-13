@@ -124,7 +124,7 @@
   // Ejes de 0 (malo) a 1 (bueno): error y tiempo invertidos con su umbral, robustez = R, utilidad = confianza/5
   function radar(v) {
     const inv = (x, u) => x === null || x === undefined ? null : 1 - Math.min(1, x / u);
-    return { error: inv(v.error.valor, v.error.umbral), tiempo: inv(v.tiempo.t50_s, v.tiempo.umbral_s), robustez: v.robustez.R, utilidad: v.utilidad.confianza === null ? null : v.utilidad.confianza / 5 };
+    return { error: inv(v.error.valor, v.error.umbral), tiempo: inv(v.tiempo.t50_s, v.tiempo.umbral_s), robustez: v.robustez.R, utilidad: v.utilidad.confianza === null || v.utilidad.confianza_simulada ? null : v.utilidad.confianza / 5 };   // la confianza simulada no entra al radar
   }
 
   T.M7 = { UMBRALES, CONCLUSION, verificacionX2, calculoAlMover, tiempo, rejilla, decisionEncender, decisionApagar, horasParaMeta, horasSinLazo, prng, hipercubo, robustez, semaforo, radar };

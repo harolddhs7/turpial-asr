@@ -45,8 +45,8 @@
     "script": "tests/test_m6.test.js"
    },
    "tiempo": {
-    "t50_s": 0.00769,
-    "t95_s": 0.00831,
+    "t50_s": 0.00772,
+    "t95_s": 0.00822,
     "n": 20,
     "umbral_s": 1,
     "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -82,7 +82,7 @@
    },
    "radar": {
     "error": 0.942,
-    "tiempo": 0.99231,
+    "tiempo": 0.99228,
     "robustez": null,
     "utilidad": null
    }
@@ -109,8 +109,8 @@
     "script": "tests/test_verificacion_x2.test.js"
    },
    "tiempo": {
-    "t50_s": 0.01762,
-    "t95_s": 0.01814,
+    "t50_s": 0.01775,
+    "t95_s": 0.01838,
     "n": 20,
     "umbral_s": 1,
     "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -214,9 +214,9 @@
    },
    "radar": {
     "error": 0.954,
-    "tiempo": 0.98238,
+    "tiempo": 0.98225,
     "robustez": 0.69484,
-    "utilidad": 0.74
+    "utilidad": null
    }
   },
   "v1": {
@@ -241,8 +241,8 @@
     "script": "tests/test_verificacion_x2.test.js"
    },
    "tiempo": {
-    "t50_s": 0.01882,
-    "t95_s": 0.01932,
+    "t50_s": 0.01908,
+    "t95_s": 0.01963,
     "n": 20,
     "umbral_s": 1,
     "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -346,9 +346,9 @@
    },
    "radar": {
     "error": 0.978,
-    "tiempo": 0.98118,
+    "tiempo": 0.98092,
     "robustez": 0.69484,
-    "utilidad": 0.74
+    "utilidad": null
    }
   }
  }

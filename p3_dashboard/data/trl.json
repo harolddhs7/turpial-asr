@@ -8,8 +8,14 @@
    "nombre": "Principios básicos",
    "estado": "cumplido",
    "evidencia": [
-    {"texto": "Pregunta Faro: cuántas horas transcribir a mano antes de encender el autoentrenamiento y desde cuántas empieza a dañar, para el equipo de documentación ikun", "enlace": "README.md"},
-    {"texto": "Decisión en una frase (quién, horizonte, control, salida y consecuencia) y propósito de la Tarjeta IP", "enlace": "p3_dashboard/data/identidad.json"}
+    {
+     "texto": "Pregunta Faro: cuántas horas transcribir a mano antes de encender el autoentrenamiento y desde cuántas empieza a dañar, para el equipo de documentación ikun",
+     "enlace": "README.md"
+    },
+    {
+     "texto": "Decisión en una frase (quién, horizonte, control, salida y consecuencia) y propósito de la Tarjeta IP",
+     "enlace": "p3_dashboard/data/identidad.json"
+    }
    ],
    "falta": "Nada."
   },
@@ -18,12 +24,30 @@
    "nombre": "Concepto formulado",
    "estado": "cumplido",
    "evidencia": [
-    {"texto": "Ecuaciones del lazo y parámetros con valor, unidad, rango y fuente (M0)", "enlace": "p1_modelo/registry.js"},
-    {"texto": "Modelo Semilla v0 (0.1.0) con ecuaciones y supuestos", "enlace": "p1_modelo/models/v0.js"},
-    {"texto": "v1 (1.0.0): el ancho de la compuerta sale del error de medir el WER con N palabras, con su razón científica", "enlace": "p1_modelo/models/v1.js"},
-    {"texto": "Nueve supuestos con su efecto si fallan, cómo se ponen a prueba y qué versión o hito los atiende", "enlace": "p1_modelo/supuestos.md"},
-    {"texto": "Roadmap de v0 a v3 con la razón de cada versión", "enlace": "p1_modelo/roadmap.md"},
-    {"texto": "Registro sano: ficha completa de cada versión y κ = 0,3699", "enlace": "tests/test_registro.test.js"}
+    {
+     "texto": "Ecuaciones del lazo y parámetros con valor, unidad, rango y fuente (M0)",
+     "enlace": "p1_modelo/registry.js"
+    },
+    {
+     "texto": "Modelo Semilla v0 (0.1.0) con ecuaciones y supuestos",
+     "enlace": "p1_modelo/models/v0.js"
+    },
+    {
+     "texto": "v1 (1.0.0): el ancho de la compuerta sale del error de medir el WER con N palabras, con su razón científica",
+     "enlace": "p1_modelo/models/v1.js"
+    },
+    {
+     "texto": "Nueve supuestos con su efecto si fallan, cómo se ponen a prueba y qué versión o hito los atiende",
+     "enlace": "p1_modelo/supuestos.md"
+    },
+    {
+     "texto": "Roadmap de v0 a v3 con la razón de cada versión",
+     "enlace": "p1_modelo/roadmap.md"
+    },
+    {
+     "texto": "Registro sano: ficha completa de cada versión y κ = 0,3699",
+     "enlace": "tests/test_registro.test.js"
+    }
    ],
    "falta": "Nada."
   },
@@ -32,12 +56,30 @@
    "nombre": "Prueba de concepto",
    "estado": "cumplido",
    "evidencia": [
-    {"texto": "Índice del Atlas: láminas A01 a A06 con ID, versión, script, valor crítico, verificación y lectura", "enlace": "p2_atlas/atlas.json"},
-    {"texto": "Verificación MATLAB del Atlas V0 (7‑dic‑2026): 14 pruebas que pasan; folds analíticos frente a numéricos con error de 0,10 % y 0,04 %", "enlace": "p2_atlas/datos/MS26_E13_verificacion.txt"},
-    {"texto": "Segunda implementación: v0 en JavaScript reproduce los folds del Atlas MATLAB (9,121 h y 11,894 h)", "enlace": "tests/test_registro.test.js"},
-    {"texto": "Folds analíticos frente a numéricos de v0 y v1: error de 0,046 % y 0,022 %, sin cambio con el doble de transitorio", "enlace": "tests/test_verificacion_x2.test.js"},
-    {"texto": "Pruebas contra artefactos: transitorio, resolución, tres condiciones iniciales e ida y vuelta", "enlace": "tests/test_artefactos.test.js"},
-    {"texto": "Lámina A06: folds de v0 y v1 verificados ×2", "enlace": "p2_atlas/laminas/A06_folds_v0_v1.png"}
+    {
+     "texto": "Índice del Atlas: láminas A01 a A06 con ID, versión, script, valor crítico, verificación y lectura",
+     "enlace": "p2_atlas/atlas.json"
+    },
+    {
+     "texto": "Verificación MATLAB del Atlas V0 (7‑dic‑2026): 14 pruebas que pasan; folds analíticos frente a numéricos con error de 0,10 % y 0,04 %",
+     "enlace": "p2_atlas/datos/MS26_E13_verificacion.txt"
+    },
+    {
+     "texto": "Segunda implementación: v0 en JavaScript reproduce los folds del Atlas MATLAB (9,121 h y 11,894 h)",
+     "enlace": "tests/test_registro.test.js"
+    },
+    {
+     "texto": "Folds analíticos frente a numéricos de v0 y v1: error de 0,046 % y 0,022 %, sin cambio con el doble de transitorio",
+     "enlace": "tests/test_verificacion_x2.test.js"
+    },
+    {
+     "texto": "Pruebas contra artefactos: transitorio, resolución, tres condiciones iniciales e ida y vuelta",
+     "enlace": "tests/test_artefactos.test.js"
+    },
+    {
+     "texto": "Lámina A06: folds de v0 y v1 verificados ×2",
+     "enlace": "p2_atlas/laminas/A06_folds_v0_v1.png"
+    }
    ],
    "falta": "Nada."
   },
@@ -46,14 +88,36 @@
    "nombre": "Validación en laboratorio",
    "estado": "parcial",
    "evidencia": [
-    {"texto": "Versión externa lit‑Gu2023 (Gu et al., 2023, Interspeech, ec. 5 y 7, DOI 10.21437/Interspeech.2023-2128) con los parámetros publicados sin recalibrar", "enlace": "p1_modelo/models/lit_Gu2023.js"},
-    {"texto": "Test de reproducción contra la figura 3(a) digitalizada (error máximo 0,058 %), tabla de equivalencias y régimen", "enlace": "p3_dashboard/literatura/equivalencias.md"},
-    {"texto": "Prueba del contraste con la literatura", "enlace": "tests/test_m6.test.js"},
-    {"texto": "Métricas por script: error y tiempo en verde; robustez R = 0,69 en rojo para v0 y v1; utilidad en ámbar; robustez y utilidad de lit‑Gu2023 en null", "enlace": "p3_dashboard/data/metricas.json"},
-    {"texto": "Prueba de las métricas: el error y la decisión guardados coinciden con un nuevo cálculo", "enlace": "tests/test_m7.test.js"},
-    {"texto": "Entrevista de utilidad simulada con IA, no con la persona real", "enlace": "p3_dashboard/data/entrevista_utilidad.json"}
+    {
+     "texto": "Versión externa lit‑Gu2023 (Gu et al., 2023, Interspeech, ec. 5 y 7, DOI 10.21437/Interspeech.2023-2128) con los parámetros publicados sin recalibrar",
+     "enlace": "p1_modelo/models/lit_Gu2023.js"
+    },
+    {
+     "texto": "Test de reproducción contra la figura 3(a) digitalizada (error máximo 0,058 %), tabla de equivalencias y régimen",
+     "enlace": "p3_dashboard/literatura/equivalencias.md"
+    },
+    {
+     "texto": "Prueba del contraste con la literatura",
+     "enlace": "tests/test_m6.test.js"
+    },
+    {
+     "texto": "Métricas por script: error y tiempo en verde; robustez R = 0,69 en rojo para v0 y v1; utilidad en ámbar; robustez y utilidad de lit‑Gu2023 en null",
+     "enlace": "p3_dashboard/data/metricas.json"
+    },
+    {
+     "texto": "Prueba de las métricas: el error y la decisión guardados coinciden con un nuevo cálculo",
+     "enlace": "tests/test_m7.test.js"
+    },
+    {
+     "texto": "Entrevista de utilidad simulada con IA, no con la persona real",
+     "enlace": "p3_dashboard/data/entrevista_utilidad.json"
+    },
+    {
+     "texto": "Prueba que recalcula R completo (213 casos, semilla 2026) y lo compara con metricas.json",
+     "enlace": "tests/test_robustez.test.js"
+    }
    ],
-   "falta": "R ≥ 0,9 en v0 y v1: hoy es 0,69, porque pasan los 13 casos numéricos pero fallan 65 de 200 combinaciones de parámetros ±20 % (α bajo, c alto, κ alto). Robustez y utilidad calculadas para lit‑Gu2023, que hoy están en null. Contraste de la dinámica del lazo con una curva publicada de WER por ronda de autoentrenamiento, que supuestos.md (S2) asigna a este hito; el test de Gu solo prueba que la ley de Gu quedó bien implementada, y Gu no tiene lazo. κ calibrado con más de un dato (hoy uno solo, del gronings). Una prueba que recalcule R, porque metricas.json atribuye la robustez a test_artefactos y esa prueba cubre 13 de los 213 casos. La confianza de la utilidad sigue simulada."
+   "falta": "R ≥ 0,9 en v0 y v1: hoy es 0,69, porque pasan los 13 casos numéricos pero fallan 65 de 200 combinaciones de parámetros ±20 % (α bajo, c alto, κ alto). Robustez y utilidad calculadas para lit‑Gu2023, que hoy están en null. Contraste de la dinámica del lazo con una curva publicada de WER por ronda de autoentrenamiento, que supuestos.md (S2) asigna a este hito; el test de Gu solo prueba que la ley de Gu quedó bien implementada, y Gu no tiene lazo. κ calibrado con más de un dato (hoy uno solo, del gronings). La confianza de la utilidad sigue simulada."
   },
   {
    "trl": 5,
@@ -73,8 +137,8 @@
  "hitos": [
   {
    "trl": 4,
-   "entregable": "TURPIAL‑Core contrastado con una curva publicada de WER por ronda de autoentrenamiento: κ recalibrado con más de un punto y validado con rondas que no se usaron para calibrar; rangos de a, α, c, φ y κ tomados de datos publicados y escritos en supuestos.md antes de recalcular; metricas.json recalculado con las cuatro métricas para v0, v1 y lit‑Gu2023; una prueba nueva que recalcula R con la semilla 2026.",
-   "criterio": "Lo comprueba el profesor en la due diligence con npm test en verde sobre el código etiquetado: (1) R ≥ 0,9 en v0 y v1 con la misma conclusión (desde un umbral entre 3 y 120 h el lazo baja el WER al menos 2 pp), sobre los rangos fijados antes del cálculo, informando también el R con ±20 %; (2) las cuatro métricas con valor numérico para v0, v1 y lit‑Gu2023, sin null; (3) TURPIAL predice al menos dos rondas que no se usaron para calibrar κ, de una curva publicada con tres rondas o más, con error absoluto medio de 2 pp o menos; (4) la prueba nueva reproduce el R de metricas.json con diferencia menor que 0,001. Datos: solo publicados (Shi et al., 2021; Bartelds et al., 2023; la fuente de la curva por rondas) y U = 100 h como escenario sintético.",
+   "entregable": "TURPIAL‑Core contrastado con una curva publicada de WER por ronda de autoentrenamiento: κ recalibrado con más de un punto y validado con rondas que no se usaron para calibrar; rangos de a, α, c, φ y κ tomados de datos publicados y escritos en supuestos.md antes de recalcular; metricas.json recalculado con las cuatro métricas para v0, v1 y lit‑Gu2023.",
+   "criterio": "Lo comprueba el profesor en la due diligence con npm test en verde sobre el código etiquetado: (1) R ≥ 0,9 en v0 y v1 con la misma conclusión (desde un umbral entre 3 y 120 h el lazo baja el WER al menos 2 pp), sobre los rangos fijados antes del cálculo, informando también el R con ±20 %; (2) las cuatro métricas con valor numérico para v0, v1 y lit‑Gu2023, sin null; (3) TURPIAL predice al menos dos rondas que no se usaron para calibrar κ, de una curva publicada con tres rondas o más, con error absoluto medio de 2 pp o menos (la prueba test_robustez, que ya existe, debe seguir reproduciendo el R de metricas.json con diferencia menor que 0,001). Datos: solo publicados (Shi et al., 2021; Bartelds et al., 2023; la fuente de la curva por rondas) y U = 100 h como escenario sintético.",
    "fecha": "2026-12-22",
    "riesgo": "Que no exista una curva publicada de WER por ronda con tres rondas o más en régimen de pocos recursos, o que con rangos justificados R siga por debajo de 0,9, porque las fallas vienen de la calibración (α bajo, c alto, κ alto) y no de la numérica. El calendario aprieta: Paquete v1 el 17‑dic y Feria el 19‑dic.",
    "plan_b": "Si no hay una curva publicada útil, contrastar con datos sintéticos de una microsimulación por enunciado (cada enunciado con su propio WER y la compuerta aplicada uno a uno), escrita aparte del registro y con el mismo umbral de 2 pp; eso pone a prueba la aproximación de un solo estado, no los parámetros. Si R sigue por debajo de 0,9, no se declara TRL 4: el 22‑dic se presenta TRL 3 con el mapa de la región que falla y la conclusión condicionada a esa región, y el hito pasa a la tesis con fecha nueva.",
