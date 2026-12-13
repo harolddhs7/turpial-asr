@@ -14,7 +14,7 @@ test('el selector se llena solo desde el registro (v0 y v1 al menos)', () => {
 });
 
 test('A = B da diferencia cero (< 1e-12) para cada versión', () => {
-  for (const id of M5.opciones()) assert.ok(M5.comparar(id, id, q).max_abs < 1e-12, id);
+  for (const id of M5.opciones()) { assert.ok(M5.comparar(id, id, q).max_abs < 1e-12, id); assert.ok(M5.compararBarrido(id, id, q, 40).max_abs < 1e-12, id + ' (barrido)'); }
 });
 
 test('versión fantasma: una v-test registrada aparece sola y es igual a v0', () => {

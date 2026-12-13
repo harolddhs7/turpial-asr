@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const dir = path.join(__dirname, '..', 'p3_dashboard');
 const leer = rel => { const r = path.join(dir, rel); return fs.existsSync(r) ? JSON.parse(fs.readFileSync(r, 'utf8')) : null; };
 function construir() {
-  const datos = { identidad: leer('data/identidad.json'), metricas: leer('data/metricas.json'), trl: leer('data/trl.json'), literatura: {} };
+  const datos = { identidad: leer('data/identidad.json'), metricas: leer('data/metricas.json'), trl: leer('data/trl.json'), atlas: leer('../p2_atlas/atlas.json'), literatura: {} };
   const lit = path.join(dir, 'literatura');
   if (fs.existsSync(lit)) for (const f of fs.readdirSync(lit).filter(n => n.endsWith('.json')).sort())
     datos.literatura[f.replace(/\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(lit, f), 'utf8'));

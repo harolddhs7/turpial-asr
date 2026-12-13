@@ -1,0 +1,80 @@
+{
+ "nombre": "Atlas TURPIAL",
+ "version_atlas": "v1 (migrado del Atlas V0 del 9-dic-2026 y ampliado con A06)",
+ "como_reproducir": "A01 a A05: abrir MATLAB R2023b o posterior en p2_atlas/matlab/ y correr MS26_E13_correr_todo (deja figuras/ y datos/ junto a los scripts). A06: node scripts/lamina_A06.js. Las verificaciones de v0 y v1 también corren con npm test.",
+ "laminas": [
+  {
+   "id": "A01",
+   "archivo": "laminas/A01_fold_histeresis_v0.png",
+   "version_modelo": "v0",
+   "script": "matlab/MS26_E13_Atlas_codim1.m",
+   "fenomeno": "Silla-nodo (fold) con histéresis del despegue",
+   "tipo": "codim 1, suave",
+   "parametro": "D (horas transcritas)",
+   "valor_critico": "folds en D = 9,121 h y 11,894 h (θ = 37 %, s = 1 pp)",
+   "verificacion": "Analítico 11,894 h frente a salto de ida 11,882 h (0,10 %) y 9,121 h frente a 9,118 h (0,04 %) en MATLAB; 0,04 % y 0,05 % en la Lente",
+   "lectura": "Entre 9,1 y 11,9 h el resultado depende del modelo con que se arranque; desde 11,9 h el lazo despega solo con las horas propias"
+  },
+  {
+   "id": "A02",
+   "archivo": "laminas/A02_compuerta_dura_v0.png",
+   "version_modelo": "v0",
+   "script": "matlab/MS26_E13_Atlas_nosuave.m",
+   "fenomeno": "Colisión con el borde de la compuerta dura (s = 0)",
+   "tipo": "codim 1, no suave",
+   "parametro": "D (horas transcritas)",
+   "valor_critico": "umbrales de forma cerrada H(D), e_L*(D) y θ_k",
+   "verificacion": "99,98 % de la malla 160 × 160 coincide con las fórmulas cerradas; sin dependencia del empate e = θ (prueba P2)",
+   "lectura": "Con una compuerta de sí o no el lazo salta de golpe; no hay transición gradual que avise"
+  },
+  {
+   "id": "A03",
+   "archivo": "laminas/A03_cuspide_v0.png",
+   "version_modelo": "v0",
+   "script": "matlab/MS26_E13_Atlas_codim2.m",
+   "fenomeno": "Cúspide en el plano (D, θ)",
+   "tipo": "codim 2, suave",
+   "parametro": "D y θ",
+   "valor_critico": "cúspide en D = 15,1 h y θ = 34,4 %",
+   "verificacion": "Curvas analíticas de fold superpuestas al barrido del plano; 20 condiciones iniciales por punto (prueba V4)",
+   "lectura": "Con una compuerta más exigente que 34,4 % la histéresis desaparece y el despegue es gradual"
+  },
+  {
+   "id": "A04",
+   "archivo": "laminas/A04_adicion_periodo_v0.png",
+   "version_modelo": "v0",
+   "script": "matlab/MS26_E13_Atlas_nosuave.m",
+   "fenomeno": "Encuentro de bordes, adición de período 2 a 7, flip y franja caótica",
+   "tipo": "codim 2, no suave",
+   "parametro": "θ y s",
+   "valor_critico": "encuentro de bordes D_x = 24,4 h, θ_x = 30,9 %; flip si s < 0,43 pp; λ = +0,39 en θ = 26,265 %, s = 0,04 pp",
+   "verificacion": "Flip analítico θ = 24,0097 % frente a 24,0080 % numérico (0,0017 pp); transitorio largo detectado y corregido con 15 000 rondas (prueba P3)",
+   "lectura": "Con una compuerta casi dura el lazo puede oscilar entre rondas; pasado el encuentro de bordes deja de ayudar y contamina"
+  },
+  {
+   "id": "A05",
+   "archivo": "laminas/A05_galeria_v0.png",
+   "version_modelo": "v0",
+   "script": "matlab/MS26_E13_Atlas_galeria.m",
+   "fenomeno": "Galería de seis regímenes por ronda",
+   "tipo": "series temporales",
+   "parametro": "D, θ y s",
+   "valor_critico": "un escenario por régimen (ayuda, biestable, contamina, oscila, apagado, caos)",
+   "verificacion": "Todos los WER simulados dentro de [c, 100] % (prueba P4)",
+   "lectura": "Cada régimen se ve como una historia de rondas que la comunidad puede reconocer"
+  },
+  {
+   "id": "A06",
+   "archivo": "laminas/A06_folds_v0_v1.png",
+   "version_modelo": "v0 y v1",
+   "script": "../scripts/lamina_A06.js",
+   "fenomeno": "Silla-nodo con histéresis en v1 (compuerta con ruido de validación) frente a v0",
+   "tipo": "codim 1, suave",
+   "parametro": "D (horas transcritas)",
+   "valor_critico": "v1: folds en D = 9,915 h y 10,917 h con N = 1000 palabras",
+   "verificacion": "Analítico frente a numérico: error 0,022 % en v1 y 0,046 % en v0 (tests/test_verificacion_x2.test.js)",
+   "lectura": "Con una validación de 1000 palabras la zona en que el resultado depende del arranque se angosta a 1 h y el despegue llega casi 1 h antes"
+  }
+ ],
+ "pruebas_contra_artefactos": "Atlas V0: tolerancia 1e-7 frente a 1e-10 y doble de iteraciones (P1), borde movido 1e-9 pp (P2), transitorio largo (P3) y rango físico (P4), todas en datos/MS26_E13_verificacion.txt. TURPIAL: tests/test_artefactos.test.js (transitorio, resolución, condiciones iniciales e ida y vuelta)."
+}

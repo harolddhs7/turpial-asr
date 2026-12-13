@@ -19,7 +19,17 @@
       paramsSoloA: Object.keys(pa).filter(k => !(k in pb)), paramsSoloB: Object.keys(pb).filter(k => !(k in pa)),
       controlesSoloA: ca.filter(k => !cb.includes(k)), controlesSoloB: cb.filter(k => !ca.includes(k)) };
   }
+  // Barrido de ida en las horas (3 a 120 h, continuación) para A y B con los mismos parámetros comunes y el mismo arranque
+  function compararBarrido(A, B, q, n = 160) {
+    const pa = T.defaults(A), pb = T.defaults(B), pbc = Object.assign({}, pb);
+    for (const k of Object.keys(pa)) if (k in pb) pbc[k] = pa[k];
+    const e0 = T.REGISTRY[A].referencia(3, pa);
+    const ba = T.barrido(A, q, 3, 120, n, 400, 1, pa, e0), bb = T.barrido(B, q, 3, 120, n, 400, 1, pbc, e0);
+    const ea = ba.ida.map(v => v[0]), eb = bb.ida.map(v => v[0]);
+    let max_abs = 0; ea.forEach((x, i) => { max_abs = Math.max(max_abs, Math.abs(x - eb[i])); });
+    return { D: ba.D, ea, eb, max_abs };
+  }
   function difEcuaciones(A, B) { const la = lineas(A), lb = lineas(B); return { soloA: la.filter(l => !lb.includes(l)), soloB: lb.filter(l => !la.includes(l)), comunes: la.filter(l => lb.includes(l)) }; }
-  T.M5 = { opciones, comparar, difEcuaciones, lineas };
+  T.M5 = { opciones, comparar, compararBarrido, difEcuaciones, lineas };
   if (typeof module !== 'undefined' && module.exports) module.exports = T.M5;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

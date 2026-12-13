@@ -1,0 +1,17 @@
+VERIFICACIÓN DEL ATLAS V0 · MS26_E13 · 2026-12-07 08:48
+V0  PASA   ley de potencia frente a Shi et al.: RMSE = 0.277 pp (criterio < 0,5 pp)
+V0  PASA   kappa = 0.3699 reproduce la reducción de Bartelds et al.: 20.5 % (objetivo 20,5 %)
+V1  PASA   fold superior: analítico 11.894 h, salto de ida 11.882 h (error 0.10 %, malla 0.62 %)
+V1  PASA   fold inferior: analítico 9.121 h, salto de vuelta 9.118 h (error 0.04 %)
+V2  PASA   compuerta dura: 99.98 % de la malla 160x160 coincide con las fórmulas cerradas (H, e_L*, theta_k)
+V3  PASA   s = 0,2 pp, D = 60 h: flip analítico theta = 24.0097 %, primer período 2 numérico theta = 24.0080 % (diferencia 0.0017 pp)
+V4  PASA   biestable (10 h, 40 %): 2 atractor(es) desde 20 condiciones iniciales (esperado 2)
+V4  PASA   despegue (10 h, 45 %): 1 atractor(es) desde 20 condiciones iniciales (esperado 1)
+V4  PASA   contaminación (60 h, 40 %): 1 atractor(es) desde 20 condiciones iniciales (esperado 1)
+V4  PASA   nominal (10 h, 37 %, s = 1): 2 atractor(es) desde 20 condiciones iniciales (esperado 2)
+P1  PASA   s = 1: 100.00 % de la malla igual con tolerancia 1e-7 frente a 1e-10 y el doble de iteraciones
+P2  PASA   s = 0: 100.00 % de la malla igual al mover el borde 1e-9 pp (sin dependencia del empate e = theta)
+P3  ---   píxeles aperiódicos en (theta, s) con 1500 iteraciones: 215 (transitorio largo detectado)
+P3  PASA   píxeles aperiódicos con 15000 iteraciones: 190 · con 40000: 187 (la lámina A4c usa 15000)
+P3  ---   lambda_max en theta = 26.265 %, s = 0.040 pp: 0.3895 (20000 rondas). Caos: la mancha es real.
+P4  PASA   todos los WER simulados en [21.50, 80.20] %, dentro de [c = 17.24, 100] %; H(3 h) = 80.2 %

@@ -4,6 +4,20 @@ Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **release
 
 ## Releases del Dashboard
 
+### [0.9.0] · 13‑dic‑2026 · I5 · Roadmap TRL (M8, P3.5)
+
+#### Agregado
+- `p3_dashboard/data/trl.json` con el TRL actual (3), la evidencia enlazada de cada nivel, lo que falta y dos hitos con entregable, criterio medible, fecha, riesgo, plan B y recurso en HMP. Salió de una auditoría estricta con el prompt P‑DB‑13.
+- Módulo `p3_dashboard/modules/m8_trl.js` con el validador de las tres reglas del auditor (acumulativa, enlazada y con hitos completos) y la pestaña M8 con la escalera, los hitos y la evidencia.
+- Atlas TURPIAL en `p2_atlas/`: láminas A01 a A05 del Atlas V0 con ID y A06 nueva con los folds de v0 y v1, índice `atlas.json`, scripts de MATLAB y verificación. M4 enlaza a sus láminas.
+- `p1_modelo/supuestos.md` (nueve supuestos con su efecto si fallan) y `p1_modelo/roadmap.md` (v0 a v3).
+- P4 en `p4_ciencia_abierta/`: resumen de ponencia, plan de artículo, divulgación, datos y soberanía, plan de DOI y declaración de uso de IA; módulo M9 leído de `identidad.json`; `LICENSE`.
+- Pruebas `tests/test_m8.test.js`, `tests/test_atlas.test.js` y `tests/test_robustez.test.js`, que recalcula R con los 213 casos.
+
+#### Cambiado
+- M5 compara A y B también en un barrido de las horas y marca el despegue de cada una; a las 10 h v0 y v1 casi coinciden y la diferencia real está en el despegue.
+- La tabla de parámetros calibrados se genera desde el registro.
+
 ### [0.5.0] · 13‑dic‑2026 · I4 · métricas de desempeño (M7, P3.4)
 
 #### Agregado

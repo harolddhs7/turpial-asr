@@ -45,8 +45,8 @@
     "script": "tests/test_m6.test.js"
    },
    "tiempo": {
-    "t50_s": 0.00788,
-    "t95_s": 0.00848,
+    "t50_s": 0.00769,
+    "t95_s": 0.00831,
     "n": 20,
     "umbral_s": 1,
     "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -82,7 +82,7 @@
    },
    "radar": {
     "error": 0.942,
-    "tiempo": 0.99212,
+    "tiempo": 0.99231,
     "robustez": null,
     "utilidad": null
    }
@@ -109,8 +109,8 @@
     "script": "tests/test_verificacion_x2.test.js"
    },
    "tiempo": {
-    "t50_s": 0.01796,
-    "t95_s": 0.0184,
+    "t50_s": 0.01762,
+    "t95_s": 0.01814,
     "n": 20,
     "umbral_s": 1,
     "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -170,7 +170,7 @@
     "umbral_verde": 0.9,
     "umbral_ambar": 0.7,
     "def": "Fracción de casos en que se sostiene la conclusión: 12 de artefactos numéricos (transitorio 800 y 1600 rondas, resolución 600 y 1200 valores de D, condición inicial con 0 y ±2 pp), 1 de barrido de ida y vuelta y 200 de parámetros a, α, c, U, φ y κ con ±20 % por hipercubo latino (semilla 2026)",
-    "script": "tests/test_artefactos.test.js"
+    "script": "tests/test_robustez.test.js (R completo) y tests/test_artefactos.test.js (casos numéricos)"
    },
    "utilidad": {
     "decision": {
@@ -214,7 +214,7 @@
    },
    "radar": {
     "error": 0.954,
-    "tiempo": 0.98204,
+    "tiempo": 0.98238,
     "robustez": 0.69484,
     "utilidad": 0.74
    }
@@ -241,8 +241,8 @@
     "script": "tests/test_verificacion_x2.test.js"
    },
    "tiempo": {
-    "t50_s": 0.01943,
-    "t95_s": 0.02006,
+    "t50_s": 0.01882,
+    "t95_s": 0.01932,
     "n": 20,
     "umbral_s": 1,
     "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -302,7 +302,7 @@
     "umbral_verde": 0.9,
     "umbral_ambar": 0.7,
     "def": "Fracción de casos en que se sostiene la conclusión: 12 de artefactos numéricos (transitorio 800 y 1600 rondas, resolución 600 y 1200 valores de D, condición inicial con 0 y ±2 pp), 1 de barrido de ida y vuelta y 200 de parámetros a, α, c, U, φ y κ con ±20 % por hipercubo latino (semilla 2026)",
-    "script": "tests/test_artefactos.test.js"
+    "script": "tests/test_robustez.test.js (R completo) y tests/test_artefactos.test.js (casos numéricos)"
    },
    "utilidad": {
     "decision": {
@@ -346,7 +346,7 @@
    },
    "radar": {
     "error": 0.978,
-    "tiempo": 0.98057,
+    "tiempo": 0.98118,
     "robustez": 0.69484,
     "utilidad": 0.74
    }

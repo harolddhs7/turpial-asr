@@ -4,7 +4,7 @@
   "significado_en": "Threshold-gated Unlabeled Retraining with Pseudo-labels for Indigenous Audio Learning",
   "dashboard": "Lente TURPIAL",
   "modelo": "TURPIAL-Core",
-  "release_tablero": "0.5.0",
+  "release_tablero": "0.9.0",
   "usuario": "El equipo de documentación lingüística y la comunidad ikun",
   "usuario_corto": "la comunidad ikun y su equipo de documentación",
   "decision": "Cuántas horas transcribir a mano antes de encender el autoentrenamiento y qué tan exigente hacer la compuerta de confianza",
@@ -94,6 +94,45 @@
         "L",
         "Learning",
         ""
+      ]
+    ]
+  },
+  "credito": {
+    "cita": "Hernández Solórzano, H. D. (2026). TURPIAL: lazo de autoentrenamiento con compuerta de confianza para reconocimiento de voz en lenguas de tradición oral (versión de la release del tablero) [Software]. Universidad del Magdalena.",
+    "licencia": "Código MIT. Textos, figuras y láminas CC BY 4.0. Tipografías SIL OFL 1.1",
+    "doi": null,
+    "doi_plan": "Pendiente. Release v1.0.0 en Zenodo desde el repositorio público turpial-asr antes del 22-dic-2026 (p4_ciencia_abierta/plan_doi.md)",
+    "repositorio": "Repositorio git local con una etiqueta por release (v0.1.0 a v1.0.0-rc); se publicará como turpial-asr en GitHub",
+    "soberania": "Solo datos publicados de otras lenguas y escenarios declarados. Ningún audio, transcripción ni dato personal de la comunidad ikun. Datos futuros solo con consentimiento libre, previo e informado y bajo los principios CARE",
+    "uso_ia": "Para el P3 usé Claude (Claude Code, de Anthropic) como codirector técnico y Stitch (Google) para la ilustración del ave. Yo decidí el caso, el Modelo Semilla, el nombre TURPIAL y el pedido de 60 HMP. La IA propuso la versión v1, el modelo lit‑Gu2023, el criterio de despegue de 2 pp y los textos de P4, y yo los revisé y acepté. Delegué el código, las pruebas, los scripts de métricas y la digitalización de la figura de Gu et al. Lo delegado se verificó con las pruebas de npm test, con la reproducción de la figura publicada (error de 0,058 %), con cada DOI en Crossref y con los folds del Atlas en MATLAB. La entrevista de utilidad, la auditoría TRL y el ensayo con el Shark Capital se hicieron con IA en el papel de cada persona, y se repetirán con personas reales.",
+    "p4": [
+      [
+        "Resumen de ponencia (250 palabras) para AmericasNLP 2027",
+        "p4_ciencia_abierta/ponencia.md"
+      ],
+      [
+        "Plan de artículo IMRyD",
+        "p4_ciencia_abierta/plan_articulo.md"
+      ],
+      [
+        "Divulgación: El turpial que aprende a cantar solo",
+        "p4_ciencia_abierta/divulgacion/post_el_turpial_que_aprende_solo.md"
+      ],
+      [
+        "Datos y soberanía",
+        "p4_ciencia_abierta/datos_y_soberania.md"
+      ],
+      [
+        "Plan de repositorio y DOI",
+        "p4_ciencia_abierta/plan_doi.md"
+      ],
+      [
+        "Cómo citar (CITATION.cff)",
+        "CITATION.cff"
+      ],
+      [
+        "Licencias",
+        "LICENSE"
       ]
     ]
   }
