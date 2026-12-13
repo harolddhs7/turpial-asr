@@ -4,6 +4,19 @@ Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **release
 
 ## Releases del Dashboard
 
+### [0.4.0] · 13‑dic‑2026 · I3 · contraste con la literatura (M6, P3.3)
+
+#### Agregado
+- Versión externa `lit-Gu2023` en `p1_modelo/models/lit_Gu2023.js`: ley de escala del WER contra horas anotadas (Gu et al., 2023, Interspeech, ec. 5 y 7, pp. 472–473), con D_C = 8,82 y α_D = 0,0146 sin recalibrar. El WER de primera pasada es un supuesto de anclaje de unidades y se muestra como tal.
+- Test de reproducción: la ec. (7) reproduce las seis líneas de la figura 3(a) con error relativo máximo de 0,058 % (tolerancia 0,1 %). La figura se digitalizó desde los vectores del PDF con `scripts/digitalizar_gu2023.py`.
+- `p3_dashboard/literatura/` con `gu2023.json`, `referencia.bib`, `equivalencias.md` y `reproduccion_fig.png`; `CITATION.cff` del paquete con sus referencias.
+- Panel M6 con cita APA 7 y DOI, ecuaciones, parámetros con página, gráfica de reproducción, tabla de equivalencias, régimen y botón para superponer con v1 en M5.
+- Prueba `tests/test_m6.test.js`.
+
+#### Cambiado
+- La parte inferior de la Lente se organiza en cuatro pestañas, una por mínimo (M5 a M8), cada una con su semáforo. La verificación ×2 y M9 quedan debajo.
+- El control de la compuerta se oculta en las versiones que no la tienen.
+
 ### [0.3.0] · 13‑dic‑2026 · I2 · selector y comparador de versiones (M5, P3.2)
 
 #### Agregado
@@ -49,6 +62,12 @@ Las entregas del taller W2‑2 (12‑dic) se numeraron 1.0.0 a 1.5.0 antes de co
 - **0.0.1** (antes 1.0.0) · Lente TURPIAL con M1 a M9 en esqueleto, Tarjeta de Identidad y Propósito y Design System.
 
 ## Versiones del modelo (TURPIAL‑Core)
+
+### lit‑Gu2023 · externa · 13‑dic‑2026
+
+- **Qué es:** la ley de escala del WER normalizado contra horas de datos con anotación humana de Gu et al. (2023), Interspeech, pp. 471–475, https://doi.org/10.21437/Interspeech.2023-2128.
+- **Por qué existe:** responde la pregunta «¿esto ya existe?». Hay leyes de escala del WER contra horas, pero en régimen de alto recurso (300 a 95 300 h) y sin lazo de autoentrenamiento; ninguna dice cuándo encenderlo.
+- **Evidencia:** test de reproducción contra la figura 3(a) con error máximo de 0,058 %.
 
 ### v1 · 1.0.0 · 13‑dic‑2026 · compuerta con ruido de validación
 

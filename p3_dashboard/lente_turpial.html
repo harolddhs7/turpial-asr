@@ -174,6 +174,21 @@ select{width:100%;min-height:44px;padding:8px 36px 8px 14px;border-radius:var(--
 .modulos .ancho{grid-column:span 2}
 .modulos .todo{grid-column:1 / -1}
 .pila{display:flex;flex-direction:column;gap:16px}
+.producto{margin-top:16px}
+.pestanas{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border-radius:99px;margin-bottom:12px;width:fit-content;max-width:100%}
+.pestanas [role=tab]{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid transparent;background:transparent;color:var(--marca-primario);font:inherit;font-weight:650;font-size:14.5px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:background var(--transicion)}
+.pestanas [role=tab]:hover{background:var(--superficie)}
+.pestanas [role=tab][aria-selected=true]{background:var(--marca-primario);color:var(--neutro-claro)}
+.pestanas [role=tab][aria-selected=true] .mod{background:rgba(127,127,127,.28);color:inherit}
+.pestanas [role=tab]:focus-visible{outline:3px solid var(--marca-acento);outline-offset:2px}
+.semaforo{width:12px;height:12px;border-radius:50%;background:var(--tono,var(--pista));flex:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.panel:focus-visible{outline:3px solid var(--marca-acento);outline-offset:2px}
+.m6-cols{display:grid;grid-template-columns:1.1fr 1fr;gap:12px 28px}
+.cita{font-size:13.5px;line-height:1.45;margin:4px 0 8px}
+.cita a{color:var(--c1s);word-break:break-all}
+table.equiv td,table.equiv th{font-size:13px;vertical-align:top}
+@media (max-width:900px){.m6-cols{grid-template-columns:1fr}}
 .pila > section:last-child{flex:1}
 #fichaVersion{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
 .m5-sel{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;max-width:760px}
@@ -273,7 +288,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
       <input id="rD" type="range" min="0" max="1000" step="1" aria-describedby="hD">
       <small id="hD">Entre 3 y 120 h, el dominio de la ley de potencia de Shi et al. (2021)</small>
     </div>
-    <div class="control">
+    <div class="control" id="ctrlT">
       <label for="rT">Compuerta, WER máximo <output id="oT"></output></label>
       <input id="rT" type="range" min="20" max="50" step="0.1" aria-describedby="hT">
       <small id="hT">Las transcripciones automáticas entran solo si el WER medido está por debajo</small>
@@ -331,9 +346,16 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
   </section>
 </div>
 
-<div class="modulos">
+<!-- Capa P3 · el producto en cuatro pestañas, una por mínimo -->
+<section class="producto" aria-label="Producto P3">
+  <div class="pestanas vidrio" role="tablist" aria-label="Mínimos del P3">
+    <button role="tab" id="tab-m5" aria-controls="m5" aria-selected="true"><span class="semaforo" id="semM5" aria-hidden="true"></span>Versiones <span class="mod">M5 · P3.2</span><span class="sr-only" id="srM5"></span></button>
+    <button role="tab" id="tab-m6" aria-controls="m6" aria-selected="false" tabindex="-1"><span class="semaforo" id="semM6" aria-hidden="true"></span>Literatura <span class="mod">M6 · P3.3</span><span class="sr-only" id="srM6"></span></button>
+    <button role="tab" id="tab-m7" aria-controls="m7" aria-selected="false" tabindex="-1"><span class="semaforo" id="semM7" aria-hidden="true"></span>Métricas <span class="mod">M7 · P3.4</span><span class="sr-only" id="srM7"></span></button>
+    <button role="tab" id="tab-m8" aria-controls="m8" aria-selected="false" tabindex="-1"><span class="semaforo" id="semM8" aria-hidden="true"></span>Roadmap TRL <span class="mod">M8 · P3.5</span><span class="sr-only" id="srM8"></span></button>
+  </div>
   <!-- M5 · Selector y comparador -->
-  <section class="superficie tarjeta ancho" id="m5">
+  <section class="superficie tarjeta panel" id="m5" role="tabpanel" aria-labelledby="tab-m5" tabindex="0">
     <h2>Versiones del modelo <span class="mod">M5</span> <span class="estado verde" id="estM5">A = B · 0</span></h2>
     <div class="m5-sel">
       <div class="control"><label for="selA">A · versión de trabajo</label><select id="selA" style="margin-top:6px"></select></div>
@@ -346,26 +368,18 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
     <h3>Todas las versiones del registro en el punto de operación actual</h3>
     <table id="tComparacion"></table>
   </section>
-  <div class="pila">
   <!-- M6 · Contraste con la literatura -->
-  <section class="superficie tarjeta">
-    <h2>Contraste con la literatura <span class="mod">M6</span></h2>
-    <p class="nota" style="margin:0">Se construye en el incremento I3: un modelo publicado como versión externa lit‑AutorAño, con cita completa y test de reproducción.</p>
+  <section class="superficie tarjeta panel" id="m6" role="tabpanel" aria-labelledby="tab-m6" tabindex="0" hidden>
+    <h2>Contraste con la literatura <span class="mod">M6</span> <span class="estado ambar" id="estM6">…</span></h2>
+    <div id="m6Cuerpo"></div>
   </section>
   <!-- M7 · Métricas -->
-  <section class="superficie tarjeta">
+  <section class="superficie tarjeta panel" id="m7" role="tabpanel" aria-labelledby="tab-m7" tabindex="0" hidden>
     <h2>Métricas de desempeño <span class="mod">M7</span> <span class="estado ambar">en parte</span></h2>
     <table id="tMetricas"></table>
   </section>
-  </div>
-  <!-- S3* · Verificación ×2 -->
-  <section class="superficie tarjeta ancho">
-    <h2>Verificación ×2 de v0 y v1 y pruebas contra artefactos <span class="mod">S3*</span> <span class="estado verde" id="estVerif">…</span></h2>
-    <table id="tVerif"></table>
-    <div class="nota">Vía analítica, las condiciones F(e) = e y F′(e) = 1 resueltas sobre la curva paramétrica exacta de puntos fijos. Vía numérica, el salto de rama en barridos de ida y vuelta con 1500 valores de D entre 5 y 25 h. Criterio de aceptación, error relativo menor a 1 %.</div>
-  </section>
   <!-- M8 · Roadmap TRL -->
-  <section class="superficie tarjeta" id="m8">
+  <section class="superficie tarjeta panel" id="m8" role="tabpanel" aria-labelledby="tab-m8" tabindex="0" hidden>
     <h2>Roadmap TRL <span class="mod">M8</span> <span class="estado ambar">esqueleto</span></h2>
     <div class="trl" aria-label="Escalera TRL">
       <div class="hecho" title="Principios básicos"><b>1</b>principios</div><div class="hecho" title="Concepto formulado"><b>2</b>concepto</div><div class="hecho" title="Prueba de concepto"><b>3</b>prueba</div><div class="meta" title="Validación en laboratorio"><b>4</b>laboratorio</div><div title="Validación en entorno relevante"><b>5</b>entorno</div><div title="Prototipo demostrado, sombra digital"><b>6</b>sombra</div>
@@ -375,6 +389,15 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
       <tr><th class="nowrap">Hito 1 · TRL 4</th><td>Contraste con la literatura y métricas completas en la Lente. Entrega del Paquete v1, jueves 17‑dic‑2026</td></tr>
       <tr><th class="nowrap">Hito 2 · TRL 5</th><td>Calibrar a, α, c y κ con datos reales del ikun, con consentimiento libre, previo e informado de la comunidad. Fecha por acordar con la comunidad</td></tr>
     </table>
+  </section>
+</section>
+
+<div class="modulos">
+  <!-- S3* · Verificación ×2 -->
+  <section class="superficie tarjeta todo">
+    <h2>Verificación ×2 de v0 y v1 y pruebas contra artefactos <span class="mod">S3*</span> <span class="estado verde" id="estVerif">…</span></h2>
+    <table id="tVerif"></table>
+    <div class="nota">Vía analítica, las condiciones F(e) = e y F′(e) = 1 resueltas sobre la curva paramétrica exacta de puntos fijos. Vía numérica, el salto de rama en barridos de ida y vuelta con 1500 valores de D entre 5 y 25 h. Criterio de aceptación, error relativo menor a 1 %.</div>
   </section>
   <!-- M9 · Ciencia abierta -->
   <section class="superficie tarjeta todo">
@@ -401,6 +424,8 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
 <script src="data/datos.js"></script>
 <script src="modules/m1_identidad.js"></script>
 <script src="modules/m5_versiones.js"></script>
+<script src="../p1_modelo/models/lit_Gu2023.js"></script>
+<script src="modules/m6_literatura.js"></script>
 <script>
 'use strict';
 const MOVIMIENTO = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -419,14 +444,14 @@ const NS = 'http://www.w3.org/2000/svg';
 function el(tag, at, padre) { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (padre) padre.appendChild(n); return n; }
 function grafica(svg, o) {
   svg.textContent = '';
-  const W = svg.viewBox.baseVal.width, Hh = svg.viewBox.baseVal.height, m = { l: 48, r: 12, t: 12, b: 42 };
+  const W = svg.viewBox.baseVal.width, Hh = svg.viewBox.baseVal.height, m = Object.assign({ l: 48, r: 12, t: 12, b: 42 }, o.margen || {});
   const fx = o.xlog ? (x => Math.log10(x)) : (x => x);
   const [x0, x1] = o.xlim.map(fx), [y0, y1] = o.ylim;
   const X = x => m.l + (fx(x) - x0) / (x1 - x0) * (W - m.l - m.r);
   const Y = y => Hh - m.b - (y - y0) / (y1 - y0) * (Hh - m.t - m.b);
   const ejes = el('g', { style: 'font-family:var(--fuente-ui);font-size:12.5px;fill:var(--texto-tenue)' }, svg);
-  for (const t of o.xticks) { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: Hh - m.b, style: 'stroke:var(--rejilla)' }, ejes); el('text', { x: X(t), y: Hh - m.b + 17, 'text-anchor': 'middle' }, ejes).textContent = t; }
-  for (const t of o.yticks) { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), style: 'stroke:var(--rejilla)' }, ejes); el('text', { x: m.l - 7, y: Y(t) + 4, 'text-anchor': 'end' }, ejes).textContent = t; }
+  for (const t of o.xticks) { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: Hh - m.b, style: 'stroke:var(--rejilla)' }, ejes); el('text', { x: X(t), y: Hh - m.b + 17, 'text-anchor': 'middle' }, ejes).textContent = o.xfmt ? o.xfmt(t) : t; }
+  for (const t of o.yticks) { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), style: 'stroke:var(--rejilla)' }, ejes); el('text', { x: m.l - 7, y: Y(t) + 4, 'text-anchor': 'end' }, ejes).textContent = o.yfmt ? o.yfmt(t) : t; }
   el('text', { x: (m.l + W - m.r) / 2, y: Hh - 5, 'text-anchor': 'middle', style: 'fill:var(--marca-primario);font-weight:600' }, ejes).textContent = o.xlabel;
   el('text', { x: 13, y: (m.t + Hh - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 13 ${(m.t + Hh - m.b) / 2})`, style: 'fill:var(--marca-primario);font-weight:600' }, ejes).textContent = o.ylabel;
   const clip = 'c' + Math.random().toString(36).slice(2);
@@ -511,7 +536,7 @@ function textoLectura(r, q) {
     case 'contamina': return `Con ${D} h transcritas el autoentrenamiento contamina. El error sube de ${h} % a ${fp} %. Conviene no encenderlo o hacer la compuerta más exigente.`;
     case 'biestable': return `Con ${D} h el resultado depende del modelo con que se arranque. Solo con sus horas queda en ${fp} %. Con un modelo mejor, por ejemplo uno transferido de otra lengua, llega a ${fo} %.`;
     case 'oscila': return `Con ${D} h el lazo no se estabiliza. La compuerta se abre y se cierra por turnos y el error oscila entre ${fmt(r.min)} % y ${fmt(r.max)} %. Una compuerta más suave o más horas lo calman.`;
-    case 'sinlazo': return `La ley de potencia sola predice un error de ${h} % con ${D} h. Esta versión no dice cuándo conviene encender el autoentrenamiento, y ahí está el aporte de TURPIAL.`;
+    case 'sinlazo': return `La versión ${estado.version} predice un error de ${h} % con ${D} h y no tiene lazo. No dice cuándo conviene encender el autoentrenamiento, y ahí está el aporte de TURPIAL.`;
     default: return `Con ${D} h el modelo todavía no supera la compuerta, así que el autoentrenamiento no se enciende y el error se queda en ${h} %. Hace falta transcribir más horas o aceptar un umbral más alto.`;
   }
 }
@@ -567,7 +592,7 @@ function dibujar() {
   const q = { D: estado.D, theta: estado.theta, s: estado.s, N: estado.N };
   const mv = REGISTRO[estado.version];
   $('oD').textContent = fmt(q.D) + ' h'; $('oT').textContent = fmt(q.theta) + ' %'; $('oS').textContent = fmt(q.s, 2) + ' pp'; $('oN').textContent = q.N.toLocaleString('es-CO');
-  $('ctrlS').hidden = !mv.controles.includes('s'); $('ctrlN').hidden = !mv.controles.includes('N');
+  $('ctrlT').hidden = !mv.controles.includes('theta'); $('ctrlS').hidden = !mv.controles.includes('s'); $('ctrlN').hidden = !mv.controles.includes('N');
   $('insVersion').textContent = mv.tipo === 'externa' ? `Versión externa · ${estado.version}` : `TURPIAL‑Core v${mv.semver}`;
   pintarInsigniaVerif();
   pintarControles();
@@ -933,10 +958,70 @@ async function cargarDatos() {
   }
   return D;
 }
+/* ===================== Pestañas del producto (M5 a M8) ===================== */
+const TABS = (function pestanas() {
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const activar = (tb, foco) => { tabs.forEach(x => { const sel = x === tb; x.setAttribute('aria-selected', String(sel)); x.tabIndex = sel ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !sel; }); if (foco) tb.focus(); };
+  tabs.forEach((tb, i) => {
+    tb.addEventListener('click', () => activar(tb));
+    tb.addEventListener('keydown', ev => {
+      const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[ev.key];
+      if (k !== undefined) { ev.preventDefault(); activar(tabs[(k + tabs.length) % tabs.length], true); }
+    });
+  });
+  const porId = id => tabs.find(x => x.getAttribute('aria-controls') === id);
+  // Los enlaces a #m5…#m8 (por ejemplo, la insignia TRL de la cabecera) abren su pestaña
+  document.addEventListener('click', ev => { const a = ev.target.closest('a[href^="#m"]'); const tb = a && porId(a.getAttribute('href').slice(1)); if (tb) { ev.preventDefault(); activar(tb); document.querySelector('.producto').scrollIntoView({ behavior: MOVIMIENTO ? 'smooth' : 'auto' }); } });
+  return { activar: id => activar(porId(id)) };
+})();
+const SEMAFORO = { verde: ['var(--estable)', 'en verde'], ambar: ['var(--alerta)', 'en ámbar'], rojo: ['var(--inestable)', 'en rojo'] };
+function semaforo(k, color, detalle) { const [c, txt] = SEMAFORO[color]; $('sem' + k).style.setProperty('--tono', c); $('sem' + k).title = `${txt}. ${detalle}`; $('sr' + k).textContent = `, ${txt}`; }
+
+/* ===================== M6 · Contraste con la literatura ===================== */
+function pintarM6() {
+  const ext = T.M6.externas();
+  if (!ext.length) { $('m6Cuerpo').textContent = 'No hay versiones externas en el registro.'; semaforo('M6', 'rojo', 'sin versión externa'); return; }
+  const id = ext[0], mv = REGISTRO[id], p = T.defaults(id), lit = (DATOS.literatura || {})[mv.reproduccion];
+  const rep = lit ? T.M6.reproducir(id, lit) : null, doi = `https://doi.org/${mv.doi}`;
+  $('estM6').textContent = rep && rep.pasa ? 'reproducción · pasa' : 'reproducción pendiente'; $('estM6').className = 'estado ' + (rep && rep.pasa ? 'verde' : 'ambar');
+  semaforo('M6', rep && rep.pasa ? 'verde' : 'ambar', rep ? `error de reproducción ${fmt(100 * rep.err_max, 3)} %` : 'sin datos de reproducción');
+  const par = Object.entries(mv.params).map(([k, v]) => `${v.simbolo} = ${fmt(v.valor, v.valor < 1 ? 4 : 2)} ${v.unidad === '—' ? '' : v.unidad} (${v.fuente})`).join('; ');
+  $('m6Cuerpo').innerHTML = `<div class="m6-cols"><div>
+      <p style="margin:0"><b>${id}</b> · ${mv.nombre}</p>
+      <p class="cita">${mv.cita.replace(doi, `<a href="${doi}" target="_blank" rel="noopener">${doi}</a>`)}</p>
+      <pre>${mv.ecuaciones}</pre>
+      <p class="nota"><b>Parámetros.</b> ${par}.</p>
+      <h3>Régimen</h3><p style="margin:0 0 12px">${lit ? lit.regimen : ''}</p>
+      <button class="boton-marca" id="bVerM5" type="button">Superponer ${id} con v1 en M5</button>
+    </div><div>
+      <h3 style="margin-top:0">Test de reproducción</h3>
+      <svg id="gRepro" viewBox="0 0 480 270" role="img" aria-label="Ecuación 7 de Gu y colaboradores frente a la figura 3a digitalizada"></svg>
+      <div class="leyenda"><span><i style="border-color:var(--marca-primario)"></i>ec. (7) con los parámetros publicados</span><span>● figura 3(a), digitalizada</span></div>
+      <p class="nota">${lit ? `${lit.figura}. ${lit.metodo}.` : ''} ${rep ? `Error relativo máximo ${fmt(100 * rep.err_max, 3)} % frente a una tolerancia de ${fmt(100 * rep.tolerancia, 1)} %.` : ''}</p>
+    </div></div>
+    <h3>Tabla de equivalencias</h3>
+    <table class="equiv"><tr><th>En el artículo</th><th>Unidad</th><th>En TURPIAL</th><th>Unidad</th><th>Supuesto de la equivalencia</th></tr>${lit ? lit.equivalencias.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') : ''}</table>
+    ${lit ? `<details class="decision"><summary>Respaldo evaluado y cadenas de búsqueda</summary><p class="nota">${lit.respaldo.cita}. ${lit.respaldo.motivo}.</p><p class="nota">Scopus: <code>${lit.busqueda.scopus}</code></p><p class="nota">Web of Science: <code>${lit.busqueda.wos}</code></p><p class="nota">${lit.busqueda.nota}.</p></details>` : ''}`;
+  if (rep) {
+    const Dl = []; for (let k = 0; k <= 60; k++) Dl.push(100 * Math.pow(1000, k / 60));
+    grafica($('gRepro'), { xlog: true, xlim: [100, 1e5], ylim: [0.86, 0.96], xticks: [100, 1000, 10000, 100000], yticks: [0.86, 0.88, 0.9, 0.92, 0.94, 0.96],
+      margen: { l: 66, r: 24 }, xfmt: x => '10' + '⁰¹²³⁴⁵'[Math.round(Math.log10(x))], yfmt: y => fmt(y, 2), xlabel: 'D · horas de entrenamiento (escala logarítmica)', ylabel: 'WER normalizado',
+      series: [{ x: Dl, y: Dl.map(D => mv.normalizado(D, p)), color: 'var(--marca-primario)', w: 2.4 }, { x: lit.puntos.map(q => q.D), y: lit.puntos.map(q => q.wer_norm), puntos: true, r: 6, color: 'var(--c1s)' }] });
+  }
+  $('bVerM5').addEventListener('click', () => { estado.version = 'v1'; estado.comp = id; aControles(); dibujar(); TABS.activar('m5'); });
+}
+function pintarSemaforosBase() {
+  const ok5 = T.M5.opciones().length >= 2 && T.M5.comparar(T.M5.opciones()[0], T.M5.opciones()[0], NOMINAL).max_abs < 1e-12;
+  semaforo('M5', ok5 ? 'verde' : 'ambar', `${T.M5.opciones().length} versiones en el registro`);
+  semaforo('M7', 'ambar', 'métricas en construcción (I4)');
+  semaforo('M8', 'ambar', 'TRL en construcción (I5)');
+}
+
 cargarDatos().then(D => {
   DATOS = D;
   T.M1.pintarM1(document, DATOS.identidad, DATOS.trl);
   pintarSigla('es');
+  pintarSemaforosBase(); pintarM6();
   aControles(); verificar(); dibujar();
 });
 </script>

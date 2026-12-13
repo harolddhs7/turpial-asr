@@ -1,0 +1,80 @@
+cff-version: 1.2.0
+message: "Si usa este software, cítelo con estos metadatos."
+title: "TURPIAL: lazo de autoentrenamiento con compuerta de confianza para reconocimiento de voz en lenguas de tradición oral"
+type: software
+authors:
+  - family-names: "Hernández Solórzano"
+    given-names: "Harold D."
+    affiliation: "Maestría en Ingeniería, Universidad del Magdalena"
+version: "0.4.0"
+date-released: 2026-12-13
+license: MIT
+keywords:
+  - reconocimiento automático de voz
+  - lenguas de pocos recursos
+  - autoentrenamiento
+  - pseudoetiquetas
+  - bifurcación silla-nodo
+  - modelado y simulación
+abstract: "Paquete técnico-científico del curso Modelado y Simulación 2026-II. Modela con un mapa discreto el lazo de autoentrenamiento de un reconocedor de voz para una lengua de tradición oral con pocos datos y muestra cuántas horas transcribir antes de encender el autoentrenamiento y qué compuerta de confianza usar. Usa solo datos publicados; no contiene audios ni transcripciones de ninguna comunidad."
+references:
+  - type: conference-paper
+    title: "Scaling Laws for Discriminative Speech Recognition Rescoring Models"
+    authors:
+      - {family-names: "Gu", given-names: "Yile"}
+      - {family-names: "Gurunath Shivakumar", given-names: "Prashanth"}
+      - {family-names: "Kolehmainen", given-names: "Jari"}
+      - {family-names: "Gandhe", given-names: "Ankur"}
+      - {family-names: "Rastrow", given-names: "Ariya"}
+      - {family-names: "Bulyko", given-names: "Ivan"}
+    year: 2023
+    collection-title: "Proceedings of Interspeech 2023"
+    collection-type: proceedings
+    publisher: {name: "International Speech Communication Association"}
+    start: 471
+    end: 475
+    doi: "10.21437/Interspeech.2023-2128"
+  - type: conference-paper
+    title: "Leveraging End-to-End ASR for Endangered Language Documentation: An Empirical Study on Yoloxóchitl Mixtec"
+    authors:
+      - {family-names: "Shi", given-names: "Jiatong"}
+      - {family-names: "Amith", given-names: "Jonathan D."}
+      - {family-names: "Castillo García", given-names: "Rey"}
+      - {family-names: "Guadalupe Sierra", given-names: "Esteban"}
+      - {family-names: "Duh", given-names: "Kevin"}
+      - {family-names: "Watanabe", given-names: "Shinji"}
+    year: 2021
+    collection-title: "Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics"
+    collection-type: proceedings
+    publisher: {name: "Association for Computational Linguistics"}
+    start: 1134
+    end: 1145
+    doi: "10.18653/v1/2021.eacl-main.96"
+  - type: conference-paper
+    title: "Self-Training for End-to-End Speech Recognition"
+    authors:
+      - {family-names: "Kahn", given-names: "Jacob"}
+      - {family-names: "Lee", given-names: "Ann"}
+      - {family-names: "Hannun", given-names: "Awni"}
+    year: 2020
+    collection-title: "ICASSP 2020 - IEEE International Conference on Acoustics, Speech and Signal Processing"
+    collection-type: proceedings
+    publisher: {name: "IEEE"}
+    start: 7084
+    end: 7088
+    doi: "10.1109/ICASSP40776.2020.9054295"
+  - type: conference-paper
+    title: "Making More of Little Data: Improving Low-Resource Automatic Speech Recognition Using Data Augmentation"
+    authors:
+      - {family-names: "Bartelds", given-names: "Martijn"}
+      - {family-names: "San", given-names: "Nay"}
+      - {family-names: "McDonnell", given-names: "Bradley"}
+      - {family-names: "Jurafsky", given-names: "Dan"}
+      - {family-names: "Wieling", given-names: "Martijn"}
+    year: 2023
+    collection-title: "Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+    collection-type: proceedings
+    publisher: {name: "Association for Computational Linguistics"}
+    start: 715
+    end: 729
+    doi: "10.18653/v1/2023.acl-long.42"
