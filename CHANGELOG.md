@@ -4,6 +4,17 @@ Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **release
 
 ## Releases del Dashboard
 
+### [0.2.0] · 13‑dic‑2026 · I1 · identidad y propósito (M1, P3.1)
+
+#### Agregado
+- `p3_dashboard/data/identidad.json` con paquete, Dashboard, usuario, decisión (también en una frase con quién, horizonte, control, salida y consecuencia), propósito de la Tarjeta IP, sigla en español e inglés y respaldo PROTOPIA.
+- Módulo `p3_dashboard/modules/m1_identidad.js` y script `scripts/construir_datos.js`.
+- Insignias de versión del modelo, release del tablero, TRL y «Verificado ×2» en la cabecera.
+- Prueba `tests/test_m1.test.js`, con una prueba de punta a punta en Chrome que cambia el nombre en el JSON y lo busca en pantalla.
+
+#### Cambiado
+- La cabecera, el pie y la sigla ya no tienen texto escrito a mano en el HTML.
+
 ### [0.1.0] · 13‑dic‑2026 · I0 · arnés P3 y registro de versiones
 
 #### Agregado

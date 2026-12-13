@@ -78,7 +78,12 @@ a{color:var(--marca-secundario)}
 .cabecera{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 20px}
 .cabecera > svg{width:72px;height:72px;flex:none;color:var(--marca-primario)}
 .cabecera h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
-.cabecera .proposito{font-size:14px;color:var(--texto-tenue);max-width:620px}
+.cabecera .proposito{font-size:14px;color:var(--texto-tenue);max-width:720px}
+.cabecera p{margin:0}
+.para-decide{font-size:15.5px;font-weight:650;color:var(--marca-primario);margin:3px 0 2px!important;max-width:720px}
+.decision{font-size:13px;color:var(--texto-tenue);max-width:720px;margin-top:4px}
+.decision summary{cursor:pointer;font-weight:600;color:var(--marca-secundario);padding:6px 0}
+a.insignia{text-decoration:none;color:inherit}
 .insignias{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .boton-tema{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--vidrio-borde);background:var(--superficie);color:var(--marca-primario);cursor:pointer;transition:transform var(--transicion),background var(--transicion)}
 .boton-tema:hover{background:var(--neutro-superficie)}.boton-tema:active{transform:scale(.94)}
@@ -201,13 +206,16 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
 <!-- M1 · Cabecera de Identidad y Propósito -->
 <header class="vidrio cabecera" aria-label="Identidad del paquete">
   <svg viewBox="0 0 1024 1024" role="img" aria-label="Logo TURPIAL, un turpial amarillo posado sobre la curva del error"><path d="M 64 150 C 104 540 290 756 540 776 L 964 776" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round" mask="url(#huecoCab)"/><use href="#ave" transform="scale(.5)"/></svg>
-  <div>
-    <h1>Lente TURPIAL <span class="mod">M1</span></h1>
-    <div class="proposito">Para la comunidad ikun y su equipo de documentación. Cuántas horas transcribir a mano antes de encender el autoentrenamiento y qué tan exigente hacer la compuerta.</div>
+  <div class="m1-texto">
+    <h1><span id="m1Dashboard"></span> <span class="mod">M1</span></h1>
+    <p class="para-decide" id="m1Linea"></p>
+    <p class="proposito" id="m1Proposito"></p>
+    <details class="decision"><summary>La decisión en una frase</summary><p id="m1Decision"></p></details>
   </div>
   <div class="insignias">
-    <span class="insignia acento" id="insVersion">TURPIAL‑Core v1.0.0</span>
-    <span class="insignia">TRL 3 · meta 4</span>
+    <span class="insignia acento" id="insVersion"></span>
+    <span class="insignia" id="insTablero"></span>
+    <a class="insignia" id="insTRL" href="#m8"></a>
     <span class="insignia" id="insVerif">Verificando…</span>
     <button class="boton-tema" id="bFondo" type="button" aria-pressed="true" aria-label="Quitar el fondo animado" title="Quitar el fondo animado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17l5-9 5 5 4-7"/><circle cx="5" cy="17" r="1.8" fill="currentColor"/><circle cx="10" cy="8" r="1.8" fill="currentColor"/><circle cx="15" cy="13" r="1.8" fill="currentColor"/><circle cx="19" cy="6" r="1.8" fill="currentColor"/></svg></button>
     <button class="boton-tema" id="bTema" type="button" aria-label="Cambiar a modo oscuro"></button>
@@ -347,7 +355,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
     <div class="nota">Vía analítica, las condiciones F(e) = e y F′(e) = 1 resueltas sobre la curva paramétrica exacta de puntos fijos. Vía numérica, el salto de rama en barridos de ida y vuelta con 1500 valores de D entre 5 y 25 h. Criterio de aceptación, error relativo menor a 1 %.</div>
   </section>
   <!-- M8 · Roadmap TRL -->
-  <section class="superficie tarjeta">
+  <section class="superficie tarjeta" id="m8">
     <h2>Roadmap TRL <span class="mod">M8</span> <span class="estado ambar">esqueleto</span></h2>
     <div class="trl" aria-label="Escalera TRL">
       <div class="hecho" title="Principios básicos"><b>1</b>principios</div><div class="hecho" title="Concepto formulado"><b>2</b>concepto</div><div class="hecho" title="Prueba de concepto"><b>3</b>prueba</div><div class="meta" title="Validación en laboratorio"><b>4</b>laboratorio</div><div title="Validación en entorno relevante"><b>5</b>entorno</div><div title="Prototipo demostrado, sombra digital"><b>6</b>sombra</div>
@@ -372,14 +380,16 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
 </div>
 
 <footer>
-  <span>Lente TURPIAL · TURPIAL‑Core v1.0.0 · E13 · Harold Hernández · Maestría en Ingeniería, Universidad del Magdalena</span>
-  <span>un paquete M&amp;S 2026‑II · PROTOPIA</span>
+  <span id="pieIdentidad"></span>
+  <span id="pieRespaldo"></span>
 </footer>
 </div>
 
 <script src="../p1_modelo/registry.js"></script>
 <script src="../p1_modelo/models/v0.js"></script>
 <script src="../p1_modelo/models/v1.js"></script>
+<script src="data/datos.js"></script>
+<script src="modules/m1_identidad.js"></script>
 <script>
 'use strict';
 const MOVIMIENTO = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -387,6 +397,7 @@ const MOVIMIENTO = !window.matchMedia('(prefers-reduced-motion: reduce)').matche
 /* ===================== M0 · Registro de versiones (p1_modelo/registry.js) ===================== */
 // La Lente no define el modelo: lo lee del registro. Agregar una versión es un archivo en p1_modelo/models/
 const T = window.TURPIAL, REGISTRO = T.REGISTRY;
+let DATOS = window.TURPIAL_DATOS || {};          // data/*.json empaquetados por scripts/construir_datos.js
 const BASE = T.defaults('v0');                        // parámetros comunes calibrados, fuente única
 const H = D => T.H(D, BASE);                          // ley de potencia sin lazo
 const pasoDe = id => { const p = T.defaults(id); return (e, q) => REGISTRO[id].f(e, q, p); };
@@ -887,20 +898,25 @@ const enSVG = (svg, ev) => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(
 })();
 
 /* ===================== Significado del nombre ===================== */
-const SIGLA = {
-  es: [['T', 'Transcripción', 'con'], ['U', 'Umbral', 'de'], ['R', 'Reentrenamiento', 'por'], ['P', 'Pseudoetiquetas', 'e'], ['I', 'Inferencia', 'para el'], ['A', 'Autoentrenamiento', 'en'], ['L', 'Lenguas', '']],
-  en: [['T', 'Threshold‑gated', ''], ['U', 'Unlabeled', ''], ['R', 'Retraining', 'with'], ['P', 'Pseudo‑labels', 'for'], ['I', 'Indigenous', ''], ['A', 'Audio', ''], ['L', 'Learning', '']]
-};
 function pintarSigla(idioma) {
-  $('siglaLetras').innerHTML = SIGLA[idioma].map((f, i) => `<span class="letra entra" style="--i:${i}" lang="${idioma}"><b>${f[0]}</b><span><strong>${f[1]}</strong>${f[2] ? ' ' + f[2] : ''}</span></span>`).join('');
+  $('siglaLetras').innerHTML = DATOS.identidad.sigla[idioma].map((f, i) => `<span class="letra entra" style="--i:${i}" lang="${idioma}"><b>${f[0]}</b><span><strong>${f[1]}</strong>${f[2] ? ' ' + f[2] : ''}</span></span>`).join('');
   $('bES').setAttribute('aria-pressed', String(idioma === 'es')); $('bEN').setAttribute('aria-pressed', String(idioma === 'en'));
 }
 $('bES').addEventListener('click', () => pintarSigla('es')); $('bEN').addEventListener('click', () => pintarSigla('en'));
-pintarSigla('es');
-
-aControles();
-verificar();
-dibujar();
+// Con doble clic los datos vienen de data/datos.js; servida por http, la Lente lee los JSON directamente
+async function cargarDatos() {
+  const D = Object.assign({}, window.TURPIAL_DATOS || {});
+  if (/^https?:/.test(location.protocol)) for (const k of ['identidad', 'metricas', 'trl']) {
+    try { const r = await fetch(`data/${k}.json`, { cache: 'no-store' }); if (r.ok) D[k] = await r.json(); } catch (e) { /* se queda con datos.js */ }
+  }
+  return D;
+}
+cargarDatos().then(D => {
+  DATOS = D;
+  T.M1.pintarM1(document, DATOS.identidad, DATOS.trl);
+  pintarSigla('es');
+  aControles(); verificar(); dibujar();
+});
 </script>
 </body>
 </html>
