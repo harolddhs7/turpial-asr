@@ -12,7 +12,7 @@
   const wer = (D, p) => p.W1P * (p.oraculo + (1 - p.oraculo) * normalizado(D, p)); // ec. (5) despejada
   T.register({
     id: 'lit-Gu2023', semver: 'externa', tipo: 'externa', fecha: '2023-08-20',
-    nombre: 'Ley de escala del WER contra horas anotadas (Gu et al., 2023)',
+    nombre: 'Ley de escala del WER contra horas anotadas (Gu et al., 2023)', corto: 'ley publicada, Gu 2023',
     params: {
       DC:      { valor: DC,      unidad: 'h',        min: 0.8 * DC,  max: 1.2 * DC,  simbolo: 'D_C',    nombre: 'Datos críticos',                 fuente: 'Gu et al. (2023), ec. 7, p. 473' },
       aD:      { valor: aD,      unidad: '—',        min: 0.8 * aD,  max: 1.2 * aD,  simbolo: 'α_D',    nombre: 'Exponente de datos',             fuente: 'Gu et al. (2023), p. 473' },

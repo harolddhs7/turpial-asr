@@ -11,17 +11,22 @@
   const CONCLUSION = 'Existe un umbral de horas, dentro de 3 a 120 h, a partir del cual el lazo de autoentrenamiento ayuda';
 
   /* ---------- Error: verificación ×2 (fold analítico frente al salto numérico de ida y vuelta) ---------- */
-  function verificacionX2(id, q, opc = {}) {
+  // Por pasos: entrega la fracción hecha (0 a 1) y al final el resultado. El segundo barrido tiene el doble de
+  // transitorio, por eso pesa 2/3 del trabajo. La Lente la corre en segundo plano con barra de progreso.
+  function* escalar(g, a, w) { let r = g.next(); while (!r.done) { yield a + w * r.value; r = g.next(); } return r.value; }
+  function* verificacionX2PorPasos(id, q, opc = {}) {
     const n = opc.n || 1500, ntr = opc.ntr || 1500, an = T.foldsAnaliticos(id, q);
     if (an.length < 2) return { id, pasa: false, filas: [], err_max: NaN };
-    const b = T.barrido(id, q, 5, 25, n, ntr, 10), ida = T.saltoMayor(b.D, b.ida), vuelta = T.saltoMayor(b.D, b.vuelta);
-    const b2 = T.barrido(id, q, 5, 25, n, 2 * ntr, 10), ida2 = T.saltoMayor(b2.D, b2.ida), vuelta2 = T.saltoMayor(b2.D, b2.vuelta);
+    yield 0;
+    const b = yield* escalar(T.barridoPorTramos(id, q, 5, 25, n, ntr, 10), 0, 1 / 3), ida = T.saltoMayor(b.D, b.ida), vuelta = T.saltoMayor(b.D, b.vuelta);
+    const b2 = yield* escalar(T.barridoPorTramos(id, q, 5, 25, n, 2 * ntr, 10), 1 / 3, 2 / 3), ida2 = T.saltoMayor(b2.D, b2.ida), vuelta2 = T.saltoMayor(b2.D, b2.vuelta);
     const fila = (nombre, a, m, d) => ({ n: nombre, a, m, err: Math.abs(m - a) / a, d });
     const filas = [fila(`Fold superior, ${id}`, an[1].D, ida, 'salto de ida'), fila(`Fold inferior, ${id}`, an[0].D, vuelta, 'salto de vuelta')];
     const artefacto = Math.abs(ida2 - ida) < 0.02 && Math.abs(vuelta2 - vuelta) < 0.02;
     const err_max = Math.max(filas[0].err, filas[1].err);
     return { id, filas, err_max, artefacto, ida2, vuelta2, pasa: err_max < UMBRALES.error && artefacto };
   }
+  const verificacionX2 = (id, q, opc) => T.hastaElFinal(verificacionX2PorPasos(id, q, opc));
 
   /* ---------- Tiempo: el cálculo que corre la Lente al mover un control ---------- */
   function calculoAlMover(id, q, comp) {
@@ -43,17 +48,21 @@
   /* ---------- Decisión: horas para encender el lazo y horas para llegar a una meta de WER ---------- */
   const rejilla = (n, Dmin = 3, Dmax = 120) => { const D = []; for (let j = 0; j < n; j++) D.push(Dmin * Math.pow(Dmax / Dmin, j / (n - 1))); return D; };
   function final(id, q, e0, ntr, p) { const mv = T.REGISTRY[id]; let e = e0; for (let i = 0; i < ntr; i++) e = mv.f(e, q, p); return e; }
+  // Igual que final, pero corta cuando el error ya no cambia entre rondas (|Δe| < 1e-12). Solo lo usa decisionEncender,
+  // que compara con un margen de 2 pp; decisionApagar compara contra h exacto y por eso corre todas las rondas
+  function finalCorto(id, q, e0, ntr, p) { const mv = T.REGISTRY[id]; let e = e0; for (let i = 0; i < ntr; i++) { const n = mv.f(e, q, p); if (Math.abs(n - e) < 1e-12) return n; e = n; } return e; }
   // D_enc: primeras horas desde las que el lazo, arrancando con el modelo propio (solo horas transcritas), baja el WER al menos ayuda_pp
   function decisionEncender(id, q, opc = {}) {
     const mv = T.REGISTRY[id]; if (!mv.lazo) return null;
     const p = opc.p || T.defaults(id), n = opc.n || 600, ntr = opc.ntr || 800, de = opc.de || 0, D = rejilla(n);
-    for (let j = 0; j < n; j++) { const h = mv.referencia(D[j], p); if (final(id, Object.assign({}, q, { D: D[j] }), h + de, ntr, p) < h - (opc.ayuda === undefined ? UMBRALES.ayuda_pp : opc.ayuda)) return j === 0 ? 3 : D[j]; }
+    for (let j = 0; j < n; j++) { const h = mv.referencia(D[j], p); if (finalCorto(id, Object.assign({}, q, { D: D[j] }), h + de, ntr, p) < h - (opc.ayuda === undefined ? UMBRALES.ayuda_pp : opc.ayuda)) return j === 0 ? 3 : D[j]; }
     return null;
   }
   // D_apagar: primeras horas, después del despegue, desde las que el lazo ya no mejora el WER de solo horas transcritas
   function decisionApagar(id, q, opc = {}) {
     const mv = T.REGISTRY[id]; if (!mv.lazo) return null;
-    const p = opc.p || T.defaults(id), D = rejilla(opc.n || 600), enc = decisionEncender(id, q, opc);
+    // opc.enc: el despegue ya calculado (la Lente lo tiene en caché), para no repetirlo
+    const p = opc.p || T.defaults(id), D = rejilla(opc.n || 600), enc = opc.enc !== undefined ? opc.enc : decisionEncender(id, q, opc);
     if (enc === null) return null;
     for (const d of D) { if (d <= enc) continue; const h = mv.referencia(d, p); if (final(id, Object.assign({}, q, { D: d }), h, opc.ntr || 800, p) >= h) return d; }
     return null;
@@ -118,7 +127,7 @@
     if (metrica === 'error') return m.valor === null ? 'ambar' : m.valor < m.umbral ? 'verde' : 'rojo';
     if (metrica === 'tiempo') return m.t50_s === null ? 'ambar' : m.t50_s < m.umbral_s ? 'verde' : 'rojo';
     if (metrica === 'robustez') return m.R === null ? 'ambar' : m.R >= UMBRALES.robustez_verde ? 'verde' : m.R >= UMBRALES.robustez_ambar ? 'ambar' : 'rojo';
-    if (metrica === 'utilidad') return m.confianza === null || m.confianza_simulada ? 'ambar' : 'verde';
+    if (metrica === 'utilidad') return m.confianza === null || m.confianza_simulada ? 'ambar' : m.confianza >= 4 ? 'verde' : 'ambar';
     return 'ambar';
   }
   // Ejes de 0 (malo) a 1 (bueno): error y tiempo invertidos con su umbral, robustez = R, utilidad = confianza/5
@@ -127,6 +136,6 @@
     return { error: inv(v.error.valor, v.error.umbral), tiempo: inv(v.tiempo.t50_s, v.tiempo.umbral_s), robustez: v.robustez.R, utilidad: v.utilidad.confianza === null || v.utilidad.confianza_simulada ? null : v.utilidad.confianza / 5 };   // la confianza simulada no entra al radar
   }
 
-  T.M7 = { UMBRALES, CONCLUSION, verificacionX2, calculoAlMover, tiempo, rejilla, decisionEncender, decisionApagar, horasParaMeta, horasSinLazo, prng, hipercubo, robustez, semaforo, radar };
+  T.M7 = { UMBRALES, CONCLUSION, verificacionX2, verificacionX2PorPasos, calculoAlMover, tiempo, rejilla, decisionEncender, decisionApagar, horasParaMeta, horasSinLazo, prng, hipercubo, robustez, semaforo, radar };
   if (typeof module !== 'undefined' && module.exports) module.exports = T.M7;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -18,6 +18,7 @@
   --neutro-claro:#F4F6F8; --neutro-superficie:#FFFFFF; --texto-tenue:#5C5750; --borde:rgba(21,24,28,.10);
   --estable:#1E7A55; --inestable:#B42D3C; --bifurcacion:#6A4BA3; --alerta:#A35200;
   --c1s:#2A7DB8; --c1n:#B5801E; --c2s:#7C6BB0; --c2n:#C2566B;
+  --c1s-texto:#2773A9; --estable-texto:#17603F; --alerta-texto:#8A4500; --inestable-texto:#A12A37; --borde-control:rgba(21,24,28,.55);
   --vidrio:rgba(255,255,255,.50); --vidrio-borde:rgba(255,255,255,.80); --vidrio-brillo:rgba(255,255,255,.95);
   --superficie:rgba(255,255,255,.84); --pista:rgba(21,24,28,.12); --rejilla:rgba(21,24,28,.09);
   --sombra:0 1px 1px rgba(21,24,28,.04),0 12px 32px rgba(21,24,28,.08);
@@ -32,6 +33,7 @@
     --marca-primario:#F4F2EC; --marca-secundario:#A9BDCC; --marca-acento-texto:#F5B718;
     --neutro-claro:#0E1014; --neutro-superficie:#1B1E23; --texto-tenue:#B9B6AE; --borde:rgba(255,255,255,.10);
     --estable:#4FBF8D; --inestable:#F0727F; --bifurcacion:#A98BE0; --alerta:#F7A646;
+    --c1s-texto:#4C9DD6; --estable-texto:#4FBF8D; --alerta-texto:#F7A646; --inestable-texto:#F0727F; --borde-control:rgba(255,255,255,.45);
     --vidrio:rgba(34,38,46,.55); --vidrio-borde:rgba(255,255,255,.12); --vidrio-brillo:rgba(255,255,255,.14);
     --superficie:rgba(27,30,36,.82); --pista:rgba(255,255,255,.16); --rejilla:rgba(255,255,255,.09);
     --sombra:0 1px 1px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
@@ -42,6 +44,7 @@
   --marca-primario:#F4F2EC; --marca-secundario:#A9BDCC; --marca-acento-texto:#F5B718;
   --neutro-claro:#0E1014; --neutro-superficie:#1B1E23; --texto-tenue:#B9B6AE; --borde:rgba(255,255,255,.10);
   --estable:#4FBF8D; --inestable:#F0727F; --bifurcacion:#A98BE0; --alerta:#F7A646;
+    --c1s-texto:#4C9DD6; --estable-texto:#4FBF8D; --alerta-texto:#F7A646; --inestable-texto:#F0727F; --borde-control:rgba(255,255,255,.45);
   --vidrio:rgba(34,38,46,.55); --vidrio-borde:rgba(255,255,255,.12); --vidrio-brillo:rgba(255,255,255,.14);
   --superficie:rgba(27,30,36,.82); --pista:rgba(255,255,255,.16); --rejilla:rgba(255,255,255,.09);
   --sombra:0 1px 1px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
@@ -84,6 +87,9 @@ a{color:var(--marca-secundario)}
 .decision{font-size:13px;color:var(--texto-tenue);max-width:720px;margin-top:4px}
 .decision summary{cursor:pointer;font-weight:600;color:var(--marca-secundario);padding:6px 0}
 a.insignia{text-decoration:none;color:inherit}
+.atajos{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:13.5px;font-weight:600}
+.atajos a{color:var(--marca-secundario);text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent}
+.atajos a:hover,.atajos a:focus-visible{border-bottom-color:currentColor}
 .insignias{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .boton-tema{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--vidrio-borde);background:var(--superficie);color:var(--marca-primario);cursor:pointer;transition:transform var(--transicion),background var(--transicion)}
 .boton-tema:hover{background:var(--neutro-superficie)}.boton-tema:active{transform:scale(.94)}
@@ -91,6 +97,10 @@ a.insignia{text-decoration:none;color:inherit}
 .boton-tema[aria-pressed="false"]{opacity:.5}
 .insignia{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--superficie);border:1px solid var(--vidrio-borde);white-space:nowrap}
 .insignia svg{width:14px;height:14px}
+#pVerif{width:min(260px,60%);height:10px;vertical-align:middle;accent-color:var(--marca-primario)}
+/* mientras se recalcula tras mover θ, s o N, lo que va a cambiar se atenúa */
+main svg,.ahora,.kpi-num,#lectura{transition:opacity .15s}
+.recalc main svg,.recalc .ahora,.recalc .kpi-num,.recalc #lectura{opacity:.5}
 .insignia.acento{background:var(--marca-acento);color:#1B1917;border-color:transparent}
 .insignia.ok{background:#1E7A55;color:#fff;border-color:transparent}
 .insignia.aviso{background:color-mix(in srgb,var(--alerta) 18%,var(--neutro-superficie));color:var(--alerta);border-color:transparent}
@@ -100,6 +110,11 @@ a.insignia{text-decoration:none;color:inherit}
 .heroe{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}
 .lectura{padding:20px 22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
 .lectura .rotulo{font-size:13px;font-weight:600;color:var(--texto-tenue)}
+.ahora{display:flex;flex-direction:column;gap:3px;padding:12px 16px 13px;border-radius:16px;background:color-mix(in srgb,var(--tono) 13%,var(--neutro-superficie));border-left:6px solid var(--tono)}
+.ahora .ahora-et{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--texto-tenue)}
+.ahora b{font-size:23px;line-height:1.2;letter-spacing:-.015em;color:var(--marca-primario)}
+.ahora .ahora-d{font-size:14.5px;line-height:1.4;color:var(--marca-primario)}
+.ahora.estable{--tono:var(--estable)}.ahora.alerta{--tono:var(--alerta)}.ahora.inestable{--tono:var(--inestable)}.ahora.bifurcacion{--tono:var(--bifurcacion)}.ahora.neutro{--tono:var(--marca-secundario)}
 .regimen{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:15px;font-weight:700;padding:6px 14px 6px 10px;border-radius:99px;color:#fff;background:var(--tono)}
 .regimen svg{width:20px;height:20px}
 .regimen.estable{--tono:#1E7A55}.regimen.inestable{--tono:#B42D3C}.regimen.bifurcacion{--tono:#6A4BA3}.regimen.alerta{--tono:#A35200}.regimen.neutro{--tono:#4A6274}
@@ -108,7 +123,7 @@ a.insignia{text-decoration:none;color:inherit}
 .kpi{padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:132px}
 .kpi-et{font-size:13px;font-weight:600;color:var(--texto-tenue);min-height:2.7em;line-height:1.35}
 .kpi-num{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
-.kpi-num small{font-size:18px;font-weight:600;margin-left:2px;letter-spacing:0}
+.kpi-num small{font-size:18px;font-weight:600;margin-left:.25em;letter-spacing:0}
 .kpi-nota{font-size:12.5px;color:var(--texto-tenue)}
 .kpi-num.baja{color:var(--estable)}.kpi-num.sube{color:var(--inestable)}
 
@@ -160,6 +175,7 @@ select{width:100%;min-height:44px;padding:8px 36px 8px 14px;border-radius:var(--
 .segmentos button:hover{background:color-mix(in srgb,var(--superficie) 60%,transparent)}
 .segmentos button:active{transform:scale(.97)}
 .segmentos button[aria-pressed="true"]{background:var(--neutro-superficie);box-shadow:0 1px 3px rgba(21,24,28,.18)}
+.boton-marca.sec{background:var(--superficie);color:var(--marca-primario);border:1px solid var(--borde-control);box-shadow:none}
 .boton-marca{width:100%;min-height:46px;border:0;border-radius:99px;background:var(--marca-acento);color:#1B1917;font-weight:700;box-shadow:0 6px 16px rgba(245,183,24,.35),inset 0 1px 0 rgba(255,255,255,.6);transition:transform var(--transicion),filter var(--transicion)}
 .boton-marca:hover{filter:brightness(1.04)}.boton-marca:active{transform:scale(.98)}
 .params td{padding:6px 4px;font-size:13px}.params td:first-child{font-family:var(--fuente-codigo);font-weight:600;white-space:nowrap}.params td:last-child{color:var(--texto-tenue);font-size:12.5px}
@@ -190,7 +206,7 @@ select{width:100%;min-height:44px;padding:8px 36px 8px 14px;border-radius:var(--
 .celda-s{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .celda-s i{width:10px;height:10px;border-radius:50%;background:var(--tono);flex:none}
 .cita{font-size:13.5px;line-height:1.45;margin:4px 0 8px}
-.cita a{color:var(--c1s);word-break:break-all}
+.cita a{color:var(--c1s)}
 table.equiv td,table.equiv th{font-size:13px;vertical-align:top}
 @media (max-width:900px){.m6-cols,.m7-cols{grid-template-columns:1fr}}
 @media (max-width:760px){.panel table,#m9 table{display:block;overflow-x:auto;max-width:100%}.m6-cols>div,.m7-cols>div{min-width:0}.pestanas{border-radius:24px}}
@@ -223,6 +239,63 @@ pre{white-space:pre-wrap;font-family:var(--fuente-codigo);font-size:12.5px;backg
 footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--texto-tenue)}
 @media (max-width:1100px){.modulos .todo{grid-column:auto}#fichaVersion{grid-template-columns:1fr}.heroe,.rejilla{grid-template-columns:1fr}.graficas{grid-template-columns:1fr}.modulos{grid-template-columns:1fr}.modulos .ancho{grid-column:auto}.cabecera{position:static}}
 @media (max-width:560px){.kpis{grid-template-columns:1fr}.kpi{min-height:0;gap:4px}#lectura{font-size:18px}.insignias{margin-left:0}}
+/* Accesibilidad y claridad (auditoría WCAG 2.2 AA del 15-dic-2026) */
+.cita a,.evid a{color:var(--c1s-texto)}
+.estado{font-size:12.5px}
+.estado.verde{color:var(--estable-texto)}.estado.ambar{color:var(--alerta-texto)}
+.estado.rojo{background:color-mix(in srgb,var(--inestable) 14%,transparent);color:var(--inestable-texto)}
+.mod{font-size:12px}
+:root[data-theme="dark"] .mod{color:var(--marca-primario)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mod{color:var(--marca-primario)}}
+.trl div{font-size:12.5px}
+.pestanas [role=tab]:focus-visible,.panel:focus-visible{outline:3px solid var(--marca-primario);outline-offset:2px}
+input[type=range]::-webkit-slider-thumb{border:2px solid var(--borde-control)}
+input[type=range]::-moz-range-thumb{border:2px solid var(--borde-control)}
+input[type=range]::-webkit-slider-runnable-track{box-shadow:inset 0 0 0 1px var(--borde-control)}
+.segmentos button[aria-pressed="true"],.idioma button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--marca-primario)}
+.semaforo,.celda-s i{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;font-style:normal;line-height:1;color:var(--neutro-claro);box-shadow:0 0 0 2px var(--neutro-superficie)}
+.semaforo[data-e=verde]::after,.celda-s i[data-e=verde]::after{content:'✓'}
+.semaforo[data-e=ambar]::after,.celda-s i[data-e=ambar]::after{content:'!'}
+.semaforo[data-e=rojo]::after,.celda-s i[data-e=rojo]::after{content:'✕'}
+.nota,.panel p,#m7Robustez,#m7Utilidad,#m5Dif{max-width:78ch}
+.decision summary{padding:12px 0}
+/* ===== Ajustes de las pruebas con agentes (15-dic): M7, móvil, píldoras, versión sin lazo y recálculo ===== */
+/* M7: la tabla a todo el ancho y el radar debajo, con su leyenda al lado */
+.m7-cols{grid-template-columns:minmax(0,1fr)}
+.m7-cols>div+div{display:grid;grid-template-columns:minmax(260px,420px) minmax(0,1fr);gap:8px 24px;align-items:center}
+.m7-cols>div+div>svg{grid-row:span 3}
+.m7-cols>div,.m6-cols>div{min-width:0}
+.desliza{overflow-x:auto;max-width:100%}
+#tMetricas td.met{min-width:180px}
+#tMetricas td.umb{min-width:150px;font-size:13px}
+#gRadar{display:block;width:100%;max-width:440px;margin:0 auto}
+.sin-lazo .solo-lazo{display:none}
+.panel table,#m9 table,.modulos table{position:relative}
+.trl{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
+body.recalc::after{content:'Recalculando…';position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;padding:8px 16px;border-radius:99px;background:var(--marca-primario);color:var(--neutro-claro);font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#insVerif{font-variant-numeric:tabular-nums;min-width:12.5em;justify-content:center}
+@media (max-width:1100px){.modulos{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.pestanas{border-radius:24px}.m7-cols>div+div{grid-template-columns:minmax(0,1fr)}.m7-cols>div+div>svg{grid-row:auto}}
+@media (max-width:760px){.modulos table{display:block;overflow-x:auto;max-width:100%}}
+@media (max-width:560px){
+  .sigla,.cabecera .proposito{display:none}
+  .insignias{gap:6px}.insignias .insignia{padding:5px 10px;font-size:12.5px}
+  .m5-sel{grid-template-columns:1fr}
+  .estado,.regimen{white-space:normal;border-radius:14px}
+  /* M7 en tarjetas: métrica y umbral arriba, un valor por versión debajo con su nombre */
+  #tMetricas,#tMetricas tbody{display:block}
+  #tMetricas tr:first-child{display:none}
+  #tMetricas tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--borde)}
+  #tMetricas td{border:0;padding:0;text-align:left}
+  #tMetricas td.met,#tMetricas td.umb{grid-column:1 / -1;min-width:0}
+  #tMetricas td.umb::before{content:'Umbral: ';font-weight:700}
+  #tMetricas td.scr{display:none}
+  #tMetricas .celda-s{white-space:normal;align-items:flex-start}
+  #tMetricas .celda-s i{margin-top:1px}
+  #tMetricas td.num{font-size:12.5px}
+  #tMetricas td.umb{font-family:var(--fuente-ui)}
+  #tMetricas td[data-v]::before{content:attr(data-v);display:block;font-size:12px;font-weight:700;color:var(--texto-tenue)}
+}
 </style>
 </head>
 <body>
@@ -238,6 +311,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
     <p class="para-decide" id="m1Linea"></p>
     <p class="proposito" id="m1Proposito"></p>
     <details class="decision"><summary>La decisión en una frase</summary><p id="m1Decision"></p></details>
+    <nav class="atajos" aria-label="Ir al producto P3"><a href="#m5">Versiones</a><a href="#m6">Literatura</a><a href="#m7">Métricas</a><a href="#m8">Roadmap TRL</a></nav>
   </div>
   <div class="insignias">
     <span class="insignia acento" id="insVersion"></span>
@@ -247,7 +321,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
     <button class="boton-tema" id="bFondo" type="button" aria-pressed="true" aria-label="Quitar el fondo animado" title="Quitar el fondo animado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17l5-9 5 5 4-7"/><circle cx="5" cy="17" r="1.8" fill="currentColor"/><circle cx="10" cy="8" r="1.8" fill="currentColor"/><circle cx="15" cy="13" r="1.8" fill="currentColor"/><circle cx="19" cy="6" r="1.8" fill="currentColor"/></svg></button>
     <button class="boton-tema" id="bTema" type="button" aria-label="Cambiar a modo oscuro"></button>
   </div>
-  <div class="sigla" aria-label="Significado del nombre TURPIAL">
+  <div class="sigla" role="group" aria-label="Significado del nombre TURPIAL">
     <span id="siglaLetras" style="display:contents"></span>
     <span class="idioma" role="group" aria-label="Idioma del significado">
       <button id="bES" aria-pressed="true">ES</button><button id="bEN" aria-pressed="false">EN</button>
@@ -270,14 +344,17 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
 </svg>
 
 <!-- Lectura para quien decide e indicadores -->
+<main id="contenido">
+<p class="sr-only" id="anuncio" role="status"></p><p class="sr-only" id="simAviso" role="status"></p>
 <section class="heroe" id="resultado" tabindex="-1" aria-label="Resultado">
-  <div class="vidrio lectura entra" style="--i:1" aria-live="polite">
+  <div class="superficie lectura entra" style="--i:1">
+    <div class="ahora neutro" id="decAhora"></div>
     <span class="rotulo">Lectura para quien decide</span>
     <span class="regimen neutro" id="chipRegimen"></span>
     <p id="lectura">Calculando…</p>
   </div>
   <div class="kpis">
-    <div class="superficie kpi entra" style="--i:2"><span class="kpi-et">Sin autoentrenamiento</span><span class="kpi-num" id="kSin">—</span><span class="kpi-nota">error con solo las horas transcritas</span></div>
+    <div class="superficie kpi entra" style="--i:2"><span class="kpi-et">Sin autoentrenamiento</span><span class="kpi-num" id="kSin">—</span><span class="kpi-nota" id="kSinNota">error con solo las horas transcritas</span></div>
     <div class="superficie kpi entra" style="--i:3"><span class="kpi-et">Con autoentrenamiento</span><span class="kpi-num" id="kCon">—</span><span class="kpi-nota" id="kConNota"></span></div>
     <div class="superficie kpi entra" style="--i:4"><span class="kpi-et">Cambio en el error</span><span class="kpi-num" id="kCambio">—</span><span class="kpi-nota" id="kCambioNota"></span></div>
   </div>
@@ -285,48 +362,49 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
 
 <div class="rejilla">
   <!-- M2 · Panel de control -->
-  <aside class="vidrio tarjeta entra" style="--i:5" aria-label="Panel de control">
+  <section class="vidrio tarjeta entra" style="--i:5" aria-label="Panel de control">
     <h2>Panel de control <span class="mod">M2</span></h2>
     <div class="control">
       <label for="selVersion">Versión del modelo</label>
       <select id="selVersion" style="margin-top:6px"></select>
     </div>
     <div class="control">
-      <label for="rD">Horas transcritas <output id="oD"></output></label>
+      <label for="rD">Horas transcritas <output id="oD" aria-hidden="true"></output></label>
       <input id="rD" type="range" min="0" max="1000" step="1" aria-describedby="hD">
       <small id="hD">Entre 3 y 120 h, el dominio de la ley de potencia de Shi et al. (2021)</small>
     </div>
     <div class="control" id="ctrlT">
-      <label for="rT">Compuerta, WER máximo <output id="oT"></output></label>
+      <label for="rT">Filtro de calidad: error máximo aceptado (θ) <output id="oT" aria-hidden="true"></output></label>
       <input id="rT" type="range" min="20" max="50" step="0.1" aria-describedby="hT">
-      <small id="hT">Las transcripciones automáticas entran solo si el WER medido está por debajo</small>
+      <small id="hT">Las transcripciones automáticas solo se usan si el error medido del reconocedor es menor que este valor</small>
     </div>
     <div class="control" id="ctrlS">
-      <label for="rS">Ancho de la compuerta <output id="oS"></output></label>
+      <label for="rS">Tolerancia del filtro (s) <output id="oS" aria-hidden="true"></output></label>
       <input id="rS" type="range" min="0" max="3" step="0.05" aria-describedby="hS">
-      <small id="hS">Incertidumbre al medir el WER. Con 0 la compuerta es dura (no suave)</small>
+      <small id="hS">Qué tan borroso es el filtro por el error de medir. Con 0 es un sí o no estricto</small>
     </div>
     <div class="control" id="ctrlN" hidden>
-      <label for="rN">Palabras de validación <output id="oN"></output></label>
+      <label for="rN">Palabras de validación <output id="oN" aria-hidden="true"></output></label>
       <input id="rN" type="range" min="200" max="5000" step="100" aria-describedby="hN">
-      <small id="hN">En v1 el ancho de la compuerta sale del error de muestreo del WER</small>
+      <small id="hN">En v1 la tolerancia del filtro sale del error de medir con estas palabras: más palabras, filtro más nítido</small>
     </div>
-    <div class="segmentos" role="group" aria-label="Escenarios precargados">
-      <button data-esc="10,37" aria-pressed="false">Nominal</button>
-      <button data-esc="10,45" aria-pressed="false">Despegue útil</button>
-      <button data-esc="10,40" aria-pressed="false">Biestable</button>
-      <button data-esc="60,40" aria-pressed="false">Contaminación</button>
+    <p class="nota" id="escTitulo" style="margin:14px 0 6px">Escenarios con el filtro de 37 % (el del Atlas)</p>
+    <div class="segmentos" role="group" aria-labelledby="escTitulo">
+      <button data-esc="10,37" aria-pressed="false">10 h · aún no</button>
+      <button data-esc="11.5,37" aria-pressed="false">11,5 h · zona gris</button>
+      <button data-esc="13,37" aria-pressed="false">13 h · encender</button>
+      <button data-esc="30,37" aria-pressed="false">30 h · apagar</button>
     </div>
-    <button class="boton-marca" id="bRestaurar">Restaurar valores de la literatura</button>
+    <button class="boton-marca sec" id="bRestaurar">Volver al punto inicial · 10 h y filtro de 37 %</button>
     <h2 style="margin:20px 0 4px">Parámetros calibrados <span class="mod">M0</span></h2>
     <table class="params" id="tParams"></table>
-  </aside>
+  </section>
 
   <section>
     <div class="vidrio transporte entra" style="--i:5" role="group" aria-label="Simulación">
       <button class="boton-sim" id="bRondas"></button>
       <button class="boton-sim sec" id="bRecorrer"></button>
-      <button class="boton-vel" id="bVel" aria-label="Velocidad de la simulación, normal">1×</button>
+      <button class="boton-vel" id="bVel" type="button"><span class="sr-only">Velocidad de la simulación </span><span id="velTxt">1×</span></button>
       <div class="sim-estado"><span id="simTexto">Pulsa Simular rondas para ver cómo cambia el error, o arrastra el turpial sobre el diagrama</span><div class="barra" aria-hidden="true"><i id="simBarra"></i></div></div>
     </div>
     <div class="graficas">
@@ -334,13 +412,13 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
       <div class="superficie tarjeta grafica entra" style="--i:6">
         <h2>Rondas de autoentrenamiento <span class="mod">M3</span></h2>
         <svg id="gSerie" viewBox="0 0 480 300" role="img" aria-label="Serie del WER por ronda"></svg>
-        <div class="leyenda"><span><i style="border-color:var(--marca-primario)"></i>solo con sus horas</span><span><i style="border-color:var(--marca-secundario);border-top-style:dashed"></i>con un modelo mejor</span><span><i style="border-color:var(--texto-tenue);border-top-style:dotted"></i>sin lazo</span></div>
+        <div class="leyenda"><span><i style="border-color:var(--marca-primario)"></i>solo con sus horas</span><span class="solo-lazo"><i style="border-color:var(--marca-secundario);border-top-style:dashed"></i>con un modelo mejor</span><span><i style="border-color:var(--texto-tenue);border-top-style:dotted"></i>sin lazo</span></div>
         <div class="nota">Pasa el cursor para leer el valor de cada ronda. Iteración directa del mapa, sin paso de integración porque el modelo es discreto.</div>
       </div>
       <div class="superficie tarjeta grafica entra" style="--i:7">
         <h2>Mapa de retorno <span class="mod">M3</span></h2>
         <svg id="gRetorno" viewBox="0 0 480 300" role="img" aria-label="Mapa de retorno del WER"></svg>
-        <div class="leyenda"><span><i style="border-color:var(--marca-acento-texto)"></i>una ronda F(e)</span><span><i style="border-color:var(--texto-tenue);border-top-style:dotted"></i>diagonal</span><span>● estable &nbsp; ○ inestable</span></div>
+        <div class="leyenda"><span><i style="border-color:var(--marca-acento-texto)"></i>una ronda F(e)</span><span><i style="border-color:var(--texto-tenue);border-top-style:dotted"></i>diagonal</span><span><b style="color:var(--estable)">●</b> equilibrio estable &nbsp; <b style="color:var(--inestable)">○</b> inestable</span></div>
         <div class="nota">Los cruces con la diagonal son los equilibrios. Pendiente menor que 1, equilibrio estable.</div>
       </div>
     </div>
@@ -348,7 +426,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
     <div class="superficie tarjeta grafica entra" style="--i:8;margin-top:16px">
       <h2>Diagrama de bifurcación en las horas <span class="mod">M4</span> <span class="estado verde">Atlas embebido</span></h2>
       <svg id="gBif" viewBox="0 0 1000 380" role="img" aria-label="Diagrama de bifurcación del WER frente a las horas transcritas"></svg>
-      <div class="leyenda"><span><i style="border-color:var(--marca-primario)"></i>barrido de ida</span><span><i style="border-color:var(--marca-acento-texto)"></i>barrido de vuelta</span><span><i style="border-color:var(--texto-tenue);border-top-style:dotted"></i>ley de potencia sin lazo</span><span><i style="border-color:var(--c1s)"></i>fold analítico (Atlas A01)</span><span><i style="border-color:var(--bifurcacion);opacity:.35;border-top-width:8px"></i>zona biestable</span><span id="leyComp"></span></div>
+      <div class="leyenda"><span><i style="border-color:var(--marca-primario)"></i>barrido de ida</span><span><i style="border-color:var(--marca-acento-texto)"></i>barrido de vuelta</span><span><i style="border-color:var(--texto-tenue);border-top-style:dotted"></i>ley de potencia sin lazo</span><span class="solo-lazo"><i style="border-color:var(--c1s)"></i>fold analítico de la versión elegida (punto de salto)</span><span class="solo-lazo"><i style="border-color:var(--bifurcacion);opacity:.35;border-top-width:8px"></i>zona biestable</span><span id="leyComp"></span></div>
       <div class="nota">El turpial se posa en el punto de operación. Pasa el cursor para leer los valores exactos y arrastra para mover las horas. Barrido en 300 valores de D entre 3 y 120 h (escala logarítmica), 400 rondas de transitorio y 40 registradas. </div>
       <div class="nota evid" id="m4Laminas"></div>
     </div>
@@ -363,6 +441,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
     <button role="tab" id="tab-m7" aria-controls="m7" aria-selected="false" tabindex="-1"><span class="semaforo" id="semM7" aria-hidden="true"></span>Métricas <span class="mod">M7 · P3.4</span><span class="sr-only" id="srM7"></span></button>
     <button role="tab" id="tab-m8" aria-controls="m8" aria-selected="false" tabindex="-1"><span class="semaforo" id="semM8" aria-hidden="true"></span>Roadmap TRL <span class="mod">M8 · P3.5</span><span class="sr-only" id="srM8"></span></button>
   </div>
+  <p class="nota" style="margin:-4px 4px 10px">Cada pestaña es un mínimo del P3. El punto dice cómo va: verde cumple, ámbar en camino, rojo todavía no cumple.</p>
   <!-- M5 · Selector y comparador -->
   <section class="superficie tarjeta panel" id="m5" role="tabpanel" aria-labelledby="tab-m5" tabindex="0">
     <h2>Versiones del modelo <span class="mod">M5</span> <span class="estado verde" id="estM5">A = B · 0</span></h2>
@@ -371,8 +450,9 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
       <div class="control"><label for="selComp">B · comparar con</label><select id="selComp" style="margin-top:6px"></select></div>
     </div>
     <svg id="gComp" viewBox="0 0 960 270" role="img" aria-label="WER al que llega el lazo según las horas, A y B superpuestas"></svg>
-    <div class="leyenda"><span><i style="border-color:var(--texto-tenue)"></i>A</span><span><i style="border-color:var(--c1s);border-top-style:dashed"></i>B</span><span><i style="border-color:var(--marca-acento-texto);border-top-style:dotted"></i>horas actuales</span></div>
+    <div class="leyenda"><span id="leyAB" style="display:contents"></span><span><i style="border-color:var(--marca-acento-texto);border-top-style:dotted"></i>horas actuales</span></div>
     <p class="nota" id="m5Dif"></p>
+    <p class="nota">Pruebas en <a href="../tests/test_m5.test.js" target="_blank" rel="noopener">tests/test_m5.test.js</a>: comparar una versión consigo misma da diferencia 0 y una versión fantasma registrada aparece sola en los selectores. La razón científica de cada versión está en <a href="../CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>.</p>
     <div id="fichaVersion"></div>
     <h3>Todas las versiones del registro en el punto de operación actual</h3>
     <table id="tComparacion"></table>
@@ -386,8 +466,8 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
   <section class="superficie tarjeta panel" id="m7" role="tabpanel" aria-labelledby="tab-m7" tabindex="0" hidden>
     <h2>Métricas de desempeño <span class="mod">M7</span> <span class="estado ambar" id="estM7">…</span></h2>
     <div class="m7-cols">
-      <div><table id="tMetricas"></table><p class="nota" id="m7Equipo"></p></div>
-      <div><svg id="gRadar" viewBox="0 0 360 330" role="img" aria-label="Radar de desempeño"></svg>
+      <div><div class="desliza"><table id="tMetricas"></table></div><p class="nota" id="m7Equipo"></p></div>
+      <div><svg id="gRadar" viewBox="-50 0 420 330" role="img" aria-label="Radar de desempeño"></svg>
         <div class="leyenda" id="leyRadar"></div><p class="nota">Cada eje va de 0 (malo) a 1 (bueno). Error y tiempo se invierten con su umbral; robustez es R; utilidad es la confianza de quien decide sobre 5.</p></div>
     </div>
     <h3>Utilidad · ¿cambia la decisión?</h3>
@@ -417,6 +497,7 @@ footer{margin:22px 4px 8px;display:flex;flex-wrap:wrap;justify-content:space-bet
   </section>
 </div>
 
+</main>
 <footer>
   <span id="pieIdentidad"></span>
   <span id="pieRespaldo"></span>
@@ -445,41 +526,62 @@ const BASE = T.defaults('v0');                        // parámetros comunes cal
 const H = D => T.H(D, BASE);                          // ley de potencia sin lazo
 const pasoDe = id => { const p = T.defaults(id); return (e, q) => REGISTRO[id].f(e, q, p); };
 const { atractor, serie, barrido, saltoMayor, clasificar } = T;
+// Caché de los cálculos que no dependen de las horas D (solo de la versión, θ, s y N): el deslizador de horas no los repite
+// Clave por los controles que usa cada versión (v0 no usa N, v1 no usa s): cambiar N no recalcula v0
+const CACHE = new Map(), LRU = 160, claveV = (id, q) => REGISTRO[id].controles.filter(k => k !== 'D').map(k => k + q[k]).join('|');
+// LRU: al pasar de LRU entradas sale la menos usada, no se vacía toda
+const enCache = (k, f) => { if (CACHE.has(k)) { const v = CACHE.get(k); CACHE.delete(k); CACHE.set(k, v); return v; } const v = f(); CACHE.set(k, v); if (CACHE.size > LRU) CACHE.delete(CACHE.keys().next().value); return v; };
+// Los barridos y los folds recorren todo el rango de horas: no cambian al mover D, solo con θ, s y N
+const barrCache = (id, q, n, ntr, nk) => enCache(`b|${id}|${n}|${ntr}|${nk}|${claveV(id, q)}`, () => barrido(id, q, 3, 120, n, ntr, nk));
+const foldsCache = (id, q) => enCache(`f|${id}|${claveV(id, q)}`, () => T.foldsAnaliticos(id, q));
+const DIB = {};                  // dibujos de M4 y M5 que no dependen de D
+let VER_ANCHO = 0, ANCHO_VENTANA = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== ANCHO_VENTANA) { ANCHO_VENTANA = innerWidth; VER_ANCHO++; programar(); } });
+const COLOR_V = (id, texto) => id === 'v0' ? 'var(--texto-tenue)' : id === 'v1' ? (texto ? 'var(--c1s-texto)' : 'var(--c1s)') : 'var(--c1n)';
+const decEnc = (id, q) => enCache(`enc|${id}|${claveV(id, q)}`, () => REGISTRO[id].lazo ? T.M7.decisionEncender(id, q) : null);
+const decApa = (id, q) => enCache(`apa|${id}|${claveV(id, q)}`, () => REGISTRO[id].lazo ? T.M7.decisionApagar(id, q, { enc: decEnc(id, q) }) : null);
+const cmpBarr = (A, B, q) => enCache(`cb|${A}|${B}|${claveV(A, q)}|${claveV(B, q)}`, () => T.M5.compararBarrido(A, B, q));
 
 /* ===================== Gráficas SVG sin librerías ===================== */
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, at, padre) { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (padre) padre.appendChild(n); return n; }
 function grafica(svg, o) {
   svg.textContent = '';
-  const W = svg.viewBox.baseVal.width, Hh = svg.viewBox.baseVal.height, m = Object.assign({ l: 48, r: 12, t: 12, b: 42 }, o.margen || {});
+  // En pantallas angostas se dibuja en píxeles de pantalla y más alto, para que letras y marcas se lean en el celular
+  const base = svg.dataset.vb || (svg.dataset.vb = svg.getAttribute('viewBox')), [, , W0, H0] = base.split(/[ ,]+/).map(Number), ancho = svg.getBoundingClientRect().width;
+  const px = ancho > 0 && ancho < 560, W = px ? Math.round(ancho) : W0, Hh = px ? Math.round(Math.max(230, ancho * H0 / W0)) : H0;
+  svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
+  const esc = ancho > 0 ? Math.max(0.7, Math.min(2.6, W / ancho)) : 1, m = Object.assign({ l: 48, r: 12, t: 12, b: 42 }, o.margen || {});
+  m.l *= Math.max(1, esc); m.b *= Math.max(1, esc);
   const fx = o.xlog ? (x => Math.log10(x)) : (x => x);
   const [x0, x1] = o.xlim.map(fx), [y0, y1] = o.ylim;
   const X = x => m.l + (fx(x) - x0) / (x1 - x0) * (W - m.l - m.r);
   const Y = y => Hh - m.b - (y - y0) / (y1 - y0) * (Hh - m.t - m.b);
-  const ejes = el('g', { style: 'font-family:var(--fuente-ui);font-size:12.5px;fill:var(--texto-tenue)' }, svg);
+  const ejes = el('g', { style: `font-family:var(--fuente-ui);font-size:${(12.5 * esc).toFixed(1)}px;fill:var(--texto-tenue)` }, svg);
   for (const t of o.xticks) { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: Hh - m.b, style: 'stroke:var(--rejilla)' }, ejes); el('text', { x: X(t), y: Hh - m.b + 17, 'text-anchor': 'middle' }, ejes).textContent = o.xfmt ? o.xfmt(t) : t; }
   for (const t of o.yticks) { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), style: 'stroke:var(--rejilla)' }, ejes); el('text', { x: m.l - 7, y: Y(t) + 4, 'text-anchor': 'end' }, ejes).textContent = o.yfmt ? o.yfmt(t) : t; }
-  el('text', { x: (m.l + W - m.r) / 2, y: Hh - 5, 'text-anchor': 'middle', style: 'fill:var(--marca-primario);font-weight:600' }, ejes).textContent = o.xlabel;
+  el('text', { x: (m.l + W - m.r) / 2, y: Hh - 5, 'text-anchor': 'middle', style: 'fill:var(--marca-primario);font-weight:600' }, ejes).textContent = px && o.xcorto ? o.xcorto : o.xlabel;
   el('text', { x: 13, y: (m.t + Hh - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 13 ${(m.t + Hh - m.b) / 2})`, style: 'fill:var(--marca-primario);font-weight:600' }, ejes).textContent = o.ylabel;
   const clip = 'c' + Math.random().toString(36).slice(2);
   const cp = el('clipPath', { id: clip }, svg); el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: Hh - m.t - m.b, rx: 6 }, cp);
   const capa = el('g', { 'clip-path': `url(#${clip})` }, svg);
   for (const b of (o.bandas || [])) el('rect', { x: X(b.x0), y: m.t, width: X(b.x1) - X(b.x0), height: Hh - m.t - m.b, style: `fill:${b.color};opacity:.12` }, capa);
-  for (const v of (o.vlines || [])) el('line', { x1: X(v.x), x2: X(v.x), y1: m.t, y2: Hh - m.b, style: `stroke:${v.color};stroke-width:${v.w || 1.5};stroke-dasharray:${v.dash || 'none'}` }, capa);
+  for (const v of (o.vlines || [])) el('line', { ...(v.id ? { id: v.id } : {}), x1: X(v.x), x2: X(v.x), y1: m.t, y2: Hh - m.b, style: `stroke:${v.color};stroke-width:${v.w || 1.5};stroke-dasharray:${v.dash || 'none'}` }, capa);
   for (const s of o.series) {
-    if (s.puntos) { for (let i = 0; i < s.x.length; i++) if (isFinite(s.y[i])) el('circle', { cx: X(s.x[i]), cy: Y(s.y[i]), r: s.r || 1.6, style: `fill:${s.color}` }, capa); continue; }
+    if (s.puntos) { let d = ''; for (let i = 0; i < s.x.length; i++) if (isFinite(s.y[i])) d += 'M' + X(s.x[i]).toFixed(1) + ' ' + Y(s.y[i]).toFixed(1) + 'h.01';
+      el('path', { d, fill: 'none', style: `stroke:${s.color};stroke-width:${2 * (s.r || 1.6)};stroke-linecap:round` }, capa); continue; }
     let d = ''; for (let i = 0; i < s.x.length; i++) if (isFinite(s.y[i])) d += (d ? 'L' : 'M') + X(s.x[i]).toFixed(1) + ' ' + Y(s.y[i]).toFixed(1);
     el('path', { d, fill: 'none', style: `stroke:${s.color};stroke-width:${s.w || 2};stroke-dasharray:${s.dash || 'none'};stroke-linejoin:round;stroke-linecap:round` }, capa);
   }
   el('line', { x1: m.l, x2: W - m.r, y1: Hh - m.b, y2: Hh - m.b, style: 'stroke:var(--texto-tenue);stroke-width:1' }, svg);
-  return { X, Y, m, W, Hh };
+  return { X, Y, m, W, Hh, esc };
 }
 
 /* ===================== El turpial posado en el punto de operación ===================== */
 let posAve = null, aveG = null;
 function colocarAve(x, y, salto = true, espejo = false) {
   // Las patas del ave quedan en (1210, 1578) del dibujo de 2048 x 2048; escala 0,06 (unos 83 px de ancho)
-  const svg = $('gBif'), k = 0.06, FX = 1210, FY = 1578, tx = espejo ? x + FX * k : x - FX * k, ty = y - FY * k;
+  const svg = $('gBif'), k = 0.045 * Math.min(1, Math.max(0.55, ((ESC && ESC.g3 && ESC.g3.W) || 1000) / 1000)), FX = 1210, FY = 1578, tx = espejo ? x + FX * k : x - FX * k, ty = y - FY * k;
   if (aveG && aveG.isConnected) aveG.remove();
   aveG = el('g', { 'aria-hidden': 'true', style: 'pointer-events:none' }, svg);
   const u = el('use', { href: '#ave' }, aveG);
@@ -498,12 +600,12 @@ function colocarAve(x, y, salto = true, espejo = false) {
 /* ===================== Estado y controles ===================== */
 const $ = id => document.getElementById(id);
 const NOMINAL = T.controles();
-const estado = { version: 'v0', comp: 'v1', ...NOMINAL };
+const estado = { version: 'v1', comp: 'v0', ...NOMINAL };
 const Dde = v => 3 * Math.pow(40, v / 1000), vDe = D => Math.round(1000 * Math.log(D / 3) / Math.log(40));
 const fmt = (x, d = 1) => isFinite(x) ? x.toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
 
 for (const id of T.M5.opciones()) {          // el registro llena los selectores; agregar una versión no toca este código
-  const mv = REGISTRO[id], txt = `${id} · ${mv.nombre}`;
+  const mv = REGISTRO[id], txt = `${id} · ${mv.corto || mv.nombre}`;
   for (const s of ['selVersion', 'selA', 'selComp']) $(s).add(new Option(txt, id));
 }
 $('selComp').add(new Option('ninguna (B = A)', ''));
@@ -512,16 +614,29 @@ function aControles() {
   $('rD').value = vDe(estado.D); $('rT').value = estado.theta; $('rS').value = estado.s; $('rN').value = estado.N;
 }
 function deControles() {
+  const antes = estado.version;
   estado.version = $('selVersion').value; estado.comp = $('selComp').value;
-  estado.D = Dde(+$('rD').value); estado.theta = +$('rT').value; estado.s = +$('rS').value; estado.N = +$('rN').value;
+  // Si A pasa a ser igual a B, B toma la versión anterior de A, para que la comparación siga mostrando algo
+  if (estado.comp === estado.version && antes !== estado.version) { estado.comp = antes; $('selComp').value = antes; }
+  $('selA').value = estado.version;
+  const v = +$('rD').value; if (v !== vDe(estado.D)) estado.D = Dde(v);   // no redondea las horas si el deslizador no se movió
+  estado.theta = +$('rT').value; estado.s = +$('rS').value; estado.N = +$('rN').value;
+}
+function pintarSalidas(q) {
+  $('oD').textContent = fmt(q.D) + ' h'; $('oT').textContent = fmt(q.theta) + ' %'; $('oS').textContent = fmt(q.s, 2) + ' puntos'; $('oN').textContent = q.N.toLocaleString('es-CO');
+  $('rD').setAttribute('aria-valuetext', fmt(q.D) + ' horas'); $('rT').setAttribute('aria-valuetext', fmt(q.theta) + ' % de error'); $('rS').setAttribute('aria-valuetext', fmt(q.s, 2) + ' puntos'); $('rN').setAttribute('aria-valuetext', q.N.toLocaleString('es-CO') + ' palabras');
 }
 function pintarControles() {
   document.querySelectorAll('input[type=range]').forEach(r => r.style.setProperty('--p', (100 * (r.value - r.min) / (r.max - r.min)) + '%'));
   document.querySelectorAll('[data-esc]').forEach(b => { const [D, t] = b.dataset.esc.split(',').map(Number); b.setAttribute('aria-pressed', String(Math.abs(estado.D - D) < 0.06 && Math.abs(estado.theta - t) < 0.05)); });
 }
-let pendiente = false;
-function programar() { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; deControles(); dibujar(); }); } }
-['selVersion', 'selComp', 'rD', 'rT', 'rS', 'rN'].forEach(id => $(id).addEventListener('input', programar));
+let pendiente = false, tLento = 0;
+function programar() { clearTimeout(tLento); if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; deControles(); dibujar(); }); } }
+// θ, s y N cambian los barridos, los folds y la decisión (unos 0,2 s): mientras se arrastran solo se mueve la
+// etiqueta, y el tablero se recalcula al soltar o tras 0,3 s de pausa. D se dibuja en vivo porque no los recalcula.
+function programarLento() { deControles(); pintarSalidas(estado); pintarControles(); document.body.classList.add('recalc'); $('contenido').setAttribute('aria-busy', 'true'); clearTimeout(tLento); tLento = setTimeout(programar, 300); }
+['selVersion', 'selComp', 'rD'].forEach(id => $(id).addEventListener('input', programar));
+['rT', 'rS', 'rN'].forEach(id => { $(id).addEventListener('input', programarLento); $(id).addEventListener('change', programar); });
 $('selA').addEventListener('input', () => { $('selVersion').value = $('selA').value; programar(); });
 document.querySelectorAll('[data-esc]').forEach(b => b.addEventListener('click', () => { const [D, t] = b.dataset.esc.split(',').map(Number); estado.D = D; estado.theta = t; aControles(); dibujar(); }));
 $('bRestaurar').addEventListener('click', () => { Object.assign(estado, NOMINAL); aControles(); dibujar(); });
@@ -529,23 +644,51 @@ $('bRestaurar').addEventListener('click', () => { Object.assign(estado, NOMINAL)
 /* ===================== Lectura para quien decide ===================== */
 const ICONO = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const REGIMEN = {
-  ayuda:     { t: 'El lazo ayuda',           c: 'estable',     i: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>' },
-  contamina: { t: 'El lazo contamina',       c: 'inestable',   i: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/>' },
-  biestable: { t: 'Depende del arranque',    c: 'bifurcacion', i: '<path d="M12 21v-8"/><path d="M12 13L6 4"/><path d="M12 13l6-9"/>' },
-  oscila:    { t: 'El lazo oscila',          c: 'alerta',      i: '<path d="M2 12c2-7 4-7 6 0s4 7 6 0 4-7 6 0"/>' },
-  apagado:   { t: 'El lazo no se enciende',  c: 'neutro',      i: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>' },
-  sinlazo:   { t: 'Modelo sin lazo',         c: 'neutro',      i: '<path d="M4 6c2 9 7 12 16 12"/>' }
+  ayuda:     { t: 'El autoentrenamiento ayuda',           c: 'estable',     i: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>' },
+  contamina: { t: 'El autoentrenamiento empeora el error',       c: 'inestable',   i: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/>' },
+  biestable: { t: 'Depende del modelo inicial',    c: 'bifurcacion', i: '<path d="M12 21v-8"/><path d="M12 13L6 4"/><path d="M12 13l6-9"/>' },
+  oscila:    { t: 'El error oscila entre rondas',          c: 'alerta',      i: '<path d="M2 12c2-7 4-7 6 0s4 7 6 0 4-7 6 0"/>' },
+  apagado:   { t: 'El autoentrenamiento no cambia el error',  c: 'neutro',      i: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>' },
+  sinlazo:   { t: 'Modelo sin autoentrenamiento',         c: 'neutro',      i: '<path d="M4 6c2 9 7 12 16 12"/>' }
 };
+const errMedir = (e, N) => Math.sqrt(Math.max(e, 0) * Math.max(100 - e, 0) / N);   // error de medir el WER con N palabras
+const fmtSig = x => Math.abs(x) < 0.05 ? '0,0' : (x < 0 ? '−' : '+') + fmt(Math.abs(x));
+// Lectura para quien decide: describe lo que pasa con la versión elegida y el criterio de 2 puntos, sin recomendar.
+// La recomendación sale solo del cartel «Qué hacer ahora», para que los dos textos no se contradigan.
 function textoLectura(r, q) {
-  const D = fmt(q.D), h = fmt(r.h), fp = fmt(r.fp), fo = fmt(r.fo), red = fmt(100 * (r.h - r.fp) / r.h, 0);
+  const id = estado.version, D = fmt(q.D), h = fmt(r.h), fp = fmt(r.fp), fo = fmt(r.fo), baja = r.h - r.fp, u = T.M7.UMBRALES.ayuda_pp, med = fmt(errMedir(r.h, q.N), 1);
   switch (r.tipo) {
-    case 'ayuda': return `Con ${D} h transcritas el autoentrenamiento ayuda. El error baja de ${h} % a ${fp} %, un ${red} % menos. Vale la pena encenderlo.`;
-    case 'contamina': return `Con ${D} h transcritas el autoentrenamiento contamina. El error sube de ${h} % a ${fp} %. Conviene no encenderlo o hacer la compuerta más exigente.`;
-    case 'biestable': return `Con ${D} h el resultado depende del modelo con que se arranque. Solo con sus horas queda en ${fp} %. Con un modelo mejor, por ejemplo uno transferido de otra lengua, llega a ${fo} %.`;
-    case 'oscila': return `Con ${D} h el lazo no se estabiliza. La compuerta se abre y se cierra por turnos y el error oscila entre ${fmt(r.min)} % y ${fmt(r.max)} %. Una compuerta más suave o más horas lo calman.`;
-    case 'sinlazo': return `La versión ${estado.version} predice un error de ${h} % con ${D} h y no tiene lazo. No dice cuándo conviene encender el autoentrenamiento, y ahí está el aporte de TURPIAL.`;
-    default: return `Con ${D} h el modelo todavía no supera la compuerta, así que el autoentrenamiento no se enciende y el error se queda en ${h} %. Hace falta transcribir más horas o aceptar un umbral más alto.`;
+    case 'ayuda': return baja >= u
+      ? `Según ${id}, con ${D} h transcritas el autoentrenamiento baja el error de ${h} % a ${fp} %: ${fmt(baja)} puntos, más que el error de medirlo (±${med}).`
+      : `Según ${id}, con ${D} h transcritas el autoentrenamiento baja el error apenas ${fmt(baja)} puntos, de ${h} % a ${fp} %. Es menos que los ${fmt(u, 0)} puntos que pide el criterio para encenderlo, porque medir el error ya tiene un margen de ±${med}.`;
+    case 'contamina': return `Según ${id}, con ${D} h transcritas el autoentrenamiento empeora el reconocimiento: el error sube de ${h} % a ${fp} %, porque el filtro deja pasar transcripciones automáticas con demasiados errores.`;
+    case 'biestable': return `Según ${id}, con ${D} h el resultado depende del modelo con que se empiece. Si se arranca con el modelo propio, el error queda en ${fp} % (sin autoentrenamiento, ${h} %). Solo con un modelo de partida mejor, por ejemplo uno ya entrenado en otras lenguas, bajaría a ${fo} %.`;
+    case 'oscila': return `Según ${id}, con ${D} h el error no se estabiliza: el filtro deja pasar y bloquea por turnos, y el error oscila entre ${fmt(r.min)} % y ${fmt(r.max)} %.`;
+    case 'sinlazo': return `La versión ${id} predice un error de ${h} % con ${D} h y no tiene lazo. No dice cuándo conviene encender el autoentrenamiento, y ahí está el aporte de TURPIAL.`;
+    default: return r.h < q.theta ? `Según ${id}, con ${D} h el autoentrenamiento ya casi no cambia el error, que queda en ${fp} %.` : `Según ${id}, con ${D} h el reconocedor todavía no pasa el filtro de calidad, así que el autoentrenamiento no arranca y el error queda en ${h} %.`;
   }
+}
+// «Qué hacer ahora»: la recomendación para las horas actuales, con la zona gris cuando las versiones no coinciden
+function pintarDecision(q, r) {
+  const id = estado.version, mv = REGISTRO[id], box = $('decAhora'), h1 = x => fmt(x, 1) + ' h';
+  const poner = (tono, titulo, detalle) => { box.className = 'ahora ' + tono; box.innerHTML = `<span class="ahora-et">Qué hacer ahora · ${fmt(q.D)} h transcritas</span><b>${titulo}</b><span class="ahora-d">${detalle}</span>`; };
+  if (!mv.lazo) return poner('neutro', 'Esta versión no recomienda cuándo encender', `${id} no tiene lazo de autoentrenamiento. Elige v0 o v1 en el panel de control.`);
+  const enc = decEnc(id, q), apa = decApa(id, q);
+  const u = fmt(T.M7.UMBRALES.ayuda_pp, 0);
+  if (enc === null) {
+    // Pista concreta: con el filtro del Atlas (37 %) sí despega, salvo que estas horas ya estén en la zona de apagar
+    const qn = Object.assign({}, q, { theta: NOMINAL.theta }), nom = Math.abs(q.theta - NOMINAL.theta) > 1e-9 ? decEnc(id, qn) : null, apaN = nom !== null ? decApa(id, qn) : null;
+    const volver = nom === null ? ' Prueba otro valor del filtro de calidad.' : apaN !== null && q.D >= apaN ? ` Con estas horas tampoco ayuda con el filtro de ${fmt(NOMINAL.theta, 0)} %: sigue solo con lo transcrito.` : ` Con el filtro de ${fmt(NOMINAL.theta, 0)} % sí despega, desde ${h1(nom)}.`;
+    if (r && r.tipo === 'contamina') return poner('inestable', 'No encender el autoentrenamiento', `Con un filtro de ${fmt(q.theta)} % el lazo no baja el error ${u} puntos con ninguna cantidad de horas entre 3 y 120, y con ${fmt(q.D)} h lo sube.${volver}`);
+    return poner('neutro', 'Con este filtro el lazo no despega', `Con un filtro de ${fmt(q.theta)} % el autoentrenamiento no baja el error ${u} puntos con ninguna cantidad de horas entre 3 y 120.${volver}`);
+  }
+  const otras = T.opciones().filter(x => x !== id && REGISTRO[x].lazo).map(x => [x, decEnc(x, q)]).filter(o => o[1] !== null);
+  const todas = [enc, ...otras.map(o => o[1])], lo = Math.min(...todas), hi = Math.max(...todas);
+  const otrasTxt = otras.length ? ` (${otras.map(([x, d]) => `${x}: desde ${h1(d)}`).join(', ')})` : '';
+  if (apa !== null && q.D >= apa) return poner('inestable', 'Apagar el autoentrenamiento', `Desde ${h1(apa)} el autoentrenamiento ya no mejora el error y empieza a empeorarlo. Sigue solo con lo transcrito: un filtro más exigente no lo evita, solo deja pasar menos audio.`);
+  if (q.D >= hi) return poner('estable', 'Encender el autoentrenamiento', `El lazo despega desde ${h1(enc)} con ${id}${otrasTxt}. Conviene apagarlo desde ${apa === null ? 'más de 120 h' : h1(apa)}.`);
+  if (q.D >= lo && hi - lo >= 0.5) return poner('bifurcacion', `Zona gris: transcribir ${h1(hi - q.D)} más para ir seguros`, `Las versiones no coinciden sobre el despegue: ${[[id, enc], ...otras].map(([x, d]) => `${x} dice desde ${h1(d)}`).join(' y ')}. Con ${h1(hi)} ya coinciden todas.`);
+  return poner('alerta', `Transcribir ${h1(enc - q.D)} más antes de encender`, `El lazo despega desde ${h1(enc)} con ${id}${otrasTxt}. Antes de eso, encenderlo no baja el error los ${u} puntos que pide el criterio.`);
 }
 function pintarHeroe(r, q) {
   REG_ACTUAL = r.tipo;
@@ -554,27 +697,33 @@ function pintarHeroe(r, q) {
   $('lectura').textContent = textoLectura(r, q);
   const pct = x => `${fmt(x)}<small>%</small>`;
   $('kSin').innerHTML = pct(r.h);
-  const rangoKpi = (a, b) => `<span style="font-size:27px;white-space:nowrap">${fmt(Math.min(a, b))} – ${fmt(Math.max(a, b))}</span><small>%</small>`;
+  const sMed = e => errMedir(e, q.N);
+  $('kSinNota').textContent = `palabras mal reconocidas de cada 100 (WER) · ±${fmt(sMed(r.h), 1)} al medirlo con ${q.N.toLocaleString('es-CO')} palabras`;
+  const rangoKpi = (a, b) => `<span style="font-size:32px;white-space:nowrap">${fmt(Math.min(a, b))} – ${fmt(Math.max(a, b))}</span><small>%</small>`;
   $('kCon').innerHTML = r.tipo === 'oscila' ? rangoKpi(r.min, r.max) : r.tipo === 'biestable' ? rangoKpi(r.fp, r.fo) : pct(r.fp);
   $('kConNota').textContent = r.tipo === 'biestable' ? `${fmt(r.fp)} % solo con sus horas, ${fmt(r.fo)} % con un modelo mejor`
     : r.tipo === 'sinlazo' ? 'esta versión no tiene lazo' : r.tipo === 'oscila' ? 'oscila entre esos dos valores' : 'después de estabilizarse';
+  if (REGISTRO[estado.version].lazo) { const mv = REGISTRO[estado.version], sE = mv.controles.includes('N') ? T.sV1(r.fp, q.N) : q.s, pasa = BASE.U * T.compuerta(r.fp, q.theta, sE);
+    $('kConNota').textContent += ` · el filtro deja pasar ${fmt(pasa, 0)} de ${fmt(BASE.U, 0)} h sin transcribir`; }
   const dif = r.tipo === 'oscila' ? (r.min + r.max) / 2 - r.h : r.tipo === 'biestable' ? r.fo - r.h : r.fp - r.h, k = $('kCambio');
-  if (r.tipo === 'biestable') { k.className = 'kpi-num baja'; k.innerHTML = `−${fmt(Math.abs(dif))}<small>pp</small>`; $('kCambioNota').textContent = 'solo si se arranca con un modelo mejor. Si no, sin cambio'; }
-  else if (Math.abs(dif) < 0.05) { k.className = 'kpi-num'; k.innerHTML = `0,0<small>pp</small>`; $('kCambioNota').textContent = 'sin cambio frente a no usar el lazo'; }
-  else { k.className = 'kpi-num ' + (dif < 0 ? 'baja' : 'sube'); k.innerHTML = `${dif < 0 ? '−' : '+'}${fmt(Math.abs(dif))}<small>pp</small>`; $('kCambioNota').textContent = `${fmt(100 * Math.abs(dif) / r.h, 0)} % ${dif < 0 ? 'menos' : 'más'} error que sin el lazo`; }
+  const dentro = x => Math.abs(x) < sMed(r.h) ? `, dentro del error de medir (±${fmt(sMed(r.h), 1)})` : '';
+  if (r.tipo === 'biestable') { k.className = 'kpi-num'; k.innerHTML = `${fmtSig(r.fp - r.h)}<small>puntos</small>`; $('kCambioNota').textContent = `con el modelo propio${dentro(r.fp - r.h)}; ${fmtSig(dif)} solo con un modelo de partida mejor`; }
+  else if (Math.abs(dif) < 0.05) { k.className = 'kpi-num'; k.innerHTML = `0,0<small>puntos</small>`; $('kCambioNota').textContent = 'sin cambio frente a no usar el lazo'; }
+  else { k.className = 'kpi-num ' + (dif < 0 ? 'baja' : 'sube'); k.innerHTML = `${dif < 0 ? '−' : '+'}${fmt(Math.abs(dif))}<small>puntos</small>`; $('kCambioNota').textContent = `${fmt(100 * Math.abs(dif) / r.h, 1)} % ${dif < 0 ? 'menos' : 'más'} error que sin autoentrenamiento` + (dif < 0 && -dif < T.M7.UMBRALES.ayuda_pp ? `, menos que los ${fmt(T.M7.UMBRALES.ayuda_pp, 0)} puntos del criterio` : ''); }
 }
 
 /* ===================== Dibujo ===================== */
 function rango(a, b, p) { const r = []; for (let x = a; x <= b + 1e-9; x += p) r.push(x); return r; }
 let ESC = null;
 function dibujarSerie(k = 40) {
-  const { q, sp, so, ymax } = ESC, n = [...Array(k + 1).keys()];
+  const { q, sp, so, ymax } = ESC, n = [...Array(k + 1).keys()], lazo = REGISTRO[estado.version].lazo;
+  // Sin lazo no hay compuerta ni arranque alternativo: solo se dibuja lo que aplica
   const g1 = grafica($('gSerie'), { xlim: [0, 40], ylim: [15, ymax], xticks: [0, 10, 20, 30, 40], yticks: rango(20, ymax, 10), xlabel: 'ronda de autoentrenamiento', ylabel: 'WER (%)',
-    series: [{ x: [0, 40], y: [q.theta, q.theta], color: 'var(--alerta)', w: 1.4, dash: '6 5' }, { x: [0, 40], y: [H(q.D), H(q.D)], color: 'var(--texto-tenue)', w: 1.6, dash: '1 5' },
-      { x: n, y: so.slice(0, k + 1), color: 'var(--marca-secundario)', w: 2.2, dash: '7 6' }, { x: n, y: sp.slice(0, k + 1), color: 'var(--marca-primario)', w: 2.8 }] });
+    series: [lazo && { x: [0, 40], y: [q.theta, q.theta], color: 'var(--alerta)', w: 1.4, dash: '6 5' }, { x: [0, 40], y: [H(q.D), H(q.D)], color: 'var(--texto-tenue)', w: 1.6, dash: '1 5' },
+      lazo && { x: n, y: so.slice(0, k + 1), color: 'var(--marca-secundario)', w: 2.2, dash: '7 6' }, { x: n, y: sp.slice(0, k + 1), color: 'var(--marca-primario)', w: 2.8 }].filter(Boolean) });
   ESC.g1 = g1;
-  el('text', { x: g1.X(39.5), y: g1.Y(q.theta) - 7, 'text-anchor': 'end', style: 'font-family:var(--fuente-ui);font-size:12.5px;fill:var(--alerta);font-weight:600' }, $('gSerie')).textContent = 'compuerta θ';
-  if (k < 40) for (const [s, c] of [[so, 'var(--marca-secundario)'], [sp, 'var(--marca-primario)']])
+  if (lazo) el('text', { x: g1.X(39.5), y: g1.Y(q.theta) - 7 * g1.esc, 'text-anchor': 'end', style: `font-family:var(--fuente-ui);font-size:${(12.5 * g1.esc).toFixed(1)}px;fill:var(--alerta);font-weight:600` }, $('gSerie')).textContent = 'compuerta θ';
+  if (k < 40) for (const [s, c] of lazo ? [[so, 'var(--marca-secundario)'], [sp, 'var(--marca-primario)']] : [[sp, 'var(--marca-primario)']])
     el('circle', { cx: g1.X(k), cy: g1.Y(s[k]), r: 6, style: `fill:${c};stroke:var(--neutro-superficie);stroke-width:2.5` }, $('gSerie'));
 }
 function dibujarRetorno(k = 0) {
@@ -586,26 +735,33 @@ function dibujarRetorno(k = 0) {
     series.push({ x, y, color: c, w: 1.8, dash: d });
   }
   const g2 = grafica($('gRetorno'), { xlim: [15, 80], ylim: [15, 80], xticks: [20, 40, 60, 80], yticks: [20, 40, 60, 80], xlabel: 'WER en la ronda n (%)', ylabel: 'WER en la ronda n+1 (%)', series });
+  const eqs = [];
   for (let i = 0; i < ee.length - 1; i++) {
     const u = ff[i] - ee[i], w = ff[i + 1] - ee[i + 1];
-    if (u * w < 0) { const t = u / (u - w), e = ee[i] + t * (ee[i + 1] - ee[i]); const pend = (ff[i + 1] - ff[i]) / (ee[i + 1] - ee[i]); const est = Math.abs(pend) < 1;
+    if (u * w < 0) { const t = u / (u - w), e = ee[i] + t * (ee[i + 1] - ee[i]); const pend = (ff[i + 1] - ff[i]) / (ee[i + 1] - ee[i]); const est = Math.abs(pend) < 1; eqs.push(`${fmt(e)} % ${est ? 'estable' : 'inestable'}`);
       el('circle', { cx: g2.X(e), cy: g2.Y(e), r: 6.5, style: `fill:${est ? 'var(--estable)' : 'var(--neutro-superficie)'};stroke:${est ? 'var(--neutro-superficie)' : 'var(--inestable)'};stroke-width:2.5` }, $('gRetorno')); }
   }
   if (k > 0) for (const [s, c] of [[so, 'var(--marca-secundario)'], [sp, 'var(--marca-primario)']])
     el('circle', { cx: g2.X(s[k]), cy: g2.Y(s[k]), r: 4.5, style: `fill:${c};stroke:var(--neutro-superficie);stroke-width:2` }, $('gRetorno'));
+  $('gRetorno').setAttribute('aria-label', `Mapa de retorno del WER. Equilibrios donde el error se queda quieto: ${eqs.length ? eqs.join(', ') : 'ninguno en el rango'}.`);
 }
 function dibujar() {
+  document.body.classList.remove('recalc'); $('contenido').removeAttribute('aria-busy');
+  document.body.classList.toggle('sin-lazo', !REGISTRO[estado.version].lazo);
   if (sim.modo) { if (sim.modo === 'rondas') clearTimeout(sim.id); else cancelAnimationFrame(sim.id); sim.modo = null; pintarTransporte(); estadoSim('Simulación detenida', 0); }
   const q = { D: estado.D, theta: estado.theta, s: estado.s, N: estado.N };
   const mv = REGISTRO[estado.version];
-  $('oD').textContent = fmt(q.D) + ' h'; $('oT').textContent = fmt(q.theta) + ' %'; $('oS').textContent = fmt(q.s, 2) + ' pp'; $('oN').textContent = q.N.toLocaleString('es-CO');
+  pintarSalidas(q);
   $('ctrlT').hidden = !mv.controles.includes('theta'); $('ctrlS').hidden = !mv.controles.includes('s'); $('ctrlN').hidden = !mv.controles.includes('N');
-  $('insVersion').textContent = mv.tipo === 'externa' ? `Versión externa · ${estado.version}` : `TURPIAL‑Core v${mv.semver}`;
+  $('insVersion').textContent = mv.tipo === 'externa' ? `modelo externo · ${estado.version}` : `modelo ${estado.version} · ${mv.semver}`;
   pintarInsigniaVerif();
   pintarControles();
 
   const r = clasificar(estado.version, q);
   pintarHeroe(r, q);
+  pintarDecision(q, r);
+  marcarTablas();
+  clearTimeout(window.__tAnuncio); window.__tAnuncio = setTimeout(() => { const d = $('decAhora'); $('anuncio').textContent = `${d.querySelector('b').textContent}. ${d.querySelector('.ahora-d').textContent} ${$('lectura').textContent}`; }, 700);
 
   // M3 · datos de la serie y del mapa de retorno
   const sp = serie(estado.version, q, H(q.D)), so = serie(estado.version, q, BASE.c + 1);
@@ -613,38 +769,53 @@ function dibujar() {
   ESC = { q, r, sp, so, ee, ff, ymax: Math.max(60, Math.ceil(Math.max(...sp, ...so, q.theta) / 10) * 10) };
   dibujarSerie(); dibujarRetorno();
 
-  // M4 · bifurcación
-  const b = barrido(estado.version, q, 3, 120, 300, 400, 40);
+  // M4 · bifurcación. El dibujo completo solo cambia con la versión, la comparación, θ, s, N o el ancho de la
+  // pantalla; al mover D solo se mueven la línea de las horas y el ave
+  if ($('rastroBif')) $('rastroBif').remove();
+  const claveBif = `${estado.version}|${estado.comp}|${claveV(estado.version, q)}|${estado.comp ? claveV(estado.comp, q) : ''}|${VER_ANCHO}`;
+  if (claveBif !== DIB.bif || !$('bifD')) {
+  const b = barrCache(estado.version, q, 300, 400, 40);
   const sx = [], sy = [], vx = [], vy = [];
   b.D.forEach((D, j) => { b.ida[j].slice(-20).forEach(e => { sx.push(D); sy.push(e); }); b.vuelta[j].slice(-20).forEach(e => { vx.push(D); vy.push(e); }); });
   const series = [{ x: b.D, y: b.D.map(H), color: 'var(--texto-tenue)', w: 1.6, dash: '1 5' },
     { x: vx, y: vy, puntos: true, color: 'var(--marca-acento-texto)', r: 2.2 }, { x: sx, y: sy, puntos: true, color: 'var(--marca-primario)', r: 1.5 }];
   if (estado.comp && estado.comp !== estado.version) {
-    const bc = barrido(estado.comp, q, 3, 120, 150, 300, 10);
+    const bc = barrCache(estado.comp, q, 150, 300, 10);
     series.unshift({ x: bc.D, y: bc.ida.map(v => v[v.length - 1]), color: 'var(--marca-secundario)', w: 2.2, dash: '8 6' });
     $('leyComp').innerHTML = `<i style="border-color:var(--marca-secundario);border-top-style:dashed"></i>comparación · ${estado.comp}`;
   } else $('leyComp').textContent = '';
-  const folds = T.foldsAnaliticos(estado.version, q);
+  const folds = foldsCache(estado.version, q);
   const bandas = folds.length === 2 ? [{ x0: folds[0].D, x1: folds[1].D, color: 'var(--bifurcacion)' }] : [];
-  const g3 = grafica($('gBif'), { xlog: true, xlim: [3, 120], ylim: [15, 85], xticks: [3, 5, 10, 20, 50, 100], yticks: [20, 30, 40, 50, 60, 70, 80], xlabel: 'D · horas transcritas por personas (escala logarítmica)', ylabel: 'WER al que llega el lazo (%)',
-    bandas, vlines: [...folds.map(f => ({ x: f.D, color: 'var(--c1s)', w: 1.8 })), { x: q.D, color: 'var(--marca-secundario)', w: 1.6, dash: '4 5' }], series });
-  folds.forEach((f, i) => { el('circle', { cx: g3.X(f.D), cy: g3.Y(f.e), r: 6, style: 'fill:var(--bifurcacion);stroke:var(--neutro-superficie);stroke-width:2' }, $('gBif')); el('text', { x: g3.X(f.D) + (i ? 7 : -7), y: 30, 'text-anchor': i ? 'start' : 'end', style: 'font-family:var(--fuente-ui);font-size:13px;fill:var(--c1s);font-weight:600' }, $('gBif')).textContent = `fold ${fmt(f.D, 2)} h`; });
-  if (bandas.length) el('text', { x: (g3.X(folds[0].D) + g3.X(folds[1].D)) / 2, y: g3.Hh - g3.m.b - 10, 'text-anchor': 'middle', style: 'font-family:var(--fuente-ui);font-size:12.5px;fill:var(--bifurcacion);font-weight:700;paint-order:stroke;stroke:var(--neutro-superficie);stroke-width:5px;stroke-linejoin:round' }, $('gBif')).textContent = 'biestable';
+  const g3 = grafica($('gBif'), { xlog: true, xlim: [3, 120], ylim: [15, 85], xticks: [3, 5, 10, 20, 50, 100], yticks: [20, 30, 40, 50, 60, 70, 80], xlabel: 'D · horas transcritas por personas (escala logarítmica)', xcorto: 'D · horas transcritas (log)', ylabel: 'WER al que llega el lazo (%)',
+    bandas, vlines: [...folds.map(f => ({ x: f.D, color: 'var(--c1s)', w: 1.8 })), { x: q.D, color: 'var(--marca-secundario)', w: 1.6, dash: '4 5', id: 'bifD' }], series });
+  folds.forEach((f, i) => { el('circle', { cx: g3.X(f.D), cy: g3.Y(f.e), r: 6, style: 'fill:var(--bifurcacion);stroke:var(--neutro-superficie);stroke-width:2' }, $('gBif')); el('text', { x: g3.X(f.D) + (i ? 7 : -7), y: g3.m.t + 18 * g3.esc, 'text-anchor': i ? 'start' : 'end', style: `font-family:var(--fuente-ui);font-size:${(13 * g3.esc).toFixed(1)}px;fill:var(--c1s-texto);font-weight:600;paint-order:stroke;stroke:var(--neutro-superficie);stroke-width:4px;stroke-linejoin:round` }, $('gBif')).textContent = `fold ${fmt(f.D, 2)} h`; });
+  if (bandas.length) el('text', { x: (g3.X(folds[0].D) + g3.X(folds[1].D)) / 2, y: g3.Hh - g3.m.b - 10, 'text-anchor': 'middle', style: `font-family:var(--fuente-ui);font-size:${(12.5 * g3.esc).toFixed(1)}px;fill:var(--bifurcacion);font-weight:700;paint-order:stroke;stroke:var(--neutro-superficie);stroke-width:5px;stroke-linejoin:round` }, $('gBif')).textContent = 'biestable';
+  Object.assign(DIB, { bif: claveBif, g3, b, folds });
+  } else { const x = DIB.g3.X(q.D).toFixed(1); $('bifD').setAttribute('x1', x); $('bifD').setAttribute('x2', x); }
+  const { g3, b, folds } = DIB;
   ESC.g3 = g3; ESC.b = b; colocarAve(g3.X(q.D), g3.Y(r.fp));
   $('gBif').setAttribute('aria-label', `Diagrama de bifurcación del WER frente a las horas transcritas. Con ${fmt(q.D)} h el lazo llega a ${fmt(r.fp)} %.` + (folds.length === 2 ? ` Zona biestable entre ${fmt(folds[0].D)} y ${fmt(folds[1].D)} h.` : ''));
   $('gSerie').setAttribute('aria-label', `Serie del WER por ronda. Solo con sus horas termina en ${fmt(ESC.sp[40])} %, con un modelo mejor en ${fmt(ESC.so[40])} %.`);
 
   // M5 · superposición de A y B con los mismos parámetros comunes y la misma condición inicial
   const B = estado.comp || estado.version, cmp = T.M5.comparar(estado.version, B, q), dif = T.M5.difEcuaciones(estado.version, B);
-  const cb = T.M5.compararBarrido(estado.version, B, q), denc = id => REGISTRO[id].lazo ? T.M7.decisionEncender(id, q) : null, dA = denc(estado.version), dB = B !== estado.version ? denc(B) : null;
-  const gc = grafica($('gComp'), { xlog: true, xlim: [3, 120], ylim: [20, 80], xticks: [3, 5, 10, 20, 50, 100], yticks: [20, 30, 40, 50, 60, 70, 80], xlabel: 'D · horas transcritas (escala logarítmica), barrido de ida con el mismo arranque', ylabel: 'WER al que llega (%)',
-    vlines: [dA && { x: dA, color: 'var(--texto-tenue)', w: 1.6, dash: '4 4' }, dB && { x: dB, color: 'var(--c1s)', w: 1.6, dash: '4 4' }, { x: q.D, color: 'var(--marca-acento-texto)', w: 1.4, dash: '1 4' }].filter(Boolean),
-    series: [{ x: cb.D, y: cb.ea, color: 'var(--texto-tenue)', w: 2.8 }, { x: cb.D, y: cb.eb, color: 'var(--c1s)', w: 2.8, dash: '8 6' }] });
-  [[dA, estado.version, 'var(--texto-tenue)', 0], [dB, B, 'var(--c1s)', 1]].forEach(([d, id, col, k]) => { if (d) el('text', { x: gc.X(d) + 6, y: 34 + 18 * k, style: `font-family:var(--fuente-ui);font-size:13px;font-weight:700;fill:${col}` }, $('gComp')).textContent = `${id} despega en ${fmt(d, 1)} h`; });
+  const cb = cmpBarr(estado.version, B, q), dA = decEnc(estado.version, q), dB = B !== estado.version ? decEnc(B, q) : null;
+  // Cada versión con su color en todo el tablero (v0 gris, v1 azul, externas en verde azulado), sea A o B
+  const claveComp = `${estado.version}|${B}|${claveV(estado.version, q)}|${claveV(B, q)}|${VER_ANCHO}`;
+  if (claveComp !== DIB.comp || !$('compD')) {
+    const gc = grafica($('gComp'), { xlog: true, xlim: [3, 120], ylim: [20, 80], xticks: [3, 5, 10, 20, 50, 100], yticks: [20, 30, 40, 50, 60, 70, 80], xlabel: 'D · horas transcritas (escala logarítmica), barrido de ida con el mismo arranque', xcorto: 'D · horas transcritas (log)', ylabel: 'WER al que llega (%)',
+      vlines: [dA && { x: dA, color: COLOR_V(estado.version), w: 1.6, dash: '4 4' }, dB && { x: dB, color: COLOR_V(B), w: 1.6, dash: '4 4' }, { x: q.D, color: 'var(--marca-acento-texto)', w: 1.4, dash: '1 4', id: 'compD' }].filter(Boolean),
+      series: [{ x: cb.D, y: cb.ea, color: COLOR_V(estado.version), w: 2.8 }, { x: cb.D, y: cb.eb, color: COLOR_V(B), w: 2.8, dash: '8 6' }] });
+    [[dA, estado.version, 0], [dB, B, 1]].forEach(([d, id, k]) => { if (d) el('text', { x: gc.X(d) + 6, y: gc.m.t + (22 + 18 * k) * gc.esc, style: `font-family:var(--fuente-ui);font-size:${(13 * gc.esc).toFixed(1)}px;font-weight:700;fill:${COLOR_V(id, true)};paint-order:stroke;stroke:var(--neutro-superficie);stroke-width:5px;stroke-linejoin:round` }, $('gComp')).textContent = `${id} despega en ${fmt(d, 1)} h`; });
+    $('leyAB').innerHTML = `<span><i style="border-color:${COLOR_V(estado.version)}"></i>A · ${estado.version}</span>` + (B !== estado.version ? `<span><i style="border-color:${COLOR_V(B)};border-top-style:dashed"></i>B · ${B}</span>` : '');
+    Object.assign(DIB, { comp: claveComp, gc });
+  } else { const x = DIB.gc.X(q.D).toFixed(1); $('compD').setAttribute('x1', x); $('compD').setAttribute('x2', x); }
   const nombreP = k => (REGISTRO[estado.version].params[k] || REGISTRO[B].params[k] || {}).simbolo || k, nombreC = k => ({ D: 'D', theta: 'θ', s: 's', N: 'N' })[k] || k;
   const soloA = [...cmp.paramsSoloA.map(nombreP), ...cmp.controlesSoloA.map(nombreC)], soloB = [...cmp.paramsSoloB.map(nombreP), ...cmp.controlesSoloB.map(nombreC)];
   $('m5Dif').textContent = `A = ${estado.version}, B = ${B}. Mismos parámetros comunes y misma condición inicial (e₀ = ${fmt(cmp.x0)} %, el WER solo con las horas transcritas). Diferencia máxima en 40 rondas con D = ${fmt(q.D)} h: ${cmp.max_abs < 1e-12 ? '0 (A = B)' : fmt(cmp.max_abs, 2) + ' pp'}; en el barrido de las horas: ${cb.max_abs < 1e-12 ? '0 (A = B)' : fmt(cb.max_abs, 1) + ' pp'}.` + (dA && dB ? ` El lazo despega en ${fmt(dA, 1)} h con ${estado.version} y en ${fmt(dB, 1)} h con ${B}.` : '')
-    + (soloA.length ? ` Solo usa A: ${soloA.join(', ')}.` : '') + (soloB.length ? ` Solo usa B: ${soloB.join(', ')}.` : '');
+    + (soloA.length ? ` Solo usa A: ${soloA.join(', ')}.` : '') + (soloB.length ? ` Solo usa B: ${soloB.join(', ')}.` : '')
+    + ([estado.version, B].sort().join() === 'v0,v1' ? ' Para decidir se usa v1: no agrega un parámetro libre, cambia el ancho fijo del filtro (s = 1 pp, sin dato que lo respalde) por una fórmula que sale de cómo se mide el WER con N palabras.' : '');
+  $('gComp').setAttribute('aria-label', `WER al que llega el lazo según las horas, A = ${estado.version} y B = ${B}. ` + (dA ? `${estado.version} despega en ${fmt(dA, 1)} h. ` : '') + (dB ? `${B} despega en ${fmt(dB, 1)} h. ` : '') + `Diferencia máxima ${fmt(cb.max_abs, 1)} puntos.`);
   $('estM5').textContent = cb.max_abs < 1e-12 ? 'A = B · diferencia 0' : `|A − B| máx ${fmt(cb.max_abs, 1)} pp en las horas`;
   const marcar = (id, otras) => T.M5.lineas(id).map(l => otras.includes(l) ? l : `<span class="nuevo">${l}</span>`).join('\n');
   const fv = (id, et, otras) => { const m2 = REGISTRO[id]; return `<div><p style="margin:8px 0 2px"><b>${et} · ${id}</b> ${m2.tipo === 'externa' ? '(externa)' : 'v' + m2.semver} · ${m2.nombre}</p><pre>${marcar(id, otras)}</pre><div class="nota"><b>Cambios.</b> ${m2.cambios}</div><div class="nota"><b>Supuestos.</b> ${m2.supuestos.join('. ')}.</div><div class="nota"><b>Fuente.</b> ${m2.fuente}</div></div>`; };
@@ -654,34 +825,50 @@ function dibujar() {
   const TONO = { estable: 'var(--estable)', inestable: 'var(--inestable)', bifurcacion: 'var(--bifurcacion)', alerta: 'var(--alerta)', neutro: 'var(--marca-secundario)' };
   $('tComparacion').innerHTML = `<tr><th>Versión</th><th>Solo con sus horas</th><th>Con un modelo mejor</th><th>Cambio frente a no usar el lazo</th><th>Lectura</th></tr>` + Object.keys(REGISTRO).map(id => {
     const c = id === estado.version ? r : clasificar(id, q), R = REGIMEN[c.tipo], dif = c.fp - c.h;
-    return `<tr class="${id === estado.version ? 'actual' : ''}"><td>${id}${id === estado.version ? ' · elegida' : ''}</td><td class="num">${fmt(c.fp)} %</td><td class="num">${fmt(c.fo)} %</td><td class="num">${Math.abs(dif) < 0.05 ? '0,0' : (dif < 0 ? '−' : '+') + fmt(Math.abs(dif))} pp</td><td><span class="punto" style="--tono:${TONO[R.c]}"></span>${R.t}</td></tr>`;
+    return `<tr class="${id === estado.version ? 'actual' : ''}"><td>${id}${id === estado.version ? ' · elegida' : ''}</td><td class="num">${fmt(c.fp)} %</td><td class="num">${fmt(c.fo)} %</td><td class="num">${fmtSig(dif)} pp</td><td><span class="punto" style="--tono:${TONO[R.c]}"></span>${R.t}</td></tr>`;
   }).join('');
 }
 
 /* ===================== M7 · Métricas y S3* · Verificación ===================== */
-let VERIF = {};
-// Verificación ×2: la misma función de M7 que usan scripts/calcular_metricas.js y las pruebas
-const verificarVersion = id => T.M7.verificacionX2(id, { ...NOMINAL });
+let VERIF = {}, VERIF_AVANCE = 0, verifTurno = 0;
+// Verificación ×2: la misma función de M7 que usan scripts/calcular_metricas.js y las pruebas, corrida por pasos
 function pintarInsigniaVerif() {
   const iv = $('insVerif'), v = VERIF[estado.version], mv = REGISTRO[estado.version];
   if (mv.tipo === 'externa') { iv.textContent = 'Versión de la literatura'; iv.className = 'insignia'; return; }
-  iv.innerHTML = v && v.pasa ? ICONO('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'Verificado ×2' : 'Verificación pendiente';
+  if (!v) { iv.textContent = `Verificando ×2 · ${Math.round(100 * VERIF_AVANCE)} %`; iv.className = 'insignia'; return; }
+  iv.innerHTML = v.pasa ? ICONO('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'Verificado ×2' : 'Verificación pendiente';
   iv.className = 'insignia' + (v && v.pasa ? ' ok' : ' aviso');
 }
+// Corre en tandas de 30 ms después de pintar la página: el tablero se puede usar mientras verifica
+const ceder = (() => { const mc = new MessageChannel(), cola = []; mc.port1.onmessage = () => cola.shift()(); return f => { cola.push(f); mc.port2.postMessage(0); }; })();
 function verificar() {
-  for (const id of T.opciones()) if (REGISTRO[id].dfde) VERIF[id] = verificarVersion(id);
+  const turno = ++verifTurno, ids = T.opciones().filter(id => REGISTRO[id].dfde), pasos = ids.map(id => T.M7.verificacionX2PorPasos(id, { ...NOMINAL }));
+  VERIF = {}; VERIF_AVANCE = 0; let k = 0;
+  $('estVerif').textContent = 'en curso'; $('estVerif').className = 'estado';
+  $('tVerif').innerHTML = `<tr><th scope="col">Verificación ×2 corriendo en este navegador</th></tr><tr><td><progress id="pVerif" max="1" value="0" aria-label="Avance de la verificación ×2"></progress> <b id="pVerifTxt">0 %</b> · barridos de ida y vuelta con 1500 valores de D para ${ids.join(' y ')}. El tablero se puede usar mientras tanto.</td></tr>`;
+  pintarInsigniaVerif();
+  const tanda = () => {
+    if (turno !== verifTurno) return;
+    const t0 = performance.now();
+    while (k < pasos.length && performance.now() - t0 < 30) { const r = pasos[k].next(); if (r.done) { VERIF[ids[k]] = r.value; k++; } else VERIF_AVANCE = (k + r.value) / pasos.length; }
+    if (k < pasos.length) { $('pVerif').value = VERIF_AVANCE; $('pVerifTxt').textContent = Math.round(100 * VERIF_AVANCE) + ' %'; pintarInsigniaVerif(); ceder(tanda); }
+    else { VERIF_AVANCE = 1; pintarVerificacion(); }
+  };
+  ceder(tanda);
+}
+function pintarVerificacion() {
   const lista = Object.values(VERIF), pasa = lista.length > 0 && lista.every(v => v.pasa);
   const fil = lista.map(v => v.filas.map(f => `<tr><td>${f.n}</td><td class="num">${fmt(f.a, 3)} h</td><td class="num">${fmt(f.m, 3)} h <span class="nota">(${f.d})</span></td><td class="num">${fmt(100 * f.err, 2)} %</td><td class="${f.err < 0.01 ? 'pasa' : 'falla'}">${f.err < 0.01 ? 'PASA' : 'FALLA'}</td></tr>`).join('')
     + `<tr><td>Contra artefactos, ${v.id} con el doble de transitorio (3000 rondas)</td><td colspan="2" class="num">ida ${fmt(v.ida2, 3)} h · vuelta ${fmt(v.vuelta2, 3)} h</td><td>sin cambio</td><td class="${v.artefacto ? 'pasa' : 'falla'}">${v.artefacto ? 'PASA' : 'FALLA'}</td></tr>`).join('');
   $('tVerif').innerHTML = `<tr><th>Prueba (θ = 37 %, s = 1 pp, N = 1000)</th><th>Analítico</th><th>Numérico</th><th>Error</th><th></th></tr>${fil}
     <tr><td>Referencia MATLAB del Atlas V0, v0</td><td class="num">11,894 · 9,121 h</td><td class="num">11,882 · 9,118 h</td><td colspan="2" class="nota">MS26_E13_verificacion.txt</td></tr>`;
   $('estVerif').textContent = pasa ? 'pasa' : 'falla'; $('estVerif').className = 'estado ' + (pasa ? 'verde' : 'ambar');
-  pintarInsigniaVerif();
+  pintarInsigniaVerif(); marcarTablas();
 }
 
 // Parámetros calibrados desde el registro (valor, unidad, nombre y fuente), sin escribirlos a mano
 const DEC = { a: 2, alfa: 3, c: 2, U: 0, phi: 2, kappa: 4 };
-$('tParams').innerHTML = Object.entries(T.PARAMS).map(([k, v]) => { const u = v.unidad === '—' ? '' : v.unidad === '% WER' ? ' %' : ' ' + v.unidad.replace('pp·h^α', ''); return `<tr><td>${v.simbolo} = ${fmt(v.valor, DEC[k] ?? 2)}${u.trim() ? u : ''}</td><td>${v.nombre.toLowerCase()} · ${v.fuente}</td></tr>`; }).join('');
+$('tParams').innerHTML = '<tr><th scope="col">Parámetro</th><th scope="col">Significado y fuente</th></tr>' + Object.entries(T.PARAMS).map(([k, v]) => { const u = v.unidad === '—' ? '' : v.unidad === '% WER' ? ' %' : ' ' + v.unidad.replace('pp·h^α', ''); return `<tr><td>${v.simbolo} = ${fmt(v.valor, DEC[k] ?? 2)}${u.trim() ? u : ''}</td><td>${v.nombre.toLowerCase()} · ${v.fuente}</td></tr>`; }).join('');
 /* ===================== Simulación animada ===================== */
 const sim = { modo: null, id: 0 };
 let REG_ACTUAL = 'apagado';
@@ -695,7 +882,7 @@ function pintarTransporte() {
   b.innerHTML = sim.modo === 'barrido' ? IC_STOP + '<span>Detener</span>' : IC_RUTA + '<span>Recorrer ida y vuelta</span>';
   r.disabled = sim.modo === 'barrido'; b.disabled = sim.modo === 'rondas';
 }
-function estadoSim(texto, fraccion) { $('simTexto').textContent = texto; $('simBarra').style.width = (100 * fraccion) + '%'; }
+function estadoSim(texto, fraccion) { $('simTexto').textContent = texto; $('simBarra').style.width = (100 * fraccion) + '%'; if (fraccion >= 1) $('simAviso').textContent = texto; }
 function detener() { if (sim.modo) { aControles(); dibujar(); } }
 
 // Ronda a ronda en el punto de operación: la serie crece, el mapa de retorno traza la escalera y el turpial sigue el error
@@ -722,9 +909,10 @@ function recorrer() {
   const { q, g3 } = ESC, paso = pasoDe(estado.version), N = 240;
   const Ds = []; for (let j = 0; j < N; j++) Ds.push(3 * Math.pow(40, j / (N - 1)));
   const ruta = [...Ds, ...Ds.slice().reverse()];
-  const capa = el('g', { style: 'pointer-events:none' }, $('gBif'));
-  const pIda = el('path', { fill: 'none', style: 'stroke:var(--marca-primario);stroke-width:6;opacity:.30;stroke-linecap:round;stroke-linejoin:round' }, capa);
-  const pVuelta = el('path', { fill: 'none', style: 'stroke:var(--marca-acento);stroke-width:6;opacity:.75;stroke-linecap:round;stroke-linejoin:round' }, capa);
+  if ($('rastroBif')) $('rastroBif').remove();
+  const capa = el('g', { id: 'rastroBif', style: 'pointer-events:none' }, $('gBif'));
+  const pIda = el('path', { fill: 'none', style: 'stroke:var(--marca-primario);stroke-width:6;opacity:.6;stroke-linecap:round;stroke-linejoin:round' }, capa);
+  const pVuelta = el('path', { fill: 'none', style: 'stroke:var(--marca-acento-texto);stroke-width:6;opacity:.85;stroke-linecap:round;stroke-linejoin:round' }, capa);
   let e = H(3), i = 0, dIda = '', dVuelta = '', D = 3;
   sim.modo = 'barrido'; pintarTransporte();
   const cuadro = () => {
@@ -736,10 +924,10 @@ function recorrer() {
     }
     pIda.setAttribute('d', dIda); if (dVuelta) pVuelta.setAttribute('d', dVuelta);
     colocarAve(g3.X(D), g3.Y(e), false, i > N);
-    const r = $('rD'); r.value = vDe(D); r.style.setProperty('--p', (r.value / 10) + '%'); $('oD').textContent = fmt(D) + ' h';
+    const r = $('rD'); r.value = vDe(D); r.style.setProperty('--p', (r.value / 10) + '%'); $('oD').textContent = fmt(D) + ' h'; r.setAttribute('aria-valuetext', fmt(D) + ' horas');
     if (i >= ruta.length) {
       sim.modo = null; pintarTransporte(); aControles(); pintarControles(); $('oD').textContent = fmt(estado.D) + ' h';
-      estadoSim('Recorrido completo. Donde el rastro amarillo de la vuelta se separa del gris de la ida hay histéresis', 1); return;
+      estadoSim('Recorrido completo. Donde el rastro ocre de la vuelta se separa del oscuro de la ida, al bajar las horas no se vuelve por el mismo camino (histéresis)', 1); return;
     }
     estadoSim(`${i <= N ? 'Ida' : 'Vuelta'} · ${fmt(D)} h transcritas · WER ${fmt(e)} %`, i / ruta.length);
     sim.id = requestAnimationFrame(cuadro);
@@ -748,12 +936,13 @@ function recorrer() {
 }
 $('bRondas').addEventListener('click', simularRondas);
 $('bRecorrer').addEventListener('click', recorrer);
-$('bVel').addEventListener('click', () => { VEL = VEL === 1 ? 2 : VEL === 2 ? 4 : 1; $('bVel').textContent = VEL + '×'; $('bVel').setAttribute('aria-label', 'Velocidad de la simulación, ' + VEL + ' veces'); });
+$('bVel').addEventListener('click', () => { VEL = VEL === 1 ? 2 : VEL === 2 ? 4 : 1; $('velTxt').textContent = VEL + '×'; });
 pintarTransporte();
 
 /* ===================== Valores exactos al pasar el cursor, y arrastre sobre el diagrama ===================== */
 let pistaG = null;
 function quitarPista() { if (pistaG && pistaG.isConnected) pistaG.remove(); }
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') quitarPista(); });
 function pista(svg, g, x, lineas) {
   quitarPista();
   pistaG = el('g', { style: 'pointer-events:none' }, svg);
@@ -900,7 +1089,7 @@ const enSVG = (svg, ev) => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(
     if (!MOVIMIENTO) { pintar(4000, 0); return; }               // con «reducir movimiento» queda quieto
     previo = performance.now(); cuadro = requestAnimationFrame(bucle);
   }
-  function estadoBoton() { b.setAttribute('aria-pressed', String(encendido)); const t = encendido ? 'Constelación de voces. Quitar el fondo animado' : 'Constelación de voces. Poner el fondo animado'; b.setAttribute('aria-label', t); b.title = t; }
+  function estadoBoton() { b.setAttribute('aria-pressed', String(encendido)); b.setAttribute('aria-label', 'Fondo animado'); b.title = encendido ? 'Constelación de voces. Quitar el fondo animado' : 'Constelación de voces. Poner el fondo animado'; }
   try { if (localStorage.getItem(CLAVE) === 'no') encendido = false; } catch (e) {}
   b.addEventListener('click', () => { encendido = !encendido; try { localStorage.setItem(CLAVE, encendido ? 'si' : 'no'); } catch (e) {} estadoBoton(); arrancar(); });
   window.addEventListener('resize', () => { medir(); if (encendido) pintar(MOVIMIENTO ? performance.now() : 4000, 0); });
@@ -941,7 +1130,7 @@ async function cargarDatos() {
 /* ===================== Pestañas del producto (M5 a M8) ===================== */
 const TABS = (function pestanas() {
   const tabs = [...document.querySelectorAll('[role=tab]')];
-  const activar = (tb, foco) => { tabs.forEach(x => { const sel = x === tb; x.setAttribute('aria-selected', String(sel)); x.tabIndex = sel ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !sel; }); if (foco) tb.focus(); };
+  const activar = (tb, foco) => { tabs.forEach(x => { const sel = x === tb; x.setAttribute('aria-selected', String(sel)); x.tabIndex = sel ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !sel; }); if (foco) tb.focus(); VER_ANCHO++; if (tb.getAttribute('aria-controls') === 'm6' && DATOS) pintarM6(); if (ESC) programar(); };
   tabs.forEach((tb, i) => {
     tb.addEventListener('click', () => activar(tb));
     tb.addEventListener('keydown', ev => {
@@ -955,7 +1144,7 @@ const TABS = (function pestanas() {
   return { activar: id => activar(porId(id)) };
 })();
 const SEMAFORO = { verde: ['var(--estable)', 'en verde'], ambar: ['var(--alerta)', 'en ámbar'], rojo: ['var(--inestable)', 'en rojo'] };
-function semaforo(k, color, detalle) { const [c, txt] = SEMAFORO[color]; $('sem' + k).style.setProperty('--tono', c); $('sem' + k).title = `${txt}. ${detalle}`; $('sr' + k).textContent = `, ${txt}`; }
+function semaforo(k, color, detalle) { const [c, txt] = SEMAFORO[color]; $('sem' + k).style.setProperty('--tono', c); $('sem' + k).dataset.e = color; $('sem' + k).title = `${txt}. ${detalle}`; $('sr' + k).textContent = `, ${txt}`; }
 
 /* ===================== M6 · Contraste con la literatura ===================== */
 function pintarM6() {
@@ -968,7 +1157,7 @@ function pintarM6() {
   const par = Object.entries(mv.params).map(([k, v]) => `${v.simbolo} = ${fmt(v.valor, v.valor < 1 ? 4 : 2)} ${v.unidad === '—' ? '' : v.unidad} (${v.fuente})`).join('; ');
   $('m6Cuerpo').innerHTML = `<div class="m6-cols"><div>
       <p style="margin:0"><b>${id}</b> · ${mv.nombre}</p>
-      <p class="cita">${mv.cita.replace(doi, `<a href="${doi}" target="_blank" rel="noopener">${doi}</a>`)}</p>
+      <p class="cita">${mv.cita.replace(doi, `<a href="${doi}" target="_blank" rel="noopener">${doi.replace(/([/.])/g, '$1<wbr>')}</a>`)}</p>
       <pre>${mv.ecuaciones}</pre>
       <p class="nota"><b>Parámetros.</b> ${par}.</p>
       <h3>Régimen</h3><p style="margin:0 0 12px">${lit ? lit.regimen : ''}</p>
@@ -976,7 +1165,7 @@ function pintarM6() {
     </div><div>
       <h3 style="margin-top:0">Test de reproducción</h3>
       <svg id="gRepro" viewBox="0 0 480 270" role="img" aria-label="Ecuación 7 de Gu y colaboradores frente a la figura 3a digitalizada"></svg>
-      <div class="leyenda"><span><i style="border-color:var(--marca-primario)"></i>ec. (7) con los parámetros publicados</span><span>● figura 3(a), digitalizada</span></div>
+      <div class="leyenda"><span><i style="border-color:var(--marca-primario)"></i>ec. (7) con los parámetros publicados</span><span><b style="color:var(--c1s)">●</b> figura 3(a), digitalizada</span></div>
       <p class="nota">${lit ? `${lit.figura}. ${lit.metodo}.` : ''} ${rep ? `Error relativo máximo ${fmt(100 * rep.err_max, 3)} % frente a una tolerancia de ${fmt(100 * rep.tolerancia, 1)} %.` : ''}</p>
     </div></div>
     <h3>Tabla de equivalencias</h3>
@@ -984,7 +1173,7 @@ function pintarM6() {
     ${lit ? `<details class="decision"><summary>Respaldo evaluado y cadenas de búsqueda</summary><p class="nota">${lit.respaldo.cita}. ${lit.respaldo.motivo}.</p><p class="nota">Scopus: <code>${lit.busqueda.scopus}</code></p><p class="nota">Web of Science: <code>${lit.busqueda.wos}</code></p><p class="nota">${lit.busqueda.nota}.</p></details>` : ''}`;
   if (rep) {
     const Dl = []; for (let k = 0; k <= 60; k++) Dl.push(100 * Math.pow(1000, k / 60));
-    grafica($('gRepro'), { xlog: true, xlim: [100, 1e5], ylim: [0.86, 0.96], xticks: [100, 1000, 10000, 100000], yticks: [0.86, 0.88, 0.9, 0.92, 0.94, 0.96],
+    grafica($('gRepro'), { xlog: true, xlim: [100, 1.3e5], xcorto: 'D · horas (log)', ylim: [0.86, 0.96], xticks: [100, 1000, 10000, 100000], yticks: [0.86, 0.88, 0.9, 0.92, 0.94, 0.96],
       margen: { l: 66, r: 24 }, xfmt: x => '10' + '⁰¹²³⁴⁵'[Math.round(Math.log10(x))], yfmt: y => fmt(y, 2), xlabel: 'D · horas de entrenamiento (escala logarítmica)', ylabel: 'WER normalizado',
       series: [{ x: Dl, y: Dl.map(D => mv.normalizado(D, p)), color: 'var(--marca-primario)', w: 2.4 }, { x: lit.puntos.map(q => q.D), y: lit.puntos.map(q => q.wer_norm), puntos: true, r: 6, color: 'var(--c1s)' }] });
   }
@@ -993,34 +1182,35 @@ function pintarM6() {
 /* ===================== M7 · Métricas (leídas de data/metricas.json, escrito por scripts/calcular_metricas.js) ===================== */
 const PEOR = l => l.includes('rojo') ? 'rojo' : l.includes('ambar') ? 'ambar' : 'verde';
 const TONO_S = { verde: 'var(--estable)', ambar: 'var(--alerta)', rojo: 'var(--inestable)' }, TXT_S = { verde: 'verde', ambar: 'ámbar', rojo: 'rojo' };
-const celda = (txt, s) => `<span class="celda-s"><i style="--tono:${TONO_S[s]}" aria-hidden="true"></i>${txt}<span class="sr-only"> (${TXT_S[s]})</span></span>`;
+const celda = (txt, s) => `<span class="celda-s"><i data-e="${s}" style="--tono:${TONO_S[s]}" aria-hidden="true"></i><span>${txt}<span class="sr-only"> (${TXT_S[s]})</span></span></span>`;
 function pintarM7() {
   const M = DATOS.metricas;
   if (!M) { $('tMetricas').innerHTML = '<tr><td>Por calcular: falta data/metricas.json (node scripts/calcular_metricas.js)</td></tr>'; semaforo('M7', 'ambar', 'sin metricas.json'); return; }
   const ids = Object.keys(M.versiones).sort((a, b) => (REGISTRO[a].tipo === 'externa') - (REGISTRO[b].tipo === 'externa') || a.localeCompare(b));
   const V = M.versiones, pc = 'por calcular';
-  const fila = (nombre, def, umbral, k, txt, script) => `<tr><td><b>${nombre}</b><div class="nota" style="margin:2px 0 0">${def}</div></td><td class="num nowrap">${umbral}</td>${ids.map(id => `<td class="num">${celda(txt(V[id]), V[id].semaforos[k])}</td>`).join('')}<td class="nota">${script}</td></tr>`;
+  const fila = (nombre, def, umbral, k, txt, script) => `<tr><td class="met"><b>${nombre}</b><div class="nota" style="margin:2px 0 0">${def}</div></td><td class="umb">${umbral}</td>${ids.map(id => `<td class="num" data-v="${id}">${celda(txt(V[id]), V[id].semaforos[k])}</td>`).join('')}<td class="nota scr">${script}</td></tr>`;
   $('tMetricas').innerHTML = `<tr><th>Métrica</th><th>Umbral</th>${ids.map(id => `<th>${id}</th>`).join('')}<th>Script</th></tr>`
     + fila('Error', '¿Cuánto se equivoca? Fold numérico frente al analítico; en lit, reproducción de la curva publicada', '< 1 %', 'error', v => v.error.valor === null ? pc : fmt(100 * v.error.valor, 3) + ' %', 'test_verificacion_x2 · test_m6')
     + fila('Tiempo', '¿Cuánto tarda? Mediana y p95 de 20 corridas del cálculo al mover un control', 't50 < 1 s', 'tiempo', v => v.tiempo.t50_s === null ? pc : `${fmt(1000 * v.tiempo.t50_s, 1)} · ${fmt(1000 * v.tiempo.t95_s, 1)} ms`, 'calcular_metricas')
-    + fila('Robustez', '¿Cuándo se rompe? Fracción de casos en que se sostiene la conclusión', 'R ≥ 0,9', 'robustez', v => v.robustez.R === null ? 'no aplica' : `R = ${fmt(v.robustez.R, 2)}`, 'test_robustez · test_artefactos')
-    + fila('Utilidad', '¿Para qué sirve? Cambio de decisión y horas de más si se decide con otra versión', 'en horas', 'utilidad', v => v.utilidad.frente_a_sin_lazo ? `${fmt(v.utilidad.frente_a_sin_lazo.arrepentimiento_h, 1)} h` : 'sin lazo', 'calcular_metricas');
+    + fila('Robustez', '¿Cuándo se rompe? Fracción de casos en que se sostiene la conclusión', 'verde ≥ 0,9 · ámbar ≥ 0,7 · rojo < 0,7', 'robustez', v => v.robustez.R === null ? 'no aplica' : `R = ${fmt(v.robustez.R, 2)}`, 'test_robustez · test_artefactos')
+    + fila('Utilidad', '¿Para qué sirve? Confianza de quien decide (1 a 5) y horas que ahorra la recomendación', 'verde con la persona real (≥ 4 de 5); ámbar si es simulada', 'utilidad', v => v.utilidad.frente_a_sin_lazo ? `${fmt(v.utilidad.confianza, 1)} de 5${v.utilidad.confianza_simulada ? ' (simulada)' : ''}<div class="nota" style="margin:0">ahorra ${fmt(v.utilidad.frente_a_sin_lazo.arrepentimiento_h, 1)} h</div>` : 'sin lazo', 'calcular_metricas');
   $('m7Equipo').textContent = `Calculado el ${M.fecha} con ${M.equipo}, por ${M.script}. Punto de operación D = ${fmt(M.punto_operacion.D)} h, θ = ${fmt(M.punto_operacion.theta)} %, s = ${fmt(M.punto_operacion.s)} pp, N = ${M.punto_operacion.N}.`;
   // Radar
   const ejes = ['error', 'tiempo', 'robustez', 'utilidad'], NOMBRE = { error: 'Error', tiempo: 'Tiempo', robustez: 'Robustez', utilidad: 'Utilidad' };
   const svg = $('gRadar'), cx = 180, cy = 165, R = 118; svg.textContent = '';
   const pt = (k, v) => { const a = -Math.PI / 2 + k * Math.PI / 2; return [cx + R * v * Math.cos(a), cy + R * v * Math.sin(a)]; };
   for (const s of [0.25, 0.5, 0.75, 1]) el('polygon', { points: ejes.map((_, k) => pt(k, s).join(',')).join(' '), style: 'fill:none;stroke:var(--rejilla);stroke-width:1.2' }, svg);
-  ejes.forEach((e, k) => { const [x, y] = pt(k, 1); el('line', { x1: cx, y1: cy, x2: x, y2: y, style: 'stroke:var(--rejilla)' }, svg); const [lx, ly] = pt(k, 1.2); el('text', { x: lx, y: ly + 5, 'text-anchor': 'middle', style: 'font-family:var(--fuente-ui);font-size:14px;font-weight:650;fill:var(--marca-primario)' }, svg).textContent = NOMBRE[e]; });
+  ejes.forEach((e, k) => { const [x, y] = pt(k, 1); el('line', { x1: cx, y1: cy, x2: x, y2: y, style: 'stroke:var(--rejilla)' }, svg); const [lx, ly] = pt(k, 1.2); const tx = el('text', { x: k === 3 ? cx - R - 8 : k === 1 ? cx + R + 8 : lx, y: ly + 5, 'text-anchor': k === 3 ? 'end' : k === 1 ? 'start' : 'middle', style: 'font-family:var(--fuente-ui);font-size:14px;font-weight:650;fill:var(--marca-primario);paint-order:stroke;stroke:var(--neutro-superficie);stroke-width:4px;stroke-linejoin:round' }, svg);
+    if (e === 'utilidad') { el('tspan', { x: cx - R - 8, dy: '-0.5em' }, tx).textContent = NOMBRE[e]; el('tspan', { x: cx - R - 8, dy: '1.2em', style: 'font-size:12px;font-weight:600' }, tx).textContent = '(sin dato real)'; } else tx.textContent = NOMBRE[e]; });
   const ESTILO = { v0: ['var(--texto-tenue)', 'none'], v1: ['var(--c1s)', 'none'] }, faltan = [];
   ids.forEach(id => {
     const rd = V[id].radar, [col, dash] = ESTILO[id] || ['var(--c1n)', '7 5'];
     const pts = ejes.map((e, k) => rd[e] === null ? null : pt(k, Math.max(0, rd[e]))), ok = pts.filter(Boolean);
-    ejes.forEach((e, k) => { if (rd[e] === null) faltan.push(`${NOMBRE[e].toLowerCase()} de ${id}`); });
+    ejes.forEach((e, k) => { if (rd[e] === null && !(e === 'utilidad' && V[id].utilidad.confianza_simulada) && REGISTRO[id].lazo) faltan.push(`${NOMBRE[e].toLowerCase()} de ${id}`); });
     if (ok.length >= 2) el('polygon', { points: ok.map(p => p.join(',')).join(' '), style: `fill:${col};fill-opacity:.10;stroke:${col};stroke-width:2.4;stroke-dasharray:${dash};stroke-linejoin:round` }, svg);
     ok.forEach(p => el('circle', { cx: p[0], cy: p[1], r: 3.5, style: `fill:${col}` }, svg));
   });
-  $('leyRadar').innerHTML = ids.map(id => { const [col, dash] = ESTILO[id] || ['var(--c1n)', '7 5']; return `<span><i style="border-color:${col};border-top-style:${dash === 'none' ? 'solid' : 'dashed'}"></i>${id}</span>`; }).join('') + (faltan.length ? `<span style="color:var(--alerta)">por calcular: ${faltan.join(', ')}</span>` : '');
+  $('leyRadar').innerHTML = ids.map(id => { const [col, dash] = ESTILO[id] || ['var(--c1n)', '7 5']; return `<span><i style="border-color:${col};border-top-style:${dash === 'none' ? 'solid' : 'dashed'}"></i>${id}</span>`; }).join('') + `<span style="color:var(--alerta)">Utilidad sin dato real: la confianza de ${fmt(V.v1.utilidad.confianza || 0, 1)} de 5 es de una entrevista simulada y no se grafica. Robustez y utilidad no aplican a lit‑Gu2023 (no tiene autoentrenamiento).${faltan.length ? ' Por calcular: ' + faltan.join(', ') + '.' : ''}</span>`;
   svg.setAttribute('aria-label', 'Radar de desempeño. ' + ids.map(id => `${id}: ` + ejes.map(e => `${NOMBRE[e]} ${V[id].radar[e] === null ? 'por calcular' : fmt(V[id].radar[e], 2)}`).join(', ')).join('. '));
   // Utilidad
   const sl = V.v0 && V.v0.utilidad.frente_a_sin_lazo ? V.v0.utilidad.frente_a_sin_lazo.horas_sin_lazo : null, d = id => V[id].utilidad.decision, h = x => x === null ? '—' : fmt(x, 1) + ' h';
@@ -1029,7 +1219,7 @@ function pintarM7() {
     <tr><td>Apagarlo desde (empieza a contaminar)</td><td class="num">—</td>${ids.map(id => `<td class="num">${h(d(id).D_apagar)}</td>`).join('')}</tr>
     <tr><td>Encender desde, con parámetros ±20 % (percentiles 5 a 95)</td><td class="num">—</td>${ids.map(id => { const b = V[id].robustez.D_enc_lhs_h; return `<td class="num nowrap">${b ? `${fmt(b.p5, 1)} a ${fmt(b.p95, 1)} h` : '—'}</td>`; }).join('')}</tr>
     <tr><td>Horas transcritas para llegar al ${M.meta_wer_supuesto} % de WER</td><td class="num">${h(sl)}</td>${ids.map(id => `<td class="num">${d(id).horas_meta === null ? 'no llega en 120 h' : h(d(id).horas_meta)}</td>`).join('')}</tr>
-    ${Object.entries(M.sensibilidad_meta).map(([W, s]) => `<tr><td>Ahorro frente a no usar el lazo si la meta es ${W} %</td><td class="num">${h(s.sin_lazo)} sin lazo</td>${ids.map(id => { if (!REGISTRO[id].lazo || s[id] === null || s.sin_lazo === null) return '<td class="num">—</td>'; const a = s.sin_lazo - s[id]; return `<td class="num">${a >= 0 ? fmt(a, 1) + ' h menos' : fmt(-a, 1) + ' h más'}</td>`; }).join('')}</tr>`).join('')}`;
+    ${Object.entries(M.sensibilidad_meta).map(([W, s]) => `<tr><td>Ahorro frente a no usar el lazo si la meta es ${W} %</td><td class="num">${h(s.sin_lazo)} sin lazo</td>${ids.map(id => { if (!REGISTRO[id].lazo || s[id] === null || s.sin_lazo === null) return '<td class="num">—</td>'; const a = s.sin_lazo - s[id]; return `<td class="num">${a >= 0 ? fmt(a, 1) + ' h menos' : 'cuesta ' + fmt(-a, 1) + ' h más'}</td>`; }).join('')}</tr>`).join('')}`;
   const u0 = V.v0.utilidad, u1 = V.v1.utilidad;
   $('m7Utilidad').textContent = `La decisión cambia entre versiones. v0 recomienda encender desde ${h(u0.decision.D_encender)} y v1 desde ${h(u1.decision.D_encender)}: decidir con la versión equivocada cuesta ${h(u1.frente_a_otra_version.arrepentimiento_h)} transcritas. Frente a no usar el lazo, llegar al ${M.meta_wer_supuesto} % toma ${h(u0.frente_a_sin_lazo.arrepentimiento_h)} menos con v0 y ${h(u1.frente_a_sin_lazo.arrepentimiento_h)} menos con v1 (${h(sl)} sin lazo). El ahorro depende de la meta: si la meta cae después del apagado, como el 30 %, el lazo encendido cuesta horas de más. ${u1.frente_a_literatura ? u1.frente_a_literatura.nota + '.' : ''} La meta del ${M.meta_wer_supuesto} % es un supuesto que se acuerda con la comunidad. Confianza de quien decide: ${u1.confianza === null ? 'por calcular (falta la entrevista P‑DB‑12)' : fmt(u1.confianza, 1) + ' de 5 en una entrevista simulada con IA; no entra al radar hasta que responda la persona real'}.`;
   // Robustez
@@ -1038,14 +1228,16 @@ function pintarM7() {
   $('m7Robustez').textContent = `Conclusión que se pone a prueba: ${rb.conclusion.toLowerCase()}, con una baja de al menos ${M.umbrales.ayuda_pp} pp (más que el error de medir el WER). En v1 se sostiene en ${f['numérico'].ok} de ${f['numérico'].total} casos de artefactos numéricos (el umbral se mueve ${fmt(100 * rb.desviacion_numerica_rel, 2)} %), en ${f['ida y vuelta'].ok} de ${f['ida y vuelta'].total} barrido de ida y vuelta y en ${f['parámetros ±20 %'].ok} de ${f['parámetros ±20 %'].total} combinaciones de parámetros ±20 %: R = ${fmt(rb.R, 2)} (v0: ${fmt(rb0.R, 2)}). El cálculo es robusto; lo frágil es la calibración. Los casos que fallan son aquellos en que el lazo casi no ayuda, y se concentran en ${causas.join(', ')}. Cuando sí despega, el umbral queda entre ${h(rb.D_enc_lhs_h.p5)} y ${h(rb.D_enc_lhs_h.p95)} (percentiles 5 y 95), y la histéresis aparece en el ${fmt(100 * rb.histeresis_lhs, 0)} % de los casos. Por eso el siguiente hito es calibrar α, c y κ con datos del ikun.`;
   const peor = PEOR(['v0', 'v1'].flatMap(id => Object.values(V[id].semaforos)));
   const sR = V.v1.semaforos.robustez, sU = V.v1.semaforos.utilidad;
-  $('estM7').textContent = `error y tiempo en verde · robustez en ${TXT_S[sR]} · utilidad en ${TXT_S[sU]}`; $('estM7').className = 'estado ' + (peor === 'verde' ? 'verde' : 'ambar');
-  semaforo('M7', peor, `error y tiempo ${TXT_S[PEOR([V.v0.semaforos.error, V.v0.semaforos.tiempo])]}, robustez R = ${fmt(rb.R, 2)}`);
+  // La pestaña dice si se cumple el mínimo P3.4 (las cuatro métricas con definición, umbral y semáforo); el valor de cada métrica va en su celda
+  const cuatro = ['v0', 'v1'].every(id => ['error', 'tiempo', 'robustez', 'utilidad'].every(k => V[id].semaforos[k]));
+  $('estM7').textContent = `P3.4 ${cuatro ? 'cumple' : 'incompleto'} · robustez R = ${fmt(rb.R, 2)} en ${TXT_S[sR]} · utilidad ${V.v1.utilidad.confianza_simulada ? 'simulada' : 'en ' + TXT_S[sU]}`; $('estM7').className = 'estado ' + (cuatro ? 'verde' : 'ambar');
+  semaforo('M7', cuatro ? 'verde' : 'ambar', `las cuatro métricas con definición, umbral y semáforo; robustez R = ${fmt(rb.R, 2)} en ${TXT_S[sR]} (peor semáforo: ${TXT_S[peor]})`);
 }
 /* ===================== M8 · Roadmap TRL (leído de data/trl.json) ===================== */
 function pintarM8() {
   const R = DATOS.trl;
   if (!R) { $('m8Cuerpo').innerHTML = '<p>Por declarar: falta data/trl.json.</p>'; $('estM8').textContent = 'por declarar'; semaforo('M8', 'ambar', 'sin trl.json'); return; }
-  const err = T.M8.validarTRL(R), CORTO = ['principios', 'concepto', 'prueba', 'laboratorio', 'entorno', 'sombra'];
+  const err = T.M8.validarTRL(R), CORTO = ['principios', 'concepto', 'prueba', 'laboratorio', 'entorno real', 'sombra digital'];
   const enl = e => `<a href="../${e.enlace}" target="_blank" rel="noopener">${e.texto}</a>`;
   const esc = T.M8.ESCALA.map(([n, nombre, ev], k) => { const niv = R.niveles.find(x => x.trl === n) || {}, meta = R.hitos.some(h => h.trl === n);
     const cls = n <= R.actual ? 'hecho' : niv.estado === 'parcial' ? 'parcial' : meta ? 'meta' : '';
@@ -1074,10 +1266,11 @@ function pintarM9() {
   const C = (DATOS.identidad || {}).credito; if (!C) return;
   const rel = DATOS.identidad.release_tablero, enl = ([txt, ruta]) => `<a href="../${ruta}" target="_blank" rel="noopener">${txt}</a>`;
   $('tM9').innerHTML = [['Cómo citar', C.cita.replace('versión de la release del tablero', `versión ${rel}`)], ['Licencia', C.licencia], ['DOI', C.doi ? `<a href="https://doi.org/${C.doi}">${C.doi}</a>` : C.doi_plan],
-    ['Repositorio', C.repositorio], ['Soberanía de datos', C.soberania], ['Uso de IA', C.uso_ia], ['Portafolio P4', `<ul class="evid" style="margin:0;padding-left:18px">${C.p4.map(p => `<li>${enl(p)}</li>`).join('')}</ul>`]]
+    ['Repositorio', C.repositorio], ['Soberanía de datos', C.soberania], ['Uso de IA', C.uso_ia], ['Cierre del P3', `<ul class="evid" style="margin:0;padding-left:18px"><li>${enl(['Guion de la demo cruzada', 'p3_dashboard/demo_cruzada.md'])}</li><li>${enl(['Tres cambios priorizados y Shark Capital', 'CHANGELOG.md'])}</li></ul>`], ['Portafolio P4', `<ul class="evid" style="margin:0;padding-left:18px">${C.p4.map(p => `<li>${enl(p)}</li>`).join('')}</ul>`]]
     .map(([k, v]) => `<tr><th class="nowrap">${k}</th><td>${v}</td></tr>`).join('');
   $('estM9').textContent = C.doi ? 'con DOI' : 'DOI pendiente'; $('estM9').className = 'estado ' + (C.doi ? 'verde' : 'ambar');
 }
+function marcarTablas() { document.querySelectorAll('table').forEach(tb => { const f = tb.querySelector('tr'); if (f) f.querySelectorAll('th').forEach(th => th.setAttribute('scope', 'col')); }); }
 function pintarSemaforosBase() {
   const ok5 = T.M5.opciones().length >= 2 && T.M5.comparar(T.M5.opciones()[0], T.M5.opciones()[0], NOMINAL).max_abs < 1e-12;
   semaforo('M5', ok5 ? 'verde' : 'ambar', `${T.M5.opciones().length} versiones en el registro`);
@@ -1087,8 +1280,8 @@ cargarDatos().then(D => {
   DATOS = D;
   T.M1.pintarM1(document, DATOS.identidad, DATOS.trl);
   pintarSigla('es');
-  pintarSemaforosBase(); pintarM6(); pintarM7(); pintarM8(); pintarLaminasM4(); pintarM9();
-  aControles(); verificar(); dibujar();
+  pintarSemaforosBase(); pintarM6(); pintarM7(); pintarM8(); pintarLaminasM4(); pintarM9(); marcarTablas();
+  aControles(); dibujar(); verificar();
 });
 </script>
 </body>

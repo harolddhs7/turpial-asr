@@ -6,8 +6,8 @@ authors:
   - family-names: "Hernández Solórzano"
     given-names: "Harold D."
     affiliation: "Maestría en Ingeniería, Universidad del Magdalena"
-version: "1.0.0-rc"
-date-released: 2026-12-13
+version: "1.0.0-rc.2"
+date-released: 2026-12-15
 license: MIT
 keywords:
   - reconocimiento automático de voz

@@ -89,15 +89,19 @@
     return v;
   }
   // Barrido de ida y vuelta en D sin reiniciar el modelo (continuación), escala logarítmica
-  function barrido(id, q, Dmin, Dmax, n, ntr, nk, p, e0) {
+  // Por tramos: cede el control cada 25 valores de D y entrega la fracción hecha, para que la Lente
+  // pueda correr los barridos largos sin congelar la página y con barra de progreso
+  function* barridoPorTramos(id, q, Dmin, Dmax, n, ntr, nk, p, e0) {
     const mv = REGISTRY[id], pp = P(id, p), D = [], ida = [], vuelta = [];
     for (let j = 0; j < n; j++) D.push(Dmin * Math.pow(Dmax / Dmin, j / (n - 1)));
     let e = e0 === undefined ? mv.referencia(D[0], pp) : e0;
     const tramo = Dj => { const qq = Object.assign({}, q, { D: Dj }); for (let i = 0; i < ntr; i++) e = mv.f(e, qq, pp); const v = []; for (let i = 0; i < nk; i++) { e = mv.f(e, qq, pp); v.push(e); } return v; };
-    for (let j = 0; j < n; j++) ida.push(tramo(D[j]));
-    for (let j = n - 1; j >= 0; j--) vuelta[j] = tramo(D[j]);
+    for (let j = 0; j < n; j++) { ida.push(tramo(D[j])); if (j % 25 === 24) yield (j + 1) / (2 * n); }
+    for (let j = n - 1; j >= 0; j--) { vuelta[j] = tramo(D[j]); if (j % 25 === 0) yield (2 * n - j) / (2 * n); }
     return { D, ida, vuelta };
   }
+  const hastaElFinal = g => { let r = g.next(); while (!r.done) r = g.next(); return r.value; };
+  function barrido(id, q, Dmin, Dmax, n, ntr, nk, p, e0) { return hastaElFinal(barridoPorTramos(id, q, Dmin, Dmax, n, ntr, nk, p, e0)); }
   // D donde ocurre el mayor salto entre valores vecinos del barrido (media geométrica)
   function saltoMayor(D, ramas) {
     let k = 0, m = -1;
@@ -123,16 +127,20 @@
     const mv = REGISTRY[id], pp = P(id, p);
     if (!mv.dfde) return [];
     if (mv.controles.includes('s') && q.s <= 0) return [];
+    // Bisección geométrica: a las ~60 vueltas el intervalo ya no se puede partir en doble precisión, y ahí para
+    const qq = Object.assign({}, q);
     const Dfijo = e => {
-      const h = D => mv.f(e, Object.assign({}, q, { D }), pp) - e;
+      const h = D => { qq.D = D; return mv.f(e, qq, pp) - e; };
       let lo = 1e-6, hi = 1e7;
       if (h(lo) < 0 || h(hi) > 0) return NaN;
-      for (let k = 0; k < 200; k++) { const m = Math.sqrt(lo * hi); h(m) > 0 ? lo = m : hi = m; }
+      for (let k = 0; k < 200; k++) { const m = Math.sqrt(lo * hi); if (m <= lo || m >= hi) break; h(m) > 0 ? lo = m : hi = m; }
       return Math.sqrt(lo * hi);
     };
     const d1 = e => { const D = Dfijo(e); return { D, d: isFinite(D) ? mv.dfde(e, Object.assign({}, q, { D }), pp) - 1 : NaN }; };
+    // 1200 muestras de e bastan para hallar los cambios de signo: cada fold se refina después con 60 bisecciones
+    // (con 6000 muestras da lo mismo hasta la precisión de máquina en 1200 casos del hipercubo de robustez)
     const pts = [];
-    for (let i = 0; i <= 6000; i++) { const e = pp.c + 0.01 + (99 - pp.c) * i / 6000, r = d1(e); if (isFinite(r.d)) pts.push(Object.assign({ e }, r)); }
+    for (let i = 0; i <= 1200; i++) { const e = pp.c + 0.01 + (99 - pp.c) * i / 1200, r = d1(e); if (isFinite(r.d)) pts.push(Object.assign({ e }, r)); }
     const f = [];
     for (let i = 0; i < pts.length - 1; i++) {
       if (pts[i].d * pts[i + 1].d >= 0) continue;
@@ -146,7 +154,7 @@
 
   Object.assign(T, {
     PARAMS, CONTROLES, valores, controles, H, compuerta, ronda, dRonda, calibrarKappa,
-    register, opciones, defaults, atractor, serie, barrido, saltoMayor, clasificar, foldsAnaliticos
+    register, opciones, defaults, atractor, serie, barrido, barridoPorTramos, hastaElFinal, saltoMayor, clasificar, foldsAnaliticos
   });
   if (typeof module !== 'undefined' && module.exports) module.exports = T;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

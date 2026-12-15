@@ -4,6 +4,30 @@ Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **release
 
 ## Releases del Dashboard
 
+### [1.0.0‑rc.2] · 15‑dic‑2026 · pruebas con agentes de uso, accesibilidad, rendimiento y aspecto
+
+Segunda candidata de la release 1.0.0. Corrige lo que encontraron dos rondas de agentes de IA que probaron la Lente sin leer el código primero. No cambia ninguna ecuación ni ningún resultado: los folds, la verificación ×2, las decisiones y las cuatro métricas salen idénticos.
+
+#### Corregido
+- El cartel «Qué hacer ahora» y la lectura para quien decide se contradecían con 11,5 h y con un filtro de 33 %. Ahora la lectura describe lo que pasa con la versión elegida y el criterio de 2 puntos, y solo el cartel recomienda.
+- El cartel de apagar ya no aconseja un filtro más exigente, porque con 30 h el lazo sube el error 0,9 puntos con cualquier filtro entre 30 y 50 % en v0 y en v1. Cuando un filtro no despega, el cartel dice desde cuántas horas despega con el de 37 %.
+- La pestaña M7 salía en rojo aunque el mínimo P3.4 se cumple. Ahora dice «P3.4 cumple» y deja el rojo de la robustez en su celda. La utilidad se muestra como confianza de 1 a 5, con las horas de ahorro como nota.
+- Cada versión tiene su color en todo el tablero (v0 gris, v1 azul) y M5 dice por qué se usa v1, con la razón de este archivo.
+- Con la versión de la literatura ya no se dibujan la compuerta, el arranque con un modelo mejor ni los folds en las leyendas.
+- Detalles: «−0,0», «2,5 h más» que en realidad cuesta horas, la leyenda de M6, el fold de la leyenda de M4 y la etiqueta cortada del radar.
+
+#### Cambiado
+- El propósito ya no repite el subtítulo y su criterio de éxito pasa al siguiente hito: predecir la curva publicada por rondas.
+- Los escenarios dicen que usan el filtro de 37 % y el botón de reinicio se llama «Volver al punto inicial».
+- Accesibilidad: contraste AA en los textos, foco visible, deslizadores con su valor en palabras, semáforos con símbolo además del color, tablas con encabezados y anuncios para lector de pantalla.
+- En el celular las gráficas se dibujan en píxeles de pantalla, el cartel sale en el primer pantallazo y la tabla de M7 pasa a tarjetas. En escritorio el radar va debajo de la tabla.
+
+#### Rendimiento
+- La verificación ×2 corre por tandas después de pintar la página, con barra de progreso, como pide la guía para los barridos largos.
+- Los folds se buscan con 1200 muestras en vez de 6000 y el despegue corta las rondas cuando el error ya no cambia. Los resultados son idénticos en 1335 casos.
+- Los barridos, los folds y las decisiones se guardan en caché por los controles de cada versión. Al mover D solo se mueven la línea de las horas y el ave.
+- La carga pasó de 2,25 s a 0,7 s, mover D de 137 ms a 22 ms y cambiar de versión con la CPU 4 veces más lenta de 1,1 s a 0,67 s o menos. Las pruebas pasaron de 29 s a 12 s.
+
 ### [1.0.0‑rc] · 13‑dic‑2026 · I6 · integrar y defender
 
 #### Resultado del cierre

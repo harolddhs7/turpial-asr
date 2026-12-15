@@ -5,7 +5,7 @@
 
 Paquete Técnico‑científico M&S v1 · E13 · Harold Hernández · Maestría en Ingeniería, Universidad del Magdalena · un paquete M&S 2026‑II · PROTOPIA
 
-Para la comunidad ikun que decide cuántas horas transcribir, TURPIAL muestra cuándo el autoentrenamiento ayuda o contamina. A diferencia de la ley de potencia, modela la compuerta. Lo sabremos cuando el umbral se verifique dos veces.
+TURPIAL muestra desde cuántas horas transcritas el autoentrenamiento baja el error y desde cuántas lo sube. A diferencia de la ley de potencia, modela la compuerta. Lo sabremos cuando prediga la curva publicada por rondas.
 
 ## Pregunta Faro
 

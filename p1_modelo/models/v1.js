@@ -10,7 +10,7 @@
   T.sV1 = sV1;
   T.register({
     id: 'v1', semver: '1.0.0', tipo: 'propia', fecha: '2026-12-13',
-    nombre: 'TURPIAL-Core, compuerta con ruido de validación',
+    nombre: 'TURPIAL-Core, compuerta con ruido de validación', corto: 'filtro con ruido de validación',
     params: T.PARAMS,
     controles: ['D', 'theta', 'N'],
     ecuaciones: 'Igual a v0, con el ancho de la compuerta ligado al WER medido:\ns(e) = √(e·(100 − e)/N),  N = palabras del conjunto de validación',

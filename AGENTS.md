@@ -61,4 +61,4 @@ Reglas de la capa P3:
 
 ## Dos numeraciones
 
-La versión del modelo (v0 = 0.1.0, v1 = 1.0.0, externas lit‑AutorAño) es distinta de la release del Dashboard (v0.1.0 … v1.0.0‑rc, una por incremento del taller P3). Las releases se etiquetan en git y se describen en `CHANGELOG.md`.
+La versión del modelo (v0 = 0.1.0, v1 = 1.0.0, externas lit‑AutorAño) es distinta de la release del Dashboard (v0.1.0 … v1.0.0‑rc.2, una por incremento del taller P3). Las releases se etiquetan en git y se describen en `CHANGELOG.md`.

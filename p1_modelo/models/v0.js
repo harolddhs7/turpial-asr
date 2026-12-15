@@ -5,7 +5,7 @@
   const T = raiz.TURPIAL;
   T.register({
     id: 'v0', semver: '0.1.0', tipo: 'propia', fecha: '2026-12-07',
-    nombre: 'Modelo Semilla, compuerta de ancho fijo',
+    nombre: 'Modelo Semilla, compuerta de ancho fijo', corto: 'Modelo Semilla',
     params: T.PARAMS,
     controles: ['D', 'theta', 's'],
     ecuaciones: 'e(n+1) = c + κ·ρ(e)·e(n) + a·De(e)^(−α)\nDe = D + φU·g(e),  ρ = φU·g(e)/De\ng(e) = 1/(1 + exp((e − θ)/s)),  s = 0 ⇒ g = 1 si e < θ',
