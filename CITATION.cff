@@ -6,9 +6,11 @@ authors:
   - family-names: "Hernández Solórzano"
     given-names: "Harold D."
     affiliation: "Maestría en Ingeniería, Universidad del Magdalena"
-version: "1.0.0-rc.2"
-date-released: 2026-12-15
+version: "1.0.0-rc.3"
+date-released: 2026-12-17
 license: MIT
+repository-code: "https://github.com/harolddhs7/turpial-asr"
+url: "https://harolddhs7.github.io/turpial-asr/"
 keywords:
   - reconocimiento automático de voz
   - lenguas de pocos recursos

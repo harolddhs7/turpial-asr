@@ -103,7 +103,7 @@
     "licencia": "Código MIT. Textos, figuras y láminas CC BY 4.0. Tipografías SIL OFL 1.1",
     "doi": null,
     "doi_plan": "Pendiente. Release v1.0.0 en Zenodo desde el repositorio público turpial-asr antes del 22-dic-2026 (p4_ciencia_abierta/plan_doi.md)",
-    "repositorio": "Repositorio git local con una etiqueta por release (v0.1.0 a v1.0.0-rc.2); se publicará como turpial-asr en GitHub",
+    "repositorio": "Público en https://github.com/harolddhs7/turpial-asr, con una etiqueta por release (v0.1.0 a v1.0.0-rc.3). La Lente en línea: https://harolddhs7.github.io/turpial-asr/",
     "soberania": "Solo datos publicados de otras lenguas y escenarios declarados. Ningún audio, transcripción ni dato personal de la comunidad ikun. Datos futuros solo con consentimiento libre, previo e informado y bajo los principios CARE",
     "uso_ia": "Para el P3 usé Claude (Claude Code, de Anthropic) como codirector técnico y Stitch (Google) para la ilustración del ave. Yo decidí el caso, el Modelo Semilla, el nombre TURPIAL y el pedido de 60 HMP. La IA propuso la versión v1, el modelo lit‑Gu2023, el criterio de despegue de 2 pp y los textos de P4, y yo los revisé y acepté. Delegué el código, las pruebas, los scripts de métricas y la digitalización de la figura de Gu et al. Lo delegado se verificó con las pruebas de npm test, con la reproducción de la figura publicada (error de 0,058 %), con cada DOI en Crossref y con los folds del Atlas en MATLAB. La entrevista de utilidad, la auditoría TRL, el Shark Capital y cuatro pruebas del tablero (uso, accesibilidad, rendimiento y aspecto) se hicieron con agentes de IA, y la entrevista se repetirá con personas reales.",
     "p4": [
