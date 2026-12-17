@@ -11,6 +11,14 @@ date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/harolddhs7/turpial-asr"
 url: "https://harolddhs7.github.io/turpial-asr/"
+doi: "10.5281/zenodo.25343769"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25343769"
+    description: "DOI de concepto: todas las versiones"
+  - type: doi
+    value: "10.5281/zenodo.25343770"
+    description: "DOI de la versión 1.0.0-rc.3"
 keywords:
   - reconocimiento automático de voz
   - lenguas de pocos recursos
