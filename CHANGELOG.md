@@ -4,6 +4,23 @@ Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **release
 
 ## Releases del Dashboard
 
+### [1.0.0‑rc.3] · 17‑dic‑2026 · rediseño de la experiencia y Experimentos (M10)
+
+Tercera candidata de la release 1.0.0. La misma identidad TURPIAL (Liquid Glass) con una experiencia nueva, pedida por Harold para que el tablero se use mejor. No cambia ninguna ecuación ni ningún resultado de v0, v1 ni lit‑Gu2023: las 40 pruebas anteriores siguen en verde y se suman 7.
+
+#### Agregado
+- **M10 · Experimentos** (`p3_dashboard/modules/m10_experimentos.js`). Se cargan tablas de horas y error (coma, punto y coma o tabulador; coma decimal; una columna opcional con el nombre de cada experimento). A cada experimento se le ajusta WER = c + a·D^(−α) por mínimos cuadrados, con intervalo por bootstrap de residuos; se compara α entre estrategias y se calcula cuándo encender y apagar el lazo con esos datos. «Usar en el simulador» registra en memoria una versión de v1 con esos a, α y c (y κ recalibrado con la misma reducción del gronings), sin cambiar ecuaciones: aparece sola en el selector y en M5, y se verifica ×2. Viene cargado el experimento de prueba, el náhuatl de Shi et al. (2021) con que se calibró TURPIAL, y su ajuste da los a, α y c del registro. Los datos no salen del navegador.
+- Atlas integrado: las seis láminas con su tipo, valor crítico, verificación, lectura y script, y un visor para verlas en grande.
+- Reporte de decisión listo para PDF (A4) y resultados en CSV, armados con el estado actual del tablero.
+- Manual de uso dentro del tablero; la tabla de controles se lee de los controles mismos.
+- Inicio con la pregunta, para quién, qué decide, cómo empezar y cuatro cifras calculadas (despegue, apagado, ahorro y robustez).
+- `tests/test_m10.test.js`: el ajuste reproduce los de MATLAB en náhuatl, mixteco y gronings; el náhuatl devuelve los parámetros del registro; la versión calibrada decide igual que v1; lectura de tablas en varios formatos; piso fijo; bootstrap reproducible.
+
+#### Cambiado
+- Navegación: riel de vidrio con las secciones agrupadas (Decidir, Explorar, Comprobar, Compartir), una vista por sección con enlace propio (`#simulador`, `#experimentos`, `#m7`…), barra de decisión que acompaña en todas las secciones y barra inferior de vidrio en el celular. Las cuatro pestañas de M5 a M8 pasan a ser secciones. Reglas de UI UX Pro Max: navegación adaptable, ícono y texto en cada destino, destino actual resaltado, foco al cambiar de sección.
+- La verificación ×2 corre solo lo que falta y verifica la versión calibrada que se elige. Una versión sin dos folds entre 5 y 25 h se declara sin umbral que verificar, no como falla.
+- `identidad.json` suma la pregunta del Inicio y la release pasa a 1.0.0‑rc.3.
+
 ### [1.0.0‑rc.2] · 15‑dic‑2026 · pruebas con agentes de uso, accesibilidad, rendimiento y aspecto
 
 Segunda candidata de la release 1.0.0. Corrige lo que encontraron dos rondas de agentes de IA que probaron la Lente sin leer el código primero. No cambia ninguna ecuación ni ningún resultado: los folds, la verificación ×2, las decisiones y las cuatro métricas salen idénticos.

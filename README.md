@@ -28,6 +28,9 @@ TURPIAL muestra desde cuántas horas transcritas el autoentrenamiento baja el er
 - **Recalcular las métricas:** `node scripts/calcular_metricas.js` (escribe `p3_dashboard/data/metricas.json`).
 - **Después de editar `identidad.json` o `trl.json`:** `node scripts/construir_datos.js`.
 - **Atlas en MATLAB:** `p2_atlas/matlab/MS26_E13_correr_todo.m`.
+- **Secciones de la Lente:** Inicio, Simulador, Experimentos, Atlas, Versiones, Literatura, Métricas, Verificación ×2, Roadmap TRL, Reporte, Ciencia abierta y Manual de uso. Cada una tiene su enlace (`lente_turpial.html#experimentos`).
+- **Cargar experimentos:** en Experimentos, una tabla con horas transcritas y error en % (CSV, punto y coma o tabulador). TURPIAL ajusta c + a·D^(−α), compara α y calcula la decisión con esos datos; los datos no salen del navegador.
+- **Reporte:** en Reporte, «Descargar PDF» (A4) o «Descargar resultados (CSV)».
 
 ## Mapa ecuación → función
 

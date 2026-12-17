@@ -46,6 +46,7 @@ Reglas de la capa P3:
 
 - **Toda versión del modelo vive en el registro.** El selector se llena con `TURPIAL.opciones()`; agregar v2 o un modelo de la literatura es un archivo y una línea `<script>`, sin tocar M5.
 - **Ningún número del P3 se escribe a mano en la interfaz.** Cada número sale del registro, de un archivo de `data/` escrito por un script, de una prueba o de una cita. Lo que no se pudo calcular se muestra «por calcular» en ámbar.
+- **M10 · Experimentos** (`modules/m10_experimentos.js`, prueba `tests/test_m10.test.js`) no es un mínimo del P3: carga datos de quien usa la Lente y registra en memoria versiones calibradas (`calibrada: true`, id `exp-<clave>`) que usan la f de v1 con otros a, α y c. Nunca se escriben en `p1_modelo/models/` ni salen del navegador.
 - `data/metricas.json` solo lo escribe `scripts/calcular_metricas.js`. `data/identidad.json` y `data/trl.json` se editan a mano y se empaquetan con `scripts/construir_datos.js`.
 
 ## Pruebas que nunca deben fallar
@@ -58,6 +59,7 @@ Reglas de la capa P3:
 - `test_m6` · la versión externa reproduce el valor publicado dentro de su tolerancia y la cita es la misma en M6, `referencia.bib` y `CITATION.cff`.
 - `test_m7` · `metricas.json` tiene las cuatro métricas para al menos dos versiones y sus valores coinciden con un nuevo cálculo.
 - `test_m8` · cada nivel TRL declarado enlaza a un archivo que existe y hay dos hitos con criterio, fecha, riesgo y recurso.
+- `test_m10` · el ajuste reproduce los de MATLAB (náhuatl, mixteco y gronings), el náhuatl devuelve los a, α y c del registro y la versión calibrada decide igual que v1.
 
 ## Dos numeraciones
 
