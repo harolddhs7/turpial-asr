@@ -272,7 +272,7 @@ input[type=range]::-webkit-slider-runnable-track{box-shadow:inset 0 0 0 1px var(
 .sin-lazo .solo-lazo{display:none}
 .panel table,#m9 table,.modulos table{position:relative}
 .trl{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
-body.recalc::after{content:'Recalculando…';position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;padding:8px 16px;border-radius:99px;background:var(--marca-primario);color:var(--neutro-claro);font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+body.recalc::after{content:'Recalculando…';position:fixed;left:50%;bottom:calc(var(--dock-alto) + 34px);transform:translateX(-50%);z-index:20;padding:8px 16px;border-radius:99px;background:var(--marca-primario);color:var(--neutro-claro);font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 #insVerif{font-variant-numeric:tabular-nums;min-width:12.5em;justify-content:center}
 @media (max-width:1100px){.modulos{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.pestanas{border-radius:24px}.m7-cols>div+div{grid-template-columns:minmax(0,1fr)}.m7-cols>div+div>svg{grid-row:auto}}
@@ -296,34 +296,59 @@ body.recalc::after{content:'Recalculando…';position:fixed;left:50%;bottom:18px
   #tMetricas td.umb{font-family:var(--fuente-ui)}
   #tMetricas td[data-v]::before{content:attr(data-v);display:block;font-size:12px;font-weight:700;color:var(--texto-tenue)}
 }
-/* ===================== Release 1.0.0-rc.3 · rediseño de la experiencia (17-dic-2026) =====================
+/* ===================== Release 1.0.0-rc.4 · dock y techo de vidrio (17-dic-2026) =====================
    La misma identidad TURPIAL (Liquid Glass, amarillo turpial, negro ala, Plus Jakarta Sans y DM Mono).
-   Riel de vidrio flotante con las secciones, barra de decisión que acompaña en todas las vistas, barra inferior
-   de vidrio en el celular, Experimentos (M10), Atlas, Reporte y Manual. Reglas de UI UX Pro Max: navegación
+   Dock de vidrio abajo con las doce secciones, como el muelle de la Mac; techo arriba con la marca, la decisión viva
+   como isla y el estado del paquete; barra inferior de vidrio en el celular, Experimentos (M10), Atlas, Reporte y Manual. Reglas de UI UX Pro Max: navegación
    adaptable, ícono y texto en cada destino, destino actual resaltado, enlace propio por sección y foco al cambiar. */
-:root{--riel:256px;--hueco:16px}
+:root{--hueco:16px;--dock-alto:76px}
 .app{position:relative;z-index:1}
-.riel{position:fixed;z-index:30;top:var(--hueco);bottom:var(--hueco);left:var(--hueco);width:var(--riel);display:flex;flex-direction:column;gap:6px;padding:14px 10px 12px;border-radius:30px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.marca{display:flex;align-items:center;gap:10px;padding:4px 8px 12px;margin-bottom:2px;border-bottom:1px solid var(--borde)}
-.marca > svg{width:46px;height:46px;flex:none;color:var(--marca-primario)}
-.marca-txt{display:flex;flex-direction:column;min-width:0;flex:1}
-.marca .nombre{font-size:17px;font-weight:780;letter-spacing:-.02em;line-height:1.1}
-.marca .sub{font-size:11.5px;color:var(--texto-tenue);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.navegacion{display:flex;flex-direction:column;gap:1px}
-.grupo{margin:10px 12px 3px;font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-tenue)}
-.ir{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;padding:0 10px 0 12px;border-radius:14px;color:var(--marca-primario);text-decoration:none;font-size:14.5px;font-weight:600;transition:background var(--transicion),box-shadow var(--transicion),transform var(--transicion)}
-.ir svg{width:19px;height:19px;flex:none;opacity:.8}
-.ir:hover{background:color-mix(in srgb,var(--neutro-superficie) 62%,transparent)}
-.ir:active{transform:scale(.98)}
+/* Techo: tres cápsulas de vidrio que flotan arriba. La marca a la izquierda, la decisión viva como isla al centro
+   y el estado del paquete a la derecha. El contenido pasa por debajo y se ve a través del vidrio */
+.techo{position:sticky;top:12px;z-index:25;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 18px;pointer-events:none}
+.techo > *{pointer-events:auto}
+.marca{grid-column:1;display:flex;align-items:center;min-height:60px;padding:6px 18px 6px 7px;border-radius:24px}
+.marca-ir{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:18px}
+.marca svg{width:46px;height:46px;flex:none;color:var(--marca-primario)}
+.marca-txt{display:flex;flex-direction:column;min-width:0}
+.marca .nombre{font-size:17px;font-weight:780;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.marca .sub{font-size:11.5px;color:var(--texto-tenue);font-weight:600;margin-top:2px;white-space:nowrap}
+.capsula-estado{grid-column:3;display:flex;align-items:center;gap:6px;min-height:60px;padding:6px 8px;border-radius:24px}
+.capsula-estado .insignia{font-size:12.5px;padding:6px 11px}
+#insTablero{display:none} /* la release ya va bajo el nombre */
+#insVerif{min-width:0}
+@media (max-width:1359px){#insVersion{display:none}}
+/* Dock: las doce secciones en un muelle de vidrio que flota abajo, como el de la Mac. Cada grupo muestra su nombre
+   al pasar el mouse o el teclado; el ícono crece con efecto de lupa y la sección actual queda en amarillo */
+.dock{position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:flex-end;gap:2px;padding:7px 8px;border-radius:30px;max-width:calc(100vw - 24px)}
+.dock-cab{display:none}
+.dock-grupo{position:relative;display:flex;align-items:flex-end;gap:2px}
+.dock-grupo .grupo{position:absolute;left:50%;bottom:calc(100% + 24px);transform:translate(-50%,4px);padding:5px 12px;border-radius:99px;background:var(--marca-primario);color:var(--neutro-claro);font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 160ms ease-out,transform 160ms ease-out}
+.dock-grupo:hover .grupo,.dock-grupo:focus-within .grupo{opacity:1;transform:translate(-50%,0)}
+.dock-sep{width:1px;align-self:stretch;margin:10px 5px;background:var(--borde);flex:none}
+.ir{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:62px;height:60px;padding:0 9px;border-radius:20px;color:var(--marca-primario);text-decoration:none;font-size:11.5px;font-weight:650;transition:background var(--transicion),box-shadow var(--transicion)}
+.ir .ic{position:relative;display:grid;place-items:center;width:26px;height:26px;transform-origin:50% 100%;transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}
+.ir svg{width:23px;height:23px;opacity:.85}
+.ir .et{white-space:nowrap}
+.ir:hover{background:color-mix(in srgb,var(--neutro-superficie) 70%,transparent)}
 .ir[aria-current="page"]{background:var(--marca-acento);color:#1B1917;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(122,86,0,.18),0 8px 20px rgba(245,183,24,.34)}
 .ir[aria-current="page"] svg{opacity:1}
-.ir .semaforo{margin-left:auto}
-.etq-nuevo{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--marca-primario);color:var(--neutro-claro)}
-.ir[aria-current="page"] .etq-nuevo{background:#1B1917;color:#F5B718}
-.riel-pie{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:12px 6px 2px;border-top:1px solid var(--borde)}
-.riel-pie .insignias{margin:0;justify-content:flex-start;gap:6px}
-.riel-pie .insignia{font-size:12px;padding:5px 10px}
-.riel-pie #insTablero{display:none} /* la release ya va bajo el nombre */
+.ir .semaforo{position:absolute;top:-5px;right:-10px;width:15px;height:15px;font-size:9.5px}
+.ir:active .ic{transform:scale(.92)}
+@media (min-width:1100px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  .ir:hover .ic{transform:translateY(-6px) scale(1.28)}
+  .ir:hover + .ir .ic,.ir:has(+ .ir:hover) .ic{transform:translateY(-3px) scale(1.12)}
+}
+.dock-fin{display:flex;align-items:center;gap:6px;align-self:center}
+.boton-reporte{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:66px;height:60px;padding:0 10px;border-radius:20px;background:var(--marca-primario);color:var(--neutro-claro);font-weight:700;font-size:11.5px;text-decoration:none;transition:transform var(--transicion)}
+.boton-reporte svg{width:22px;height:22px}
+.boton-reporte:active{transform:scale(.96)}
+@media (min-width:1100px) and (max-width:1359px){
+  .ir{min-width:54px;padding:0 6px;font-size:11px}
+  .dock-sep{margin:10px 3px}
+  .boton-reporte{min-width:0;padding:0 8px;font-size:11px}
+  .dock .boton-tema{width:40px;height:40px}
+}
 /* Simulador: las tres cifras apiladas junto a la lectura, con el número a la derecha */
 #simulador .heroe{margin-top:0}
 #simulador #lectura{font-size:17.5px}
@@ -332,17 +357,10 @@ body.recalc::after{content:'Recalculando…';position:fixed;left:50%;bottom:18px
 #simulador .kpi-et{grid-area:et;min-height:0;font-size:13.5px}
 #simulador .kpi-num{grid-area:num;font-size:38px;text-align:right}
 #simulador .kpi-nota{grid-area:nota}
-@media (max-height:860px) and (min-width:1100px){ .ir{min-height:35px;font-size:14px} .grupo{margin:7px 12px 2px} .marca{padding-bottom:9px} .riel{gap:4px;padding-top:12px} .riel-pie{gap:8px;padding-top:10px} }
-@media (max-height:720px) and (min-width:1100px){ .ir{min-height:32px} .grupo{margin:5px 12px 1px;font-size:10.5px} .riel-pie .insignias{display:none} }
-.riel-pie #insVerif{min-width:0}
-.riel-botones{display:flex;gap:8px;align-items:center}
-.boton-reporte{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;background:var(--marca-primario);color:var(--neutro-claro);font-weight:700;font-size:13.5px;text-decoration:none;transition:transform var(--transicion)}
-.boton-reporte svg{width:17px;height:17px}
-.boton-reporte:active{transform:scale(.97)}
 .solo-movil{display:none!important}
-.principal{position:relative;z-index:1;margin-left:calc(var(--riel) + 2 * var(--hueco));padding:var(--hueco) 28px 28px 10px;max-width:calc(var(--riel) + 1320px)}
+.principal{position:relative;z-index:1;margin:0 auto;padding:12px 24px calc(var(--dock-alto) + 48px + env(safe-area-inset-bottom));max-width:1440px}
 .principal:focus{outline:none}
-.vista{animation:entra 420ms cubic-bezier(.2,.8,.2,1) both}
+.vista{animation:entra 420ms cubic-bezier(.2,.8,.2,1) both;scroll-margin-top:240px} /* al abrir una sección por su enlace, empieza arriba y el techo no tapa el título */
 @media (prefers-reduced-motion: reduce){.vista{animation:none}}
 .vista [id]{scroll-margin-top:96px}
 .vista-cab{margin:4px 4px 18px}
@@ -353,7 +371,10 @@ body.recalc::after{content:'Recalculando…';position:fixed;left:50%;bottom:18px
 .pila{display:flex;flex-direction:column;gap:16px}
 
 /* Barra de decisión */
-.barra-decision{position:sticky;top:var(--hueco);z-index:20;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 8px 8px 18px;margin:0 0 18px;border-radius:22px}
+.barra-decision{grid-column:2;justify-self:center;width:100%;max-width:880px;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 8px 8px 22px;border-radius:999px;container-type:inline-size}
+@container (max-width:600px){.chips-estado{display:none}}
+@media (prefers-reduced-motion:no-preference){.punto-dec{animation:latido 2.6s ease-in-out infinite}}
+@keyframes latido{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--tono,var(--marca-secundario)) 6%,transparent)}}
 .punto-dec{width:12px;height:12px;flex:none;border-radius:50%;background:var(--tono,var(--marca-secundario));box-shadow:0 0 0 5px color-mix(in srgb,var(--tono,var(--marca-secundario)) 22%,transparent)}
 .barra-decision .que{display:flex;flex-direction:column;min-width:0;flex:1}
 .barra-decision .que span{font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--texto-tenue)}
@@ -490,7 +511,7 @@ dialog.visor p{margin:0;padding:12px 22px 18px}
 
 /* Manual */
 .manual-rejilla{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
-.manual-rejilla .indice{position:sticky;top:94px}
+.manual-rejilla .indice{position:sticky;top:92px}
 .indice ol{margin:0;padding-left:20px;font-size:14px;line-height:1.9}.indice a{color:var(--marca-primario);font-weight:600;text-decoration:none}.indice a:hover{text-decoration:underline}
 .manual-texto{display:flex;flex-direction:column;gap:14px}
 .manual-texto h2{font-size:18px}
@@ -500,21 +521,37 @@ dialog.visor p{margin:0;padding:12px 22px 18px}
 .tecla{font-family:var(--fuente-codigo);font-size:12.5px;padding:1px 7px;border-radius:6px;border:1px solid var(--borde-control);background:var(--neutro-superficie)}
 footer.pie{margin:26px 4px 6px}
 
-/* Celular y tableta: barra inferior de vidrio y menú lateral que se desliza */
+/* Celular y tableta: barra inferior de vidrio con cinco destinos; «Más» abre el dock como hoja desde abajo */
 .tabbar,.velo{display:none}
 @media (max-width:1099px){
-  .riel{width:min(300px,86vw);transform:translateX(calc(-100% - 2 * var(--hueco)));transition:transform 280ms cubic-bezier(.2,.8,.2,1);z-index:40;visibility:hidden}
-  body.menu-abierto .riel{transform:none;visibility:visible}
+  .dock{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateY(calc(100% + 40px));max-width:none;max-height:min(80vh,660px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;gap:4px;padding:10px 12px 14px;border-radius:30px;z-index:40;visibility:hidden;transition:transform 300ms cubic-bezier(.2,.8,.2,1),visibility 0s linear 300ms}
+  .dock-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 2px 8px}
+  .dock-cab b{font-size:17px;font-weight:780;letter-spacing:-.01em}
+  .dock-grupo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+  .dock-grupo .grupo,.dock-grupo:hover .grupo,.dock-grupo:focus-within .grupo{position:static;grid-column:1 / -1;transform:none;opacity:1;background:none;color:var(--texto-tenue);padding:10px 6px 0;font-size:11px}
+  .dock-sep{display:none}
+  .ir{height:auto;min-height:74px;min-width:0;padding:10px 4px;font-size:12.5px;background:color-mix(in srgb,var(--neutro-superficie) 55%,transparent)}
+  .ir .et{white-space:normal;text-align:center;line-height:1.2}
+  .dock-fin{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:10px;align-self:stretch}
+  .boton-reporte{flex-direction:row;gap:8px;height:48px;border-radius:99px;font-size:14px}
+  .boton-reporte svg{width:18px;height:18px}
+  body.menu-abierto .dock{transform:none;visibility:visible;transition:transform 300ms cubic-bezier(.2,.8,.2,1)}
   .solo-movil{display:inline-grid!important}
   .velo{display:block;position:fixed;inset:0;z-index:35;background:rgba(14,16,20,.38);opacity:0;pointer-events:none;transition:opacity 200ms}
   body.menu-abierto .velo{opacity:1;pointer-events:auto}
-  .principal{margin-left:0;max-width:none;padding:10px 12px calc(104px + env(safe-area-inset-bottom))}
+  .principal{padding:10px 12px calc(104px + env(safe-area-inset-bottom))}
   .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;position:fixed;z-index:34;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:28px}
   .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:0 2px;border:0;border-radius:22px;background:transparent;color:var(--marca-primario);font:inherit;font-size:11px;font-weight:650;text-decoration:none;cursor:pointer;transition:background var(--transicion)}
   .tab svg{width:22px;height:22px}
   .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .tab[aria-current="page"],.tab.activo{background:var(--marca-acento);color:#1B1917;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
-  .barra-decision{top:10px;padding-left:14px}
+  .techo{top:8px;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-bottom:14px}
+  .capsula-estado{display:none}
+  .marca{min-height:54px;padding:5px 14px 5px 6px;border-radius:20px}
+  .marca svg{width:40px;height:40px}
+  body:not([data-vista="inicio"]):not([data-vista="reporte"]) .marca{padding-right:6px}
+  body:not([data-vista="inicio"]):not([data-vista="reporte"]) .marca-txt{display:none}
+  .barra-decision{min-height:54px;padding:6px 6px 6px 16px;border-radius:22px}
   .chips-estado{display:none}
   .heroe-inicio{grid-template-columns:minmax(0,1fr);padding:24px 20px;border-radius:28px;gap:20px}
   .cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -524,6 +561,7 @@ footer.pie{margin:26px 4px 6px}
   .rep-dos{grid-template-columns:minmax(0,1fr)}
   .reporte{padding:24px 18px;border-radius:20px}
   body.recalc::after{bottom:calc(96px + env(safe-area-inset-bottom))}
+  .principal{max-width:none}
 }
 @media (max-width:560px){.cifras{grid-template-columns:minmax(0,1fr)}.boton-ajustar span{display:none}.barra-decision .que b{white-space:normal;font-size:14.5px}.cifra .n{font-size:34px}.exp-item{grid-template-columns:auto minmax(0,1fr)}.exp-acc{grid-column:1 / -1;flex-direction:row}}
 
@@ -532,7 +570,7 @@ footer.pie{margin:26px 4px 6px}
   @page{size:A4;margin:12mm}
   html,body{background:#fff!important}
   body *{animation:none!important}
-  .riel,.velo,.tabbar,.barra-decision,.salto,#cielo,.rep-acciones,footer.pie,.vista:not(#reporte),dialog{display:none!important}
+  .techo,.dock,.velo,.tabbar,.salto,#cielo,.rep-acciones,footer.pie,.vista:not(#reporte),dialog{display:none!important}
   .principal{margin:0!important;padding:0!important;max-width:none!important}
   #reporte{display:block!important}
   #reporte .vista-cab{display:none}
@@ -565,45 +603,39 @@ footer.pie{margin:26px 4px 6px}
 
 
 <div class="app">
-<!-- Riel de vidrio: identidad (M1) y secciones -->
-<aside class="riel vidrio" id="riel" aria-label="Lente TURPIAL">
-  <header class="marca" aria-label="Identidad del paquete">
-    <svg viewBox="0 0 1024 1024" role="img" aria-label="Logo TURPIAL, un turpial amarillo posado sobre la curva del error"><path d="M 64 150 C 104 540 290 756 540 776 L 964 776" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round" mask="url(#huecoCab)"/><use href="#ave" transform="scale(.5)"/></svg>
-    <div class="marca-txt"><b class="nombre" id="m1Dashboard"></b><span class="sub" id="marcaSub"></span></div>
-    <button class="boton-tema solo-movil" id="bCerrarMenu" type="button" aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </header>
-  <nav class="navegacion" aria-label="Secciones de la Lente">
-    <p class="grupo">Decidir</p>
-    <a class="ir" href="#inicio" data-ir="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5v10h13v-10"/><path d="M10 19.5v-5h4v5"/></svg><span>Inicio</span></a>
-    <a class="ir" href="#simulador" data-ir="simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>Simulador</span></a>
-    <a class="ir" href="#experimentos" data-ir="experimentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v5.4L5.3 18a2 2 0 0 0 1.7 3h10a2 2 0 0 0 1.7-3l-5.2-9.1V3.5"/><path d="M7.7 14.5h8.6"/></svg><span>Experimentos</span><span class="etq-nuevo">Nuevo</span></a>
-    <p class="grupo">Explorar</p>
-    <a class="ir" href="#atlas" data-ir="atlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg><span>Atlas</span></a>
-    <a class="ir" href="#m5" data-ir="m5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M6.5 9v3.5a3.5 3.5 0 0 0 3.5 3.5h5"/><path d="M17.5 15v-3.5A3.5 3.5 0 0 0 14 8H9"/></svg><span>Versiones</span><span class="semaforo" id="semM5" aria-hidden="true"></span><span class="sr-only" id="srM5"></span></a>
-    <a class="ir" href="#m6" data-ir="m6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19"/></svg><span>Literatura</span><span class="semaforo" id="semM6" aria-hidden="true"></span><span class="sr-only" id="srM6"></span></a>
-    <p class="grupo">Comprobar</p>
-    <a class="ir" href="#m7" data-ir="m7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="m12 13 3.6-3.6"/><circle cx="12" cy="13.2" r="1.3"/></svg><span>Métricas</span><span class="semaforo" id="semM7" aria-hidden="true"></span><span class="sr-only" id="srM7"></span></a>
-    <a class="ir" href="#verificacion" data-ir="verificacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12.5 4 4 7.5-8.5"/><path d="m11 16.5.6.6L21 7"/></svg><span>Verificación ×2</span></a>
-    <a class="ir" href="#m8" data-ir="m8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4.5v-5h4.5v-5h4.5V5H20"/></svg><span>Roadmap TRL</span><span class="semaforo" id="semM8" aria-hidden="true"></span><span class="sr-only" id="srM8"></span></a>
-    <p class="grupo">Compartir</p>
-    <a class="ir" href="#reporte" data-ir="reporte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10z"/><path d="M14 3.5v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg><span>Reporte</span></a>
-    <a class="ir" href="#m9" data-ir="m9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z"/></svg><span>Ciencia abierta</span></a>
-    <a class="ir" href="#manual" data-ir="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.5"/><path d="M12 16.8h.01"/></svg><span>Manual de uso</span></a>
-  </nav>
-  <div class="riel-pie">
-    <div class="insignias">
-      <span class="insignia acento" id="insVersion"></span>
-      <span class="insignia" id="insTablero"></span>
-      <a class="insignia" id="insTRL" href="#m8"></a>
-      <span class="insignia" id="insVerif">Verificando…</span>
-    </div>
-    <div class="riel-botones">
-      <a class="boton-reporte" href="#reporte" aria-label="Exportar el reporte" title="Exportar el reporte en PDF o CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="7.5" rx="2"/><path d="M7 14h10v6.5H7z"/></svg><span>Exportar</span></a>
-      <button class="boton-tema" id="bFondo" type="button" aria-pressed="true" aria-label="Quitar el fondo animado" title="Quitar el fondo animado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17l5-9 5 5 4-7"/><circle cx="5" cy="17" r="1.8" fill="currentColor"/><circle cx="10" cy="8" r="1.8" fill="currentColor"/><circle cx="15" cy="13" r="1.8" fill="currentColor"/><circle cx="19" cy="6" r="1.8" fill="currentColor"/></svg></button>
-      <button class="boton-tema" id="bTema" type="button" aria-label="Cambiar a modo oscuro"></button>
-    </div>
+<!-- Dock de vidrio: las doce secciones abajo, como el muelle de la Mac. En el celular se abre como hoja desde «Más» -->
+<nav class="dock vidrio" id="dock" aria-label="Secciones de la Lente">
+  <div class="dock-cab"><b>Secciones</b><button class="boton-tema solo-movil" id="bCerrarMenu" type="button" aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dock-grupo" role="group" aria-labelledby="gDecidir"><span class="grupo" id="gDecidir">Decidir</span>
+    <a class="ir" href="#inicio" data-ir="inicio"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5v10h13v-10"/><path d="M10 19.5v-5h4v5"/></svg></span><span class="et">Inicio</span></a>
+    <a class="ir" href="#simulador" data-ir="simulador"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span><span class="et">Simulador</span></a>
+    <a class="ir" href="#experimentos" data-ir="experimentos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v5.4L5.3 18a2 2 0 0 0 1.7 3h10a2 2 0 0 0 1.7-3l-5.2-9.1V3.5"/><path d="M7.7 14.5h8.6"/></svg></span><span class="et">Experimentos</span></a>
   </div>
-</aside>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <div class="dock-grupo" role="group" aria-labelledby="gExplorar"><span class="grupo" id="gExplorar">Explorar</span>
+    <a class="ir" href="#atlas" data-ir="atlas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg></span><span class="et">Atlas</span></a>
+    <a class="ir" href="#m5" data-ir="m5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M6.5 9v3.5a3.5 3.5 0 0 0 3.5 3.5h5"/><path d="M17.5 15v-3.5A3.5 3.5 0 0 0 14 8H9"/></svg><span class="semaforo" id="semM5" aria-hidden="true"></span></span><span class="et">Versiones</span><span class="sr-only" id="srM5"></span></a>
+    <a class="ir" href="#m6" data-ir="m6"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19"/></svg><span class="semaforo" id="semM6" aria-hidden="true"></span></span><span class="et">Literatura</span><span class="sr-only" id="srM6"></span></a>
+  </div>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <div class="dock-grupo" role="group" aria-labelledby="gComprobar"><span class="grupo" id="gComprobar">Comprobar</span>
+    <a class="ir" href="#m7" data-ir="m7"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="m12 13 3.6-3.6"/><circle cx="12" cy="13.2" r="1.3"/></svg><span class="semaforo" id="semM7" aria-hidden="true"></span></span><span class="et">Métricas</span><span class="sr-only" id="srM7"></span></a>
+    <a class="ir" href="#verificacion" data-ir="verificacion" title="Verificación ×2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12.5 4 4 7.5-8.5"/><path d="m11 16.5.6.6L21 7"/></svg></span><span class="et">Verificar ×2</span></a>
+    <a class="ir" href="#m8" data-ir="m8" title="Roadmap TRL"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4.5v-5h4.5v-5h4.5V5H20"/></svg><span class="semaforo" id="semM8" aria-hidden="true"></span></span><span class="et">Roadmap</span><span class="sr-only" id="srM8"></span></a>
+  </div>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <div class="dock-grupo" role="group" aria-labelledby="gCompartir"><span class="grupo" id="gCompartir">Compartir</span>
+    <a class="ir" href="#reporte" data-ir="reporte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10z"/><path d="M14 3.5v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg></span><span class="et">Reporte</span></a>
+    <a class="ir" href="#m9" data-ir="m9"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z"/></svg></span><span class="et">Ciencia abierta</span></a>
+    <a class="ir" href="#manual" data-ir="manual" title="Manual de uso"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.5"/><path d="M12 16.8h.01"/></svg></span><span class="et">Manual</span></a>
+  </div>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <div class="dock-fin">
+    <a class="boton-reporte" href="#reporte" aria-label="Exportar el reporte" title="Exportar el reporte en PDF o CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="7.5" rx="2"/><path d="M7 14h10v6.5H7z"/></svg><span>Exportar</span></a>
+    <button class="boton-tema" id="bFondo" type="button" aria-pressed="true" aria-label="Quitar el fondo animado" title="Quitar el fondo animado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17l5-9 5 5 4-7"/><circle cx="5" cy="17" r="1.8" fill="currentColor"/><circle cx="10" cy="8" r="1.8" fill="currentColor"/><circle cx="15" cy="13" r="1.8" fill="currentColor"/><circle cx="19" cy="6" r="1.8" fill="currentColor"/></svg></button>
+      <button class="boton-tema" id="bTema" type="button" aria-label="Cambiar a modo oscuro"></button>
+  </div>
+</nav>
 <div class="velo" id="velo" aria-hidden="true"></div>
 
 <!-- Barra inferior de vidrio (celular) -->
@@ -612,18 +644,31 @@ footer.pie{margin:26px 4px 6px}
   <a class="tab" href="#simulador" data-ir="simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>Simulador</span></a>
   <a class="tab" href="#experimentos" data-ir="experimentos" aria-label="Experimentos: tus datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v5.4L5.3 18a2 2 0 0 0 1.7 3h10a2 2 0 0 0 1.7-3l-5.2-9.1V3.5"/><path d="M7.7 14.5h8.6"/></svg><span>Datos</span></a>
   <a class="tab" href="#reporte" data-ir="reporte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10z"/><path d="M14 3.5v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg><span>Reporte</span></a>
-  <button class="tab" id="bMas" type="button" aria-expanded="false" aria-controls="riel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg><span>Más</span></button>
+  <button class="tab" id="bMas" type="button" aria-expanded="false" aria-controls="dock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg><span>Más</span></button>
 </nav>
 
 <main class="principal" id="contenido" tabindex="-1">
 <p class="sr-only" id="anuncio" role="status"></p><p class="sr-only" id="simAviso" role="status"></p>
 
-<!-- Barra de decisión: la recomendación acompaña en todas las secciones -->
-<div class="barra-decision vidrio" role="region" aria-label="Qué hacer ahora">
+<!-- Techo: la marca, la decisión viva como isla y el estado del paquete, en vidrio que flota arriba -->
+<div class="techo">
+<header class="marca vidrio" aria-label="Identidad del paquete">
+  <a class="marca-ir" href="#inicio" title="Volver al inicio"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M 64 150 C 104 540 290 756 540 776 L 964 776" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round" mask="url(#huecoCab)"/><use href="#ave" transform="scale(.5)"/></svg><span class="marca-txt"><b class="nombre" id="m1Dashboard"></b><span class="sub" id="marcaSub"></span></span></a>
+</header>
+<div class="barra-decision isla vidrio" role="region" aria-label="Qué hacer ahora">
   <span class="punto-dec" id="barraPunto" aria-hidden="true"></span>
   <div class="que"><span>Qué hacer ahora</span><b id="barraTitulo">Calculando…</b></div>
   <div class="chips-estado"><span class="chip-e" id="chipV"></span><span class="chip-e" id="chipD"></span><span class="chip-e" id="chipT"></span></div>
   <a class="boton-ajustar" href="#simulador"><span>Ajustar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div class="capsula-estado vidrio" role="group" aria-label="Estado del paquete">
+  <div class="insignias">
+    <span class="insignia acento" id="insVersion"></span>
+    <span class="insignia" id="insTablero"></span>
+    <a class="insignia" id="insTRL" href="#m8"></a>
+    <span class="insignia" id="insVerif">Verificando…</span>
+  </div>
+</div>
 </div>
 
 <!-- Inicio -->
@@ -943,7 +988,7 @@ footer.pie{margin:26px 4px 6px}
         <p>Al cargar, TURPIAL ajusta WER = c + a·D<sup>−α</sup> por mínimos cuadrados y calcula un intervalo para cada parámetro. Si hay pocos puntos o las horas cubren menos de una década, avisa que el piso c y el exponente α se confunden; en ese caso conviene agregar horas o marcar «Fijar el piso c».</p>
         <p>«Usar en el simulador» crea una versión de v1 con los a, α y c de ese experimento. Las ecuaciones no cambian, y κ se recalibra con la misma regla. La versión aparece en el selector y en Versiones, y la decisión se recalcula con ella. El experimento de prueba, el náhuatl de Shi et al. (2021), es el que calibró TURPIAL: su ajuste da los mismos a, α y c del registro.</p>
         <p>Los datos se guardan solo en este navegador. «Borrar mis experimentos» los quita y vuelve a cargar el de prueba. Nunca subas audios ni transcripciones: solo números.</p></section>
-      <section class="superficie tarjeta" id="man-6"><h2>6. El reporte</h2><p>La sección Reporte arma un documento con el estado actual: la recomendación, las cifras, la simulación, los experimentos, la evidencia y cómo citar. «Descargar PDF» abre la ventana de impresión: elige «Guardar como PDF». «Descargar resultados (CSV)» guarda los números en una tabla. El botón «Exportar reporte» del riel lleva a esa sección desde cualquier parte.</p></section>
+      <section class="superficie tarjeta" id="man-6"><h2>6. El reporte</h2><p>La sección Reporte arma un documento con el estado actual: la recomendación, las cifras, la simulación, los experimentos, la evidencia y cómo citar. «Descargar PDF» abre la ventana de impresión: elige «Guardar como PDF». «Descargar resultados (CSV)» guarda los números en una tabla. El botón «Exportar», al final del dock (en el celular, «Reporte» en la barra de abajo), lleva a esa sección desde cualquier parte.</p></section>
       <section class="superficie tarjeta" id="man-7"><h2>7. Reproducir y probar</h2><ul>
         <li>Abrir: doble clic en <code>p3_dashboard/lente_turpial.html</code>; no necesita instalar nada.</li>
         <li>Pruebas: con Node 24, <code>npm test</code> desde la carpeta TURPIAL.</li>
@@ -959,7 +1004,7 @@ footer.pie{margin:26px 4px 6px}
       <section class="superficie tarjeta" id="man-9"><h2>9. Teclado y accesibilidad</h2><ul>
         <li><span class="tecla">Tab</span> recorre todo; los deslizadores se mueven con las flechas.</li>
         <li><span class="tecla">Esc</span> cierra el menú, las láminas ampliadas y las pistas de las gráficas.</li>
-        <li>Modo claro u oscuro y fondo animado se cambian con los botones del riel; se respeta la preferencia de reducir movimiento y de reducir transparencia.</li>
+        <li>Modo claro u oscuro y fondo animado se cambian con los botones del final del dock (en el celular, dentro de «Más»); se respeta la preferencia de reducir movimiento y de reducir transparencia.</li>
         <li>Las gráficas describen sus valores para lector de pantalla y los anuncios se leen solos.</li></ul></section>
     </div>
   </div>
@@ -1610,7 +1655,7 @@ async function cargarDatos() {
   }
   return D;
 }
-/* ===================== Navegación: riel de vidrio, barra inferior y una vista por sección ===================== */
+/* ===================== Navegación: dock de vidrio abajo, techo arriba y una vista por sección ===================== */
 // Cada sección tiene su enlace (#simulador, #experimentos, #m7…): el botón atrás funciona y se puede compartir.
 // Un enlace a un elemento de una sección (por ejemplo #man-3) abre esa sección y baja hasta él.
 const NOMBRE_VISTA = { inicio: 'Inicio', simulador: 'Simulador', experimentos: 'Experimentos', atlas: 'Atlas', m5: 'Versiones', m6: 'Literatura', m7: 'Métricas', verificacion: 'Verificación ×2', m8: 'Roadmap TRL', reporte: 'Reporte', m9: 'Ciencia abierta', manual: 'Manual de uso' };
@@ -1631,7 +1676,7 @@ function alMostrar(v) {
   else if (v === 'reporte') construirReporte();
   else if (v === 'manual') pintarManual();
 }
-function abrirMenu() { document.body.classList.add('menu-abierto'); $('bMas').setAttribute('aria-expanded', 'true'); const a = document.querySelector('.riel .ir[aria-current="page"]') || document.querySelector('.riel .ir'); if (a) a.focus(); }
+function abrirMenu() { document.body.classList.add('menu-abierto'); $('bMas').setAttribute('aria-expanded', 'true'); const a = document.querySelector('.dock .ir[aria-current="page"]') || document.querySelector('.dock .ir'); if (a) a.focus(); }
 function cerrarMenu(volver) { if (!document.body.classList.contains('menu-abierto')) return; document.body.classList.remove('menu-abierto'); $('bMas').setAttribute('aria-expanded', 'false'); if (volver) $('bMas').focus(); }
 function mostrarVista(hash, foco) {
   const r = vistaDe(hash); if (!r) return;
@@ -2069,7 +2114,7 @@ function construirReporte() {
     return `<tr><td><span class="punto" style="--tono:${e.color}"></span><b>${escHTML(e.nombre)}</b><div class="nota" style="margin:0">${e.puntos.length} puntos, ${rangoD(e)}${e.cita ? ' · ' + escHTML(e.cita) : ''}</div></td><td class="num">${a.ok ? fmt(a.alfa, 3) + (b && b.alfa ? `<br><span class="nota">${fmt(b.alfa[0], 2)}–${fmt(b.alfa[1], 2)}</span>` : '') : '—'}</td><td class="num">${a.ok ? fmt(a.c, 2) + ' %' + (a.cFijo ? ' (fijo)' : '') : '—'}</td><td class="num">${a.ok ? fmt(a.rmse, 2) + ' pp' : '—'}</td><td class="num">${enc === null ? 'no despega' : fmt(enc, 1) + ' h'}</td><td class="num">${apa === null ? '> 120 h' : fmt(apa, 1) + ' h'}</td></tr>`; }).join('');
   const C = id.credito || {}, rel = id.release_tablero;
   $('reporteCuerpo').innerHTML = `
-    <div class="rep-portada"><div class="rep-marca">${document.querySelector('.marca > svg').outerHTML}<div><b>${escHTML(id.dashboard || 'Lente TURPIAL')}</b><span>${escHTML(id.modelo || '')} · tablero v${escHTML(rel || '')} · ${escHTML(id.respaldo || '')}</span></div></div>
+    <div class="rep-portada"><div class="rep-marca">${document.querySelector('.marca svg').outerHTML}<div><b>${escHTML(id.dashboard || 'Lente TURPIAL')}</b><span>${escHTML(id.modelo || '')} · tablero v${escHTML(rel || '')} · ${escHTML(id.respaldo || '')}</span></div></div>
       <div class="rep-tipo"><b>Reporte de decisión</b>${escHTML(fecha)}</div></div>
     <h1>${escHTML(id.pregunta || id.decision || '')}</h1>
     <div class="rep-meta"><div><span>Para</span><b>${escHTML(id.usuario_corto || '')}</b></div><div><span>Modelo</span><b>${escHTML(mv.calibrada ? `${mv.base} con «${mv.experimento}»` : `${estado.version} · ${mv.corto || mv.nombre}`)}</b></div><div><span>Punto de operación</span><b>${escHTML(punto)}</b></div><div><span>Autor</span><b>${escHTML(id.autor || '')}</b></div></div>

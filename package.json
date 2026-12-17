@@ -1,6 +1,6 @@
 {
   "name": "turpial-asr",
-  "version": "1.0.0-rc.3",
+  "version": "1.0.0-rc.4",
   "description": "TURPIAL: lazo de autoentrenamiento con compuerta de confianza para reconocimiento de voz en lenguas de tradición oral. Paquete Técnico-científico M&S 2026-II.",
   "private": true,
   "license": "MIT",

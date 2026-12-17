@@ -6,7 +6,7 @@ window.TURPIAL_DATOS = {
   "significado_en": "Threshold-gated Unlabeled Retraining with Pseudo-labels for Indigenous Audio Learning",
   "dashboard": "Lente TURPIAL",
   "modelo": "TURPIAL-Core",
-  "release_tablero": "1.0.0-rc.3",
+  "release_tablero": "1.0.0-rc.4",
   "pregunta": "¿Cuántas horas transcribir a mano antes de encender el autoentrenamiento, y cuándo apagarlo?",
   "usuario": "El equipo de documentación lingüística y la comunidad ikun",
   "usuario_corto": "la comunidad ikun y su equipo de documentación",
@@ -105,7 +105,7 @@ window.TURPIAL_DATOS = {
    "licencia": "Código MIT. Textos, figuras y láminas CC BY 4.0. Tipografías SIL OFL 1.1",
    "doi": "10.5281/zenodo.25343769",
    "doi_plan": "Hecho el 17-dic-2026: DOI de concepto 10.5281/zenodo.25343769 (todas las versiones) y 10.5281/zenodo.25343770 para la versión 1.0.0-rc.3, archivadas en Zenodo desde el repositorio público turpial-asr.",
-   "repositorio": "Público en https://github.com/harolddhs7/turpial-asr, con una etiqueta por release (v0.1.0 a v1.0.0-rc.3). La Lente en línea: https://harolddhs7.github.io/turpial-asr/",
+   "repositorio": "Público en https://github.com/harolddhs7/turpial-asr, con una etiqueta por release (v0.1.0 a v1.0.0-rc.4). La Lente en línea: https://harolddhs7.github.io/turpial-asr/",
    "soberania": "Solo datos publicados de otras lenguas y escenarios declarados. Ningún audio, transcripción ni dato personal de la comunidad ikun. Datos futuros solo con consentimiento libre, previo e informado y bajo los principios CARE",
    "uso_ia": "Para el P3 usé Claude (Claude Code, de Anthropic) como codirector técnico y Stitch (Google) para la ilustración del ave. Yo decidí el caso, el Modelo Semilla, el nombre TURPIAL y el pedido de 60 HMP. La IA propuso la versión v1, el modelo lit‑Gu2023, el criterio de despegue de 2 pp y los textos de P4, y yo los revisé y acepté. Delegué el código, las pruebas, los scripts de métricas y la digitalización de la figura de Gu et al. Lo delegado se verificó con las pruebas de npm test, con la reproducción de la figura publicada (error de 0,058 %), con cada DOI en Crossref y con los folds del Atlas en MATLAB. La entrevista de utilidad, la auditoría TRL, el Shark Capital y cuatro pruebas del tablero (uso, accesibilidad, rendimiento y aspecto) se hicieron con agentes de IA, y la entrevista se repetirá con personas reales.",
    "p4": [

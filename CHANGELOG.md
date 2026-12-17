@@ -4,6 +4,17 @@ Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **release
 
 ## Releases del Dashboard
 
+### [1.0.0‑rc.4] · 17‑dic‑2026 · dock y techo de vidrio
+
+Cuarta candidata de la release 1.0.0. Cambia solo la navegación, pedida por Harold para que la Lente tenga una forma propia y no la de un tablero con menú lateral. No cambia ninguna ecuación, ningún resultado ni ninguna función, y las 47 pruebas siguen en verde.
+
+#### Cambiado
+- El riel lateral pasa a ser un **dock de vidrio** que flota abajo, como el muelle de la Mac. Lleva las doce secciones en sus cuatro grupos (Decidir, Explorar, Comprobar, Compartir) con ícono y nombre, y al final Exportar, el fondo animado y el modo claro u oscuro. Al pasar el mouse el ícono crece con efecto de lupa y aparece el nombre del grupo. Con el teclado, el nombre aparece al llegar al grupo. Los semáforos de M5 a M8 van sobre el ícono.
+- Arriba queda un **techo** de tres cápsulas de vidrio: la marca, que lleva al Inicio, la decisión viva como isla al centro y el estado del paquete (modelo, TRL y verificación ×2).
+- En el celular sigue la barra inferior de cinco destinos, y «Más» abre el dock como hoja desde abajo, con las doce secciones en cuadrícula por grupo.
+- Cada sección abre arriba al llegar por su enlace, y el techo no tapa el título.
+- El manual nombra el dock donde antes decía riel, y `identidad.json` pasa a la release 1.0.0‑rc.4.
+
 ### [1.0.0‑rc.3] · 17‑dic‑2026 · rediseño de la experiencia y Experimentos (M10)
 
 Tercera candidata de la release 1.0.0. La misma identidad TURPIAL (Liquid Glass) con una experiencia nueva, pedida por Harold para que el tablero se use mejor. No cambia ninguna ecuación ni ningún resultado de v0, v1 ni lit‑Gu2023: las 40 pruebas anteriores siguen en verde y se suman 7.

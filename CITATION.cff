@@ -6,7 +6,7 @@ authors:
   - family-names: "Hernández Solórzano"
     given-names: "Harold D."
     affiliation: "Maestría en Ingeniería, Universidad del Magdalena"
-version: "1.0.0-rc.3"
+version: "1.0.0-rc.4"
 date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/harolddhs7/turpial-asr"
