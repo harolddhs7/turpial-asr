@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-13",
+ "fecha": "2026-12-21",
  "equipo": "Mac16,12 · Apple M4 · 16 GB · macOS 26.6.2 · Node v24.21.0 (motor V8, el mismo de Chrome)",
  "script": "scripts/calcular_metricas.js",
  "punto_operacion": {
@@ -21,19 +21,22 @@
    "sin_lazo": 26.71,
    "lit-Gu2023": null,
    "v0": 29.21,
-   "v1": 29.21
+   "v1": 29.21,
+   "v2": 19.05
   },
   "35": {
    "sin_lazo": 16.98,
    "lit-Gu2023": null,
    "v0": 11.9,
-   "v1": 10.93
+   "v1": 10.93,
+   "v2": 11.61
   },
   "40": {
    "sin_lazo": 12.09,
    "lit-Gu2023": null,
    "v0": 11.73,
-   "v1": 10.92
+   "v1": 10.92,
+   "v2": 10.46
   }
  },
  "versiones": {
@@ -45,8 +48,8 @@
     "script": "tests/test_m6.test.js"
    },
    "tiempo": {
-    "t50_s": 0.00772,
-    "t95_s": 0.00822,
+    "t50_s": 0.00849,
+    "t95_s": 0.00877,
     "n": 20,
     "umbral_s": 1,
     "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -82,7 +85,7 @@
    },
    "radar": {
     "error": 0.942,
-    "tiempo": 0.99228,
+    "tiempo": 0.99151,
     "robustez": null,
     "utilidad": null
    }
@@ -109,8 +112,8 @@
     "script": "tests/test_verificacion_x2.test.js"
    },
    "tiempo": {
-    "t50_s": 0.01775,
-    "t95_s": 0.01838,
+    "t50_s": 0.01913,
+    "t95_s": 0.02144,
     "n": 20,
     "umbral_s": 1,
     "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -214,7 +217,7 @@
    },
    "radar": {
     "error": 0.954,
-    "tiempo": 0.98225,
+    "tiempo": 0.98087,
     "robustez": 0.69484,
     "utilidad": null
    }
@@ -241,8 +244,8 @@
     "script": "tests/test_verificacion_x2.test.js"
    },
    "tiempo": {
-    "t50_s": 0.01908,
-    "t95_s": 0.01963,
+    "t50_s": 0.02071,
+    "t95_s": 0.02115,
     "n": 20,
     "umbral_s": 1,
     "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
@@ -346,8 +349,136 @@
    },
    "radar": {
     "error": 0.978,
-    "tiempo": 0.98092,
+    "tiempo": 0.97929,
     "robustez": 0.69484,
+    "utilidad": null
+   }
+  },
+  "v2": {
+   "error": {
+    "valor": 0.00095,
+    "umbral": 0.01,
+    "def": "Error relativo de las horas de despegue y de apagado halladas iterando el mapa (1500 valores de D) frente a las analíticas (raíz de F(e) = e y bisección en D), el mayor de los dos",
+    "detalle": [
+     {
+      "prueba": "Despegue, v2",
+      "analitico_h": 10.39087,
+      "numerico_h": 10.3954,
+      "err_rel": 0.00044
+     },
+     {
+      "prueba": "Apagado, v2",
+      "analitico_h": 31.35457,
+      "numerico_h": 31.38421,
+      "err_rel": 0.00095
+     }
+    ],
+    "script": "tests/test_verificacion_x2.test.js"
+   },
+   "tiempo": {
+    "t50_s": 0.02731,
+    "t95_s": 0.02771,
+    "n": 20,
+    "umbral_s": 1,
+    "def": "Mediana y percentil 95 de 20 corridas del cálculo que la Lente hace al mover un control: régimen, dos series, barrido de 300 valores de D, comparación y tabla de versiones",
+    "script": "scripts/calcular_metricas.js"
+   },
+   "robustez": {
+    "R": 0.98592,
+    "N": 213,
+    "conclusion": "Existe un umbral de horas, dentro de 3 a 120 h, a partir del cual el lazo de autoentrenamiento ayuda",
+    "familias": {
+     "numérico": {
+      "ok": 12,
+      "total": 12
+     },
+     "ida y vuelta": {
+      "ok": 1,
+      "total": 1
+     },
+     "parámetros ±20 %": {
+      "ok": 197,
+      "total": 200
+     }
+    },
+    "desviacion_numerica_rel": 0.00104,
+    "D_enc_lhs_h": {
+     "p5": 6.21,
+     "p50": 10.69,
+     "p95": 20.81
+    },
+    "histeresis_lhs": 0.41,
+    "sensibilidad": {
+     "a": {
+      "fallas": 0.8,
+      "pasan": 0.5
+     },
+     "alfa": {
+      "fallas": 0.04,
+      "pasan": 0.51
+     },
+     "c": {
+      "fallas": 0.74,
+      "pasan": 0.5
+     },
+     "U": {
+      "fallas": 0.4,
+      "pasan": 0.5
+     },
+     "gamma": {
+      "fallas": 0.01,
+      "pasan": 0.51
+     }
+    },
+    "umbral_verde": 0.9,
+    "umbral_ambar": 0.7,
+    "def": "Fracción de casos en que se sostiene la conclusión: 12 de artefactos numéricos (transitorio 800 y 1600 rondas, resolución 600 y 1200 valores de D, condición inicial con 0 y ±2 pp), 1 de barrido de ida y vuelta y 200 de parámetros a, α, c, U y γ con ±20 % por hipercubo latino (semilla 2026)",
+    "script": "tests/test_robustez.test.js (R completo) y tests/test_artefactos.test.js (casos numéricos)"
+   },
+   "utilidad": {
+    "decision": {
+     "D_encender": 10.41,
+     "D_apagar": 31.54,
+     "horas_meta": 11.61
+    },
+    "meta_wer": 35,
+    "meta_es_supuesto": true,
+    "unidad": "horas transcritas por personas",
+    "def": "Si la decisión recomendada cambia entre versiones o frente a no usar el lazo, y cuántas horas transcritas de más costaría equivocarse (arrepentimiento)",
+    "script": "scripts/calcular_metricas.js",
+    "frente_a_sin_lazo": {
+     "horas_sin_lazo": 16.98,
+     "horas_con_version": 11.61,
+     "cambia_decision": 1,
+     "arrepentimiento_h": 5.37
+    },
+    "frente_a_otra_version": {
+     "otra": "v1",
+     "D_encender_otra": 10.93,
+     "cambia_decision": 1,
+     "arrepentimiento_h": 0.52
+    },
+    "frente_a_literatura": {
+     "lit": "lit-Gu2023",
+     "horas_meta_lit": null,
+     "cambia_decision": 1,
+     "nota": "lit-Gu2023 no llega a la meta dentro de 120 h y está fuera de su dominio por debajo de 300 h"
+    },
+    "confianza": 3.7,
+    "confianza_simulada": true,
+    "confianza_fuente": "Entrevista simulada con IA (P-DB-12) en p3_dashboard/data/entrevista_utilidad.json; se verifica con la persona real",
+    "tiempo_decidir_min": 30
+   },
+   "semaforos": {
+    "error": "verde",
+    "tiempo": "verde",
+    "robustez": "verde",
+    "utilidad": "ambar"
+   },
+   "radar": {
+    "error": 0.905,
+    "tiempo": 0.97269,
+    "robustez": 0.98592,
     "utilidad": null
    }
   }

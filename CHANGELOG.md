@@ -4,6 +4,32 @@ Hay dos numeraciones, como pide la guía del taller P3 (cap. 2.5). Las **release
 
 ## Releases del Dashboard
 
+### [1.0.0] · 21‑dic‑2026 · due diligence de la Feria: validación, v2 y lazo cerrado
+
+Release 1.0.0. Atiende la Ficha T3 del LLM Council (19‑dic): validar el lazo contra una curva publicada por rondas, informar la robustez, analizar la sensibilidad del despegue, documentar el consentimiento y llevar el modelo a lazo cerrado. Las 47 pruebas anteriores siguen en verde y se suman 17, para 64.
+
+#### Agregado
+- **Validación por rondas** (`scripts/validacion_trl4.js`, `data/validacion_trl4.json`, datos en `literatura/Bartelds2023_autoentrenamiento.json`). Corre el protocolo preregistrado el 14‑dic para v1 y para v2, con réplicas en desarrollo y fuera de dominio, los experimentos de una ronda en cuatro lenguas, otro modelo de base y el acuerdo de la decisión. La Lente lo muestra en Literatura.
+- **TURPIAL‑Core v2** en el registro y como versión por defecto de la Lente. Detalle en «Versiones del modelo».
+- **M11 · Control** (`modules/m11_control.js`, `scripts/control.js`, `data/control.json`) y la sección Control de la Lente: meta de error, ganancia, lote máximo, lengua mejor o peor que la calibración, contaminación no modelada, ruido y retardo de la medición. Compara el lazo cerrado con un plan fijo de horas y con no usar el autoentrenamiento, y repite la prueba en 200 casos.
+- **Análisis de sensibilidad** (`scripts/sensibilidad.js`, `data/sensibilidad.json`): un parámetro a la vez y los 200 casos de la robustez, para v1 y v2. La Lente lo muestra en Métricas.
+- Verificación ×2 para versiones sin folds: despegue y apagado por raíz de F(e) = e y bisección frente a la iteración del mapa.
+- `p1_modelo/umbrales.md`, la tabla única de umbrales y cifras que pidió el Council, y `p4_ciencia_abierta/protocolo_consentimiento.md`, una propuesta sin firmar.
+- `tests/test_v2.test.js` y `tests/test_control.test.js`.
+
+#### Cambiado
+- La Lente decide con v2: despegue en 10,4 h y apagado en 31,4 h en el escenario nominal. Como v2 pasó la validación, «Qué hacer ahora» ya no promedia con v0 y v1 ni muestra zona gris entre versiones.
+- El apagado cambia de sentido. En v0 y v1 era el punto donde el lazo empezaba a subir el error. En v2 el lazo no sube el error: es el punto desde el que rinde menos de 2 pp.
+- Los experimentos cargados en M10 se calibran sobre v2 y conservan γ.
+- `metricas.json` recalculado con v2: error 0,095 %, robustez R = 0,99 y utilidad en ámbar. v0 y v1 siguen en R = 0,69.
+- `trl.json` declara TRL 4 con salvedades y pasa los hitos a TRL 5 y TRL 6. `identidad.json` actualiza el propósito, la decisión y la declaración de uso de IA.
+- Los escenarios del Inicio y del Simulador pasan a 8, 10, 13 y 35 h.
+
+#### Declarado
+- v1 no pasó la validación preregistrada (4,17 pp frente a 2 pp). v2 se formuló después de ver ese resultado, así que su acierto en las rondas 2 y 3 no es una predicción a ciegas. Las comprobaciones con datos que no intervinieron en esa elección están en el preregistro, sección 5.2.
+- El criterio de robustez con los seis ajustes publicados no se cumple (R = 0,38). La conclusión del umbral de horas queda condicionada a reconocedores entrenados desde cero.
+- En el pitch del 19‑dic se dijo una diferencia de 0,6 % frente a Gu et al. La cifra correcta es 0,058 %.
+
 ### [1.0.0‑rc.4] · 17‑dic‑2026 · dock y techo de vidrio
 
 Cuarta candidata de la release 1.0.0. Cambia solo la navegación, pedida por Harold para que la Lente tenga una forma propia y no la de un tablero con menú lateral. No cambia ninguna ecuación, ningún resultado ni ninguna función, y las 47 pruebas siguen en verde.
@@ -163,6 +189,14 @@ Las entregas del taller W2‑2 (12‑dic) se numeraron 1.0.0 a 1.5.0 antes de co
 - **0.0.1** (antes 1.0.0) · Lente TURPIAL con M1 a M9 en esqueleto, Tarjeta de Identidad y Propósito y Design System.
 
 ## Versiones del modelo (TURPIAL‑Core)
+
+### v2.1 · 2.1.0 · 21‑dic‑2026 · lazo cerrado sobre v2
+
+No cambia la ecuación de la planta. Agrega la ley de control: las horas de cada lote salen del error medido, D(k+1) = D(k) + sat(K·(y(k) − e*)), con K = kr/|E′(D*)|, y el autoentrenamiento se apaga si el error medido sube dos rondas seguidas o queda peor que antes de encenderlo. **Razón científica:** la Ficha T3 pidió cerrar el lazo, y con una calibración prestada un plan fijo de horas llega a la meta solo en 57 % de 200 casos con ±20 %. El lazo cerrado llega en 100 %, y en 97 % con ruido de medición. El valor propio previsto, 1 − kr, coincide con el medido. Sobre v0, FPIC con N = 1 estabiliza el punto fijo donde el Atlas muestra oscilación (derivada −1,44).
+
+### v2 · 2.0.0 · 21‑dic‑2026 · horas efectivas con rendimiento decreciente
+
+Cambia una ecuación (salto MAYOR): De = D·(1 + g·U/D)^γ reemplaza a De = D + φU·g y sale el término κ·ρ·e. Salen φ y κ y entra γ = 0,185, calibrado solo con la ronda 1 de Bartelds et al. (2023). **Razón científica:** v1 falló la validación preregistrada porque sumar el audio autoetiquetado a las horas transcritas predice que duplicarlo sigue bajando el error con la misma fuerza, y la curva publicada muestra rendimiento decreciente. Con los doce experimentos de una ronda, el κ ajustado es 0,01, así que la contaminación como término aparte no tiene respaldo en esos datos. v2 predice las rondas 2 y 3 con 0,48 pp, once experimentos en cuatro lenguas con 0,71 pp, y su robustez con ±20 % es 0,99. Límite: γ se midió con un modelo preentrenado y menos de 4 h transcritas (supuesto S11).
 
 ### lit‑Gu2023 · externa · 13‑dic‑2026
 

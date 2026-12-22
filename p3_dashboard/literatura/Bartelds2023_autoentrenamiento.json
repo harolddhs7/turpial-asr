@@ -1,0 +1,30 @@
+{
+  "cita": "Bartelds, M., San, N., McDonnell, B., Jurafsky, D., & Wieling, M. (2023). Making more of little data: Improving low-resource automatic speech recognition using data augmentation. En Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Vol. 1, pp. 715–729). ACL. https://doi.org/10.18653/v1/2023.acl-long.42",
+  "doi": "10.18653/v1/2023.acl-long.42",
+  "nota": "WER en porcentaje, leído de los valores impresos sobre las barras de cada figura. Modelo XLS-R de 317 M ajustado con 24, 48, 96 o 192 min transcritos. «st» es el alumno entrenado con los minutos transcritos más el resto de los 192 min con transcripción automática (168, 144 y 96 min). Autoentrenamiento estándar, sin filtro de confianza (§1, p. 716, y §4.1, p. 718). Los consentimientos y la licencia de los datos son los de la fuente.",
+  "horas_transcritas": [0.4, 0.8, 1.6, 3.2],
+  "horas_autoetiquetadas_una_ronda": [2.8, 2.4, 1.6],
+  "una_ronda": {
+    "prueba": { "figura": "3", "pagina": 720, "lenguas": {
+      "gronings": { "nombre": "Gronings", "base": [33.2, 25.2, 20.2, 15.5], "st": [28.6, 23.0, 18.3] },
+      "frison": { "nombre": "Frisón occidental", "base": [45.7, 38.2, 30.7, 26.1], "st": [42.8, 35.2, 28.9] },
+      "besemah": { "nombre": "Besemah", "base": [51.7, 42.3, 35.9, 31.6], "st": [47.1, 39.8, 35.9] },
+      "nasal": { "nombre": "Nasal", "base": [59.1, 50.9, 45.3, 41.3], "st": [55.2, 48.5, 43.7] } } },
+    "desarrollo": { "figura": "6", "pagina": 726, "lenguas": {
+      "gronings": { "nombre": "Gronings", "base": [30.5, 24.4, 19.5, 15.6], "st": [27.3, 21.6, 17.8] },
+      "frison": { "nombre": "Frisón occidental", "base": [45.5, 37.8, 30.5, 26.3], "st": [42.3, 35.3, 29.4] },
+      "besemah": { "nombre": "Besemah", "base": [49.0, 40.2, 34.0, 30.1], "st": [44.2, 37.1, 33.9] },
+      "nasal": { "nombre": "Nasal", "base": [55.5, 48.0, 42.4, 38.4], "st": [51.7, 46.3, 40.7] } } },
+    "preentrenado_prueba": { "figura": "4", "pagina": 721, "lenguas": {
+      "gronings": { "nombre": "Gronings con preentrenamiento continuo", "base": [30.1, 25.2, 19.3, 14.4], "st": [28.2, 22.6, 18.3] } } },
+    "preentrenado_desarrollo": { "figura": "7", "pagina": 727, "lenguas": {
+      "gronings": { "nombre": "Gronings con preentrenamiento continuo", "base": [27.2, 23.1, 18.2, 14.6], "st": [26.9, 21.0, 17.7] } } }
+  },
+  "rondas": {
+    "horas_transcritas": 0.4,
+    "horas_autoetiquetadas_acumuladas": [2.8, 5.6, 11.2],
+    "prueba": { "figura": "5a", "pagina": 722, "wer": [33.2, 28.6, 28.1, 26.4] },
+    "desarrollo": { "figura": "8", "pagina": 727, "wer": [30.5, 27.3, 27.7, 25.7] },
+    "fuera_de_dominio": { "figura": "5b", "pagina": 722, "base": [43.1, 34.8, 31.7, 27.1], "wer": [43.1, 38.3, 37.5, 36.2] }
+  }
+}

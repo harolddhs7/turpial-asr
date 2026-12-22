@@ -344,7 +344,7 @@ body.recalc::after{content:'Recalculando…';position:fixed;left:50%;bottom:calc
 .boton-reporte svg{width:22px;height:22px}
 .boton-reporte:active{transform:scale(.96)}
 @media (min-width:1100px) and (max-width:1359px){
-  .ir{min-width:54px;padding:0 6px;font-size:11px}
+  .ir{min-width:50px;padding:0 5px;font-size:11px}
   .dock-sep{margin:10px 3px}
   .boton-reporte{min-width:0;padding:0 8px;font-size:11px}
   .dock .boton-tema{width:40px;height:40px}
@@ -521,6 +521,17 @@ dialog.visor p{margin:0;padding:12px 22px 18px}
 .tecla{font-family:var(--fuente-codigo);font-size:12.5px;padding:1px 7px;border-radius:6px;border:1px solid var(--borde-control);background:var(--neutro-superficie)}
 footer.pie{margin:26px 4px 6px}
 
+/* Validación por rondas: gráfica y tabla lado a lado */
+.val-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 28px;align-items:start}
+@media (max-width:1000px){.val-cols{grid-template-columns:minmax(0,1fr)}}
+/* M11 · Control */
+.ctl-marca{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:14.5px;cursor:pointer}
+.ctl-marca input{width:22px;height:22px;flex:none;accent-color:var(--marca-primario)}
+#control .cifras{margin-top:0}
+#control .cifra .n{font-size:32px}
+@media (min-width:1100px){#control .cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1360px){#control .cifras{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pasa-t{color:var(--estable-texto,var(--estable));font-weight:700;white-space:nowrap}.falla-t{color:var(--inestable);font-weight:700;white-space:nowrap}
 /* Celular y tableta: barra inferior de vidrio con cinco destinos; «Más» abre el dock como hoja desde abajo */
 .tabbar,.velo{display:none}
 @media (max-width:1099px){
@@ -610,6 +621,7 @@ footer.pie{margin:26px 4px 6px}
     <a class="ir" href="#inicio" data-ir="inicio"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5v10h13v-10"/><path d="M10 19.5v-5h4v5"/></svg></span><span class="et">Inicio</span></a>
     <a class="ir" href="#simulador" data-ir="simulador"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span><span class="et">Simulador</span></a>
     <a class="ir" href="#experimentos" data-ir="experimentos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v5.4L5.3 18a2 2 0 0 0 1.7 3h10a2 2 0 0 0 1.7-3l-5.2-9.1V3.5"/><path d="M7.7 14.5h8.6"/></svg></span><span class="et">Experimentos</span></a>
+    <a class="ir" href="#control" data-ir="control"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 0 1 13-4.3L19.5 9"/><path d="M19.5 4.5V9H15"/><path d="M19.5 13a7.5 7.5 0 0 1-13 4.3L4.5 15"/><path d="M4.5 19.5V15H9"/></svg></span><span class="et">Control</span></a>
   </div>
   <span class="dock-sep" aria-hidden="true"></span>
   <div class="dock-grupo" role="group" aria-labelledby="gExplorar"><span class="grupo" id="gExplorar">Explorar</span>
@@ -689,10 +701,10 @@ footer.pie{margin:26px 4px 6px}
       <div class="ahora neutro" id="inicioAhora"></div>
       <p class="nota" style="margin:14px 2px 2px">Prueba un escenario con el filtro de 37 %</p>
       <div class="segmentos" role="group" aria-label="Escenarios">
-      <button data-esc="10,37" aria-pressed="false">10 h · aún no</button>
-      <button data-esc="11.5,37" aria-pressed="false">11,5 h · zona gris</button>
+      <button data-esc="8,37" aria-pressed="false">8 h · aún no</button>
+      <button data-esc="10,37" aria-pressed="false">10 h · casi</button>
       <button data-esc="13,37" aria-pressed="false">13 h · encender</button>
-      <button data-esc="30,37" aria-pressed="false">30 h · apagar</button>
+      <button data-esc="35,37" aria-pressed="false">35 h · apagar</button>
       </div>
     </div>
   </div>
@@ -768,10 +780,10 @@ footer.pie{margin:26px 4px 6px}
     </div>
     <p class="nota" id="escTitulo" style="margin:14px 0 6px">Escenarios con el filtro de 37 % (el del Atlas)</p>
     <div class="segmentos" role="group" aria-labelledby="escTitulo">
-      <button data-esc="10,37" aria-pressed="false">10 h · aún no</button>
-      <button data-esc="11.5,37" aria-pressed="false">11,5 h · zona gris</button>
+      <button data-esc="8,37" aria-pressed="false">8 h · aún no</button>
+      <button data-esc="10,37" aria-pressed="false">10 h · casi</button>
       <button data-esc="13,37" aria-pressed="false">13 h · encender</button>
-      <button data-esc="30,37" aria-pressed="false">30 h · apagar</button>
+      <button data-esc="35,37" aria-pressed="false">35 h · apagar</button>
     </div>
     <button class="boton-marca sec" id="bRestaurar">Volver al punto inicial · 10 h y filtro de 37 %</button>
     <h2 style="margin:20px 0 4px">Parámetros calibrados <span class="mod">M0</span></h2>
@@ -861,6 +873,43 @@ footer.pie{margin:26px 4px 6px}
 </section>
 
 <!-- Atlas TURPIAL (P2) -->
+<section class="vista" id="control" aria-labelledby="t-control" hidden>
+  <div class="vista-cab"><p class="kicker">Decidir · M11 · lazo cerrado</p><h1 id="t-control">Control</h1><p>En vez de fijar las horas de antemano, se mide el error en cada ciclo y con eso se decide el siguiente lote de transcripción. Así se llega a la meta aunque la lengua no se porte como la calibración.</p></div>
+  <div class="exp-rejilla">
+    <section class="vidrio tarjeta" aria-label="Perillas del control">
+      <h2>Perillas <span class="mod">M11</span></h2>
+      <div class="control"><label for="cMeta">Meta de error <output id="oMeta" aria-hidden="true"></output></label>
+        <input id="cMeta" type="range" min="25" max="45" step="0.5" aria-describedby="hMeta"><small id="hMeta">La fija quien decide. 35 % es un supuesto</small></div>
+      <div class="control"><label for="cKr">Ganancia <output id="oKr" aria-hidden="true"></output></label>
+        <input id="cKr" type="range" min="0.1" max="1.9" step="0.05" aria-describedby="hKr"><small id="hKr">Cuántas horas se piden por cada punto de error que falta</small></div>
+      <div class="control"><label for="cLote">Lote máximo por ciclo <output id="oLote" aria-hidden="true"></output></label>
+        <input id="cLote" type="range" min="0.5" max="6" step="0.5" aria-describedby="hLote"><small id="hLote">Lo más que se transcribe antes de volver a medir</small></div>
+      <div class="control"><label for="cLengua">La lengua se porta…</label>
+        <select id="cLengua" style="margin-top:6px"><option value="0">como la calibración</option><option value="-1">peor: aprende más lento y su piso es más alto</option><option value="1">mejor: aprende más rápido y su piso es más bajo</option></select></div>
+      <div class="control"><label for="cKd">Contaminación que el modelo no tiene <output id="oKd" aria-hidden="true"></output></label>
+        <input id="cKd" type="range" min="0" max="0.6" step="0.01" aria-describedby="hKd"><small id="hKd">Pone a prueba la regla de apagado. 0,37 es la de v1</small></div>
+      <label class="ctl-marca"><input id="cRuido" type="checkbox">Medir el error con ruido (N palabras)</label>
+      <label class="ctl-marca"><input id="cRetardo" type="checkbox">La medición llega un ciclo tarde</label>
+      <p class="nota" id="cEstab"></p>
+    </section>
+    <div class="pila">
+      <div class="cifras" role="group" aria-label="Resultado del control">
+        <div class="superficie cifra"><span class="et">Con control</span><span class="n" id="ccCer">—</span><span class="fu" id="ccCerN"></span></div>
+        <div class="superficie cifra"><span class="et">Con un plan fijo de horas</span><span class="n" id="ccAbi">—</span><span class="fu" id="ccAbiN"></span></div>
+        <div class="superficie cifra"><span class="et">Sin autoentrenamiento</span><span class="n" id="ccSin">—</span><span class="fu" id="ccSinN"></span></div>
+        <div class="superficie cifra"><span class="et">Autoentrenamiento</span><span class="n" id="ccLazo">—</span><span class="fu" id="ccLazoN"></span></div>
+      </div>
+      <section class="superficie tarjeta"><h2>Lazo abierto frente a lazo cerrado</h2>
+        <svg id="gControl" viewBox="0 0 640 340" role="img" aria-label="Error contra horas transcritas con control y con plan fijo"></svg>
+        <div class="leyenda" id="leyControl"></div><p class="nota" id="notaControl"></p></section>
+      <section class="superficie tarjeta"><h2>Robustez con y sin control <span class="estado ambar" id="estM11">…</span></h2>
+        <div class="desliza"><table id="tControl"></table></div><p class="nota" id="notaRobCtl"></p>
+        <button class="boton-mini" id="bRobCtl" type="button">Probar estas perillas en 200 casos</button><p class="nota" id="resRobCtl" role="status"></p></section>
+      <section class="superficie tarjeta"><h2>FPIC sobre la compuerta</h2><p id="cFpic" style="margin:0"></p></section>
+    </div>
+  </div>
+</section>
+
 <section class="vista" id="atlas" aria-labelledby="t-atlas" hidden>
   <div class="vista-cab"><p class="kicker">Explorar · P2</p><h1 id="t-atlas">Atlas TURPIAL</h1><p>Las láminas del Atlas de simulación dinámica, cada una con su tipo, su valor crítico, su verificación y lo que significa para quien decide. Toca una lámina para verla en grande.</p></div>
   <div class="atlas-rejilla" id="atlasRejilla"></div>
@@ -893,6 +942,17 @@ footer.pie{margin:26px 4px 6px}
     <h2>Contraste con la literatura <span class="mod">M6</span> <span class="estado ambar" id="estM6">…</span></h2>
     <div id="m6Cuerpo"></div>
   </section>
+  <section class="superficie tarjeta panel" style="margin-top:16px">
+    <h2>Validación por rondas <span class="mod">TRL 4</span> <span class="estado ambar" id="estVal">…</span></h2>
+    <p style="margin:0 0 12px" id="valIntro"></p>
+    <div class="val-cols">
+      <div><svg id="gVal" viewBox="0 0 640 330" role="img" aria-label="Error por ronda de autoentrenamiento: observado, v1 y v2"></svg><div class="leyenda" id="leyVal"></div></div>
+      <div><div class="desliza"><table id="tVal"></table></div><p class="nota" id="notaVal"></p></div>
+    </div>
+    <h3>El mismo γ en cuatro lenguas, sin recalibrar</h3>
+    <div class="desliza"><table id="tVal1"></table></div>
+    <p class="nota" id="notaVal1"></p>
+  </section>
 </section>
 
 <section class="vista" id="m7" aria-labelledby="t-m7" hidden>
@@ -910,6 +970,9 @@ footer.pie{margin:26px 4px 6px}
     <p class="nota" id="m7Utilidad"></p>
     <h3>Robustez · ¿cuándo se rompe?</h3>
     <p id="m7Robustez" style="margin:0"></p>
+    <h3>Sensibilidad · un parámetro a la vez</h3>
+    <div class="desliza"><table id="tSens"></table></div>
+    <p class="nota" id="m7Sens"></p>
   </section>
 </section>
 
@@ -959,7 +1022,7 @@ footer.pie{margin:26px 4px 6px}
   <div class="vista-cab"><p class="kicker">Compartir</p><h1 id="t-manual">Manual de uso</h1><p>Cómo usar la Lente TURPIAL paso a paso, qué hace cada control y cómo leer cada gráfica.</p></div>
   <div class="manual-rejilla">
     <nav class="superficie tarjeta indice" aria-label="Contenido del manual"><h2>Contenido</h2>
-      <ol><li><a href="#man-1">En un minuto</a></li><li><a href="#man-2">Los controles</a></li><li><a href="#man-3">Cómo leer las gráficas</a></li><li><a href="#man-4">Colores y semáforos</a></li><li><a href="#man-5">Cargar experimentos</a></li><li><a href="#man-6">El reporte</a></li><li><a href="#man-7">Reproducir y probar</a></li><li><a href="#man-8">Límites</a></li><li><a href="#man-9">Teclado y accesibilidad</a></li></ol></nav>
+      <ol><li><a href="#man-1">En un minuto</a></li><li><a href="#man-2">Los controles</a></li><li><a href="#man-3">Cómo leer las gráficas</a></li><li><a href="#man-4">Colores y semáforos</a></li><li><a href="#man-5">Cargar experimentos</a></li><li><a href="#man-6">El reporte</a></li><li><a href="#man-7">Reproducir y probar</a></li><li><a href="#man-8">Límites</a></li><li><a href="#man-9">Teclado y accesibilidad</a></li><li><a href="#man-10">Control</a></li></ol></nav>
     <div class="manual-texto">
       <section class="superficie tarjeta" id="man-1"><h2>1. En un minuto</h2><ol class="pasos">
         <li><b>Mira el Inicio.</b> Ahí están la pregunta, para quién es el tablero y la recomendación con las horas de ahora.</li>
@@ -1006,6 +1069,7 @@ footer.pie{margin:26px 4px 6px}
         <li><span class="tecla">Esc</span> cierra el menú, las láminas ampliadas y las pistas de las gráficas.</li>
         <li>Modo claro u oscuro y fondo animado se cambian con los botones del final del dock (en el celular, dentro de «Más»); se respeta la preferencia de reducir movimiento y de reducir transparencia.</li>
         <li>Las gráficas describen sus valores para lector de pantalla y los anuncios se leen solos.</li></ul></section>
+      <section class="superficie tarjeta" id="man-10"><h2>10. Control</h2><p>La sección Control muestra qué pasa si, en lugar de fijar las horas de antemano, se mide el error en cada ciclo y con eso se decide cuánto transcribir después. La meta la pone quien decide. La ganancia dice cuántas horas se piden por cada punto de error que falta, y el lote máximo, cuánto se transcribe antes de volver a medir. La regla de apagado es simple: si el error sube dos rondas seguidas o queda peor que antes de encender el autoentrenamiento, se apaga y se sigue solo con horas a mano. La gráfica compara ese control con un plan fijo de horas y con no usar el autoentrenamiento. «Probar estas perillas en 200 casos» repite la prueba de robustez con los parámetros movidos ±20 %.</p></section>
     </div>
   </div>
 </section>
@@ -1026,6 +1090,7 @@ footer.pie{margin:26px 4px 6px}
 <script src="../p1_modelo/registry.js"></script>
 <script src="../p1_modelo/models/v0.js"></script>
 <script src="../p1_modelo/models/v1.js"></script>
+<script src="../p1_modelo/models/v2.js"></script>
 <script src="data/datos.js"></script>
 <script src="modules/m1_identidad.js"></script>
 <script src="modules/m5_versiones.js"></script>
@@ -1034,6 +1099,7 @@ footer.pie{margin:26px 4px 6px}
 <script src="modules/m7_metricas.js"></script>
 <script src="modules/m8_trl.js"></script>
 <script src="modules/m10_experimentos.js"></script>
+<script src="modules/m11_control.js"></script>
 <script>
 'use strict';
 const MOVIMIENTO = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1122,7 +1188,7 @@ function colocarAve(x, y, salto = true, espejo = false) {
 /* ===================== Estado y controles ===================== */
 const $ = id => document.getElementById(id);
 const NOMINAL = T.controles();
-const estado = { version: 'v1', comp: 'v0', ...NOMINAL };
+const estado = { version: 'v2', comp: 'v1', ...NOMINAL };   // v2 es la versión que pasó la validación por rondas
 const Dde = v => 3 * Math.pow(40, v / 1000), vDe = D => Math.round(1000 * Math.log(D / 3) / Math.log(40));
 const fmt = (x, d = 1) => isFinite(x) ? x.toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
 
@@ -1194,7 +1260,7 @@ function textoLectura(r, q) {
 function pintarDecision(q, r) {
   const id = estado.version, mv = REGISTRO[id], box = $('decAhora'), h1 = x => fmt(x, 1) + ' h';
   const poner = (tono, titulo, detalle) => { box.className = 'ahora ' + tono; box.innerHTML = `<span class="ahora-et">Qué hacer ahora · ${fmt(q.D)} h transcritas</span><b>${titulo}</b><span class="ahora-d">${detalle}</span>`; };
-  if (!mv.lazo) return poner('neutro', 'Esta versión no recomienda cuándo encender', `${id} no tiene lazo de autoentrenamiento. Elige v0 o v1 en el panel de control.`);
+  if (!mv.lazo) return poner('neutro', 'Esta versión no recomienda cuándo encender', `${id} no tiene lazo de autoentrenamiento. Elige v2 en el panel de control.`);
   const enc = decEnc(id, q), apa = decApa(id, q);
   const u = fmt(T.M7.UMBRALES.ayuda_pp, 0);
   if (enc === null) {
@@ -1204,10 +1270,12 @@ function pintarDecision(q, r) {
     if (r && r.tipo === 'contamina') return poner('inestable', 'No encender el autoentrenamiento', `Con un filtro de ${fmt(q.theta)} % el lazo no baja el error ${u} puntos con ninguna cantidad de horas entre 3 y 120, y con ${fmt(q.D)} h lo sube.${volver}`);
     return poner('neutro', 'Con este filtro el lazo no despega', `Con un filtro de ${fmt(q.theta)} % el autoentrenamiento no baja el error ${u} puntos con ninguna cantidad de horas entre 3 y 120.${volver}`);
   }
-  const otras = mv.calibrada ? [] : T.opciones().filter(x => x !== id && REGISTRO[x].lazo && !REGISTRO[x].calibrada).map(x => [x, decEnc(x, q)]).filter(o => o[1] !== null);
+  const otras = mv.calibrada || mv.validada ? [] : T.opciones().filter(x => x !== id && REGISTRO[x].lazo && !REGISTRO[x].calibrada).map(x => [x, decEnc(x, q)]).filter(o => o[1] !== null);
   const todas = [enc, ...otras.map(o => o[1])], lo = Math.min(...todas), hi = Math.max(...todas);
   const otrasTxt = otras.length ? ` (${otras.map(([x, d]) => `${x}: desde ${h1(d)}`).join(', ')})` : '';
-  if (apa !== null && q.D >= apa) return poner('inestable', 'Apagar el autoentrenamiento', `Desde ${h1(apa)} el autoentrenamiento ya no mejora el error y empieza a empeorarlo. Sigue solo con lo transcrito: un filtro más exigente no lo evita, solo deja pasar menos audio.`);
+  if (apa !== null && q.D >= apa) return mv.apagar === 'rinde'
+    ? poner('inestable', 'Apagar el autoentrenamiento', `Desde ${h1(apa)} el autoentrenamiento baja el error menos de ${u} puntos, que es menos de lo que se puede medir con seguridad. Ya no compensa: sigue solo con lo transcrito.`)
+    : poner('inestable', 'Apagar el autoentrenamiento', `Desde ${h1(apa)} el autoentrenamiento ya no mejora el error y empieza a empeorarlo. Sigue solo con lo transcrito: un filtro más exigente no lo evita, solo deja pasar menos audio.`);
   if (q.D >= hi) return poner('estable', 'Encender el autoentrenamiento', `El lazo despega desde ${h1(enc)} con ${id}${otrasTxt}. Conviene apagarlo desde ${apa === null ? 'más de 120 h' : h1(apa)}.`);
   if (q.D >= lo && hi - lo >= 0.5) return poner('bifurcacion', `Zona gris: transcribir ${h1(hi - q.D)} más para ir seguros`, `Las versiones no coinciden sobre el despegue: ${[[id, enc], ...otras].map(([x, d]) => `${x} dice desde ${h1(d)}`).join(' y ')}. Con ${h1(hi)} ya coinciden todas.`);
   return poner('alerta', `Transcribir ${h1(enc - q.D)} más antes de encender`, `El lazo despega desde ${h1(enc)} con ${id}${otrasTxt}. Antes de eso, encenderlo no baja el error los ${u} puntos que pide el criterio.`);
@@ -1658,7 +1726,7 @@ async function cargarDatos() {
 /* ===================== Navegación: dock de vidrio abajo, techo arriba y una vista por sección ===================== */
 // Cada sección tiene su enlace (#simulador, #experimentos, #m7…): el botón atrás funciona y se puede compartir.
 // Un enlace a un elemento de una sección (por ejemplo #man-3) abre esa sección y baja hasta él.
-const NOMBRE_VISTA = { inicio: 'Inicio', simulador: 'Simulador', experimentos: 'Experimentos', atlas: 'Atlas', m5: 'Versiones', m6: 'Literatura', m7: 'Métricas', verificacion: 'Verificación ×2', m8: 'Roadmap TRL', reporte: 'Reporte', m9: 'Ciencia abierta', manual: 'Manual de uso' };
+const NOMBRE_VISTA = { inicio: 'Inicio', simulador: 'Simulador', experimentos: 'Experimentos', control: 'Control', atlas: 'Atlas', m5: 'Versiones', m6: 'Literatura', m7: 'Métricas', verificacion: 'Verificación ×2', m8: 'Roadmap TRL', reporte: 'Reporte', m9: 'Ciencia abierta', manual: 'Manual de uso' };
 const VISTAS = [...document.querySelectorAll('.vista')], EN_BARRA = ['inicio', 'simulador', 'experimentos', 'reporte'];
 let VISTA = null, LISTO = false;
 function vistaDe(hash) {
@@ -1671,7 +1739,8 @@ function vistaDe(hash) {
 function alMostrar(v) {
   if (!LISTO) return;
   if (v === 'simulador' || v === 'm5') { VER_ANCHO++; programar(); }
-  else if (v === 'm6') pintarM6();
+  else if (v === 'm6') { pintarM6(); pintarValidacion(); }
+  else if (v === 'control') pintarControl();
   else if (v === 'experimentos') pintarExperimentos();
   else if (v === 'reporte') construirReporte();
   else if (v === 'manual') pintarManual();
@@ -1720,7 +1789,7 @@ function pintarM6() {
       <pre>${mv.ecuaciones}</pre>
       <p class="nota"><b>Parámetros.</b> ${par}.</p>
       <h3>Régimen</h3><p style="margin:0 0 12px">${lit ? lit.regimen : ''}</p>
-      <button class="boton-marca" id="bVerM5" type="button">Superponer ${id} con v1 en M5</button>
+      <button class="boton-marca" id="bVerM5" type="button">Superponer ${id} con v2 en M5</button>
     </div><div>
       <h3 style="margin-top:0">Test de reproducción</h3>
       <svg id="gRepro" viewBox="0 0 480 270" role="img" aria-label="Ecuación 7 de Gu y colaboradores frente a la figura 3a digitalizada"></svg>
@@ -1736,7 +1805,7 @@ function pintarM6() {
       margen: { l: 66, r: 24 }, xfmt: x => '10' + '⁰¹²³⁴⁵'[Math.round(Math.log10(x))], yfmt: y => fmt(y, 2), xlabel: 'D · horas de entrenamiento (escala logarítmica)', ylabel: 'WER normalizado',
       series: [{ x: Dl, y: Dl.map(D => mv.normalizado(D, p)), color: 'var(--marca-primario)', w: 2.4 }, { x: lit.puntos.map(q => q.D), y: lit.puntos.map(q => q.wer_norm), puntos: true, r: 6, color: 'var(--c1s)' }] });
   }
-  $('bVerM5').addEventListener('click', () => { estado.version = 'v1'; estado.comp = id; aControles(); dibujar(); TABS.activar('m5'); });
+  $('bVerM5').addEventListener('click', () => { estado.version = 'v2'; estado.comp = id; aControles(); dibujar(); TABS.activar('m5'); });
 }
 /* ===================== M7 · Métricas (leídas de data/metricas.json, escrito por scripts/calcular_metricas.js) ===================== */
 const PEOR = l => l.includes('rojo') ? 'rojo' : l.includes('ambar') ? 'ambar' : 'verde';
@@ -1746,7 +1815,7 @@ function pintarM7() {
   const M = DATOS.metricas;
   if (!M) { $('tMetricas').innerHTML = '<tr><td>Por calcular: falta data/metricas.json (node scripts/calcular_metricas.js)</td></tr>'; semaforo('M7', 'ambar', 'sin metricas.json'); return; }
   const ids = Object.keys(M.versiones).sort((a, b) => (REGISTRO[a].tipo === 'externa') - (REGISTRO[b].tipo === 'externa') || a.localeCompare(b));
-  const V = M.versiones, pc = 'por calcular';
+  const V = M.versiones, pc = 'por calcular', ref = V.v2 ? 'v2' : 'v1', conLazo = ids.filter(k => REGISTRO[k] && REGISTRO[k].lazo);
   const fila = (nombre, def, umbral, k, txt, script) => `<tr><td class="met"><b>${nombre}</b><div class="nota" style="margin:2px 0 0">${def}</div></td><td class="umb">${umbral}</td>${ids.map(id => `<td class="num" data-v="${id}">${celda(txt(V[id]), V[id].semaforos[k])}</td>`).join('')}<td class="nota scr">${script}</td></tr>`;
   $('tMetricas').innerHTML = `<tr><th>Métrica</th><th>Umbral</th>${ids.map(id => `<th>${id}</th>`).join('')}<th>Script</th></tr>`
     + fila('Error', '¿Cuánto se equivoca? Fold numérico frente al analítico; en lit, reproducción de la curva publicada', '< 1 %', 'error', v => v.error.valor === null ? pc : fmt(100 * v.error.valor, 3) + ' %', 'test_verificacion_x2 · test_m6')
@@ -1761,35 +1830,36 @@ function pintarM7() {
   for (const s of [0.25, 0.5, 0.75, 1]) el('polygon', { points: ejes.map((_, k) => pt(k, s).join(',')).join(' '), style: 'fill:none;stroke:var(--rejilla);stroke-width:1.2' }, svg);
   ejes.forEach((e, k) => { const [x, y] = pt(k, 1); el('line', { x1: cx, y1: cy, x2: x, y2: y, style: 'stroke:var(--rejilla)' }, svg); const [lx, ly] = pt(k, 1.2); const tx = el('text', { x: k === 3 ? cx - R - 8 : k === 1 ? cx + R + 8 : lx, y: ly + 5, 'text-anchor': k === 3 ? 'end' : k === 1 ? 'start' : 'middle', style: 'font-family:var(--fuente-ui);font-size:14px;font-weight:650;fill:var(--marca-primario);paint-order:stroke;stroke:var(--neutro-superficie);stroke-width:4px;stroke-linejoin:round' }, svg);
     if (e === 'utilidad') { el('tspan', { x: cx - R - 8, dy: '-0.5em' }, tx).textContent = NOMBRE[e]; el('tspan', { x: cx - R - 8, dy: '1.2em', style: 'font-size:12px;font-weight:600' }, tx).textContent = '(sin dato real)'; } else tx.textContent = NOMBRE[e]; });
-  const ESTILO = { v0: ['var(--texto-tenue)', 'none'], v1: ['var(--c1s)', 'none'] }, faltan = [];
+  const ESTILO = { v0: ['var(--texto-tenue)', 'none'], v1: ['var(--c1s)', 'none'], v2: ['var(--c1n)', 'none'] }, faltan = [];
   ids.forEach(id => {
-    const rd = V[id].radar, [col, dash] = ESTILO[id] || ['var(--c1n)', '7 5'];
+    const rd = V[id].radar, [col, dash] = ESTILO[id] || ['var(--c2s)', '7 5'];
     const pts = ejes.map((e, k) => rd[e] === null ? null : pt(k, Math.max(0, rd[e]))), ok = pts.filter(Boolean);
     ejes.forEach((e, k) => { if (rd[e] === null && !(e === 'utilidad' && V[id].utilidad.confianza_simulada) && REGISTRO[id].lazo) faltan.push(`${NOMBRE[e].toLowerCase()} de ${id}`); });
     if (ok.length >= 2) el('polygon', { points: ok.map(p => p.join(',')).join(' '), style: `fill:${col};fill-opacity:.10;stroke:${col};stroke-width:2.4;stroke-dasharray:${dash};stroke-linejoin:round` }, svg);
     ok.forEach(p => el('circle', { cx: p[0], cy: p[1], r: 3.5, style: `fill:${col}` }, svg));
   });
-  $('leyRadar').innerHTML = ids.map(id => { const [col, dash] = ESTILO[id] || ['var(--c1n)', '7 5']; return `<span><i style="border-color:${col};border-top-style:${dash === 'none' ? 'solid' : 'dashed'}"></i>${id}</span>`; }).join('') + `<span style="color:var(--alerta)">Utilidad sin dato real: la confianza de ${fmt(V.v1.utilidad.confianza || 0, 1)} de 5 es de una entrevista simulada y no se grafica. Robustez y utilidad no aplican a lit‑Gu2023 (no tiene autoentrenamiento).${faltan.length ? ' Por calcular: ' + faltan.join(', ') + '.' : ''}</span>`;
+  $('leyRadar').innerHTML = ids.map(id => { const [col, dash] = ESTILO[id] || ['var(--c2s)', '7 5']; return `<span><i style="border-color:${col};border-top-style:${dash === 'none' ? 'solid' : 'dashed'}"></i>${id}</span>`; }).join('') + `<span style="color:var(--alerta)">Utilidad sin dato real: la confianza de ${fmt(V[ref].utilidad.confianza || 0, 1)} de 5 es de una entrevista simulada y no se grafica. Robustez y utilidad no aplican a lit‑Gu2023 (no tiene autoentrenamiento).${faltan.length ? ' Por calcular: ' + faltan.join(', ') + '.' : ''}</span>`;
   svg.setAttribute('aria-label', 'Radar de desempeño. ' + ids.map(id => `${id}: ` + ejes.map(e => `${NOMBRE[e]} ${V[id].radar[e] === null ? 'por calcular' : fmt(V[id].radar[e], 2)}`).join(', ')).join('. '));
   // Utilidad
   const sl = V.v0 && V.v0.utilidad.frente_a_sin_lazo ? V.v0.utilidad.frente_a_sin_lazo.horas_sin_lazo : null, d = id => V[id].utilidad.decision, h = x => x === null ? '—' : fmt(x, 1) + ' h';
   $('tUtilidad').innerHTML = `<tr><th>Recomendación</th><th>sin lazo</th>${ids.map(id => `<th>${id}</th>`).join('')}</tr>
     <tr><td>Encender el autoentrenamiento desde</td><td class="num">—</td>${ids.map(id => `<td class="num">${h(d(id).D_encender)}</td>`).join('')}</tr>
-    <tr><td>Apagarlo desde (empieza a contaminar)</td><td class="num">—</td>${ids.map(id => `<td class="num">${h(d(id).D_apagar)}</td>`).join('')}</tr>
+    <tr><td>Apagarlo desde (en v0 y v1 contamina; en v2 deja de rendir)</td><td class="num">—</td>${ids.map(id => `<td class="num">${h(d(id).D_apagar)}</td>`).join('')}</tr>
     <tr><td>Encender desde, con parámetros ±20 % (percentiles 5 a 95)</td><td class="num">—</td>${ids.map(id => { const b = V[id].robustez.D_enc_lhs_h; return `<td class="num nowrap">${b ? `${fmt(b.p5, 1)} a ${fmt(b.p95, 1)} h` : '—'}</td>`; }).join('')}</tr>
     <tr><td>Horas transcritas para llegar al ${M.meta_wer_supuesto} % de WER</td><td class="num">${h(sl)}</td>${ids.map(id => `<td class="num">${d(id).horas_meta === null ? 'no llega en 120 h' : h(d(id).horas_meta)}</td>`).join('')}</tr>
     ${Object.entries(M.sensibilidad_meta).map(([W, s]) => `<tr><td>Ahorro frente a no usar el lazo si la meta es ${W} %</td><td class="num">${h(s.sin_lazo)} sin lazo</td>${ids.map(id => { if (!REGISTRO[id].lazo || s[id] === null || s.sin_lazo === null) return '<td class="num">—</td>'; const a = s.sin_lazo - s[id]; return `<td class="num">${a >= 0 ? fmt(a, 1) + ' h menos' : 'cuesta ' + fmt(-a, 1) + ' h más'}</td>`; }).join('')}</tr>`).join('')}`;
-  const u0 = V.v0.utilidad, u1 = V.v1.utilidad;
-  $('m7Utilidad').textContent = `La decisión cambia entre versiones. v0 recomienda encender desde ${h(u0.decision.D_encender)} y v1 desde ${h(u1.decision.D_encender)}: decidir con la versión equivocada cuesta ${h(u1.frente_a_otra_version.arrepentimiento_h)} transcritas. Frente a no usar el lazo, llegar al ${M.meta_wer_supuesto} % toma ${h(u0.frente_a_sin_lazo.arrepentimiento_h)} menos con v0 y ${h(u1.frente_a_sin_lazo.arrepentimiento_h)} menos con v1 (${h(sl)} sin lazo). El ahorro depende de la meta: si la meta cae después del apagado, como el 30 %, el lazo encendido cuesta horas de más. ${u1.frente_a_literatura ? u1.frente_a_literatura.nota + '.' : ''} La meta del ${M.meta_wer_supuesto} % es un supuesto que se acuerda con la comunidad. Confianza de quien decide: ${u1.confianza === null ? 'por calcular (falta la entrevista P‑DB‑12)' : fmt(u1.confianza, 1) + ' de 5 en una entrevista simulada con IA; no entra al radar hasta que responda la persona real'}.`;
+  const uR = V[ref].utilidad, encs = conLazo.map(k => d(k).D_encender).filter(x => x !== null);
+  $('m7Utilidad').textContent = `Las versiones difieren en ${h(Math.max(...encs) - Math.min(...encs))} sobre el despegue: ${conLazo.map(k => `${k} recomienda encender desde ${h(d(k).D_encender)}`).join(', ')}. Donde cambian es en el apagado. En v0 y v1 venía de un término de contaminación que la validación por rondas no respaldó, y en v2 es el punto desde el que el lazo rinde menos de ${M.umbrales.ayuda_pp} pp. Frente a no usar el lazo, llegar al ${M.meta_wer_supuesto} % toma ${h(uR.frente_a_sin_lazo.arrepentimiento_h)} menos con ${ref} (${h(sl)} sin lazo). ${uR.frente_a_literatura ? uR.frente_a_literatura.nota + '.' : ''} La meta del ${M.meta_wer_supuesto} % es un supuesto que se acuerda con la comunidad. Confianza de quien decide: ${uR.confianza === null ? 'por calcular (falta la entrevista P‑DB‑12)' : fmt(uR.confianza, 1) + ' de 5 en una entrevista simulada con IA; no entra al radar hasta que responda la persona real'}.`;
   // Robustez
-  const rb = V.v1.robustez, rb0 = V.v0.robustez, f = rb.familias;
-  const SIM = { a: 'a', alfa: 'α', c: 'c', U: 'U', phi: 'φ', kappa: 'κ' }, causas = Object.entries(rb.sensibilidad || {}).filter(([k, x]) => x.fallas !== null && Math.abs(x.fallas - x.pasan) >= 0.15).map(([k, x]) => `${SIM[k] || k} ${x.fallas < x.pasan ? 'bajo' : 'alto'}`);
-  $('m7Robustez').textContent = `Conclusión que se pone a prueba: ${rb.conclusion.toLowerCase()}, con una baja de al menos ${M.umbrales.ayuda_pp} pp (más que el error de medir el WER). En v1 se sostiene en ${f['numérico'].ok} de ${f['numérico'].total} casos de artefactos numéricos (el umbral se mueve ${fmt(100 * rb.desviacion_numerica_rel, 2)} %), en ${f['ida y vuelta'].ok} de ${f['ida y vuelta'].total} barrido de ida y vuelta y en ${f['parámetros ±20 %'].ok} de ${f['parámetros ±20 %'].total} combinaciones de parámetros ±20 %: R = ${fmt(rb.R, 2)} (v0: ${fmt(rb0.R, 2)}). El cálculo es robusto; lo frágil es la calibración. Los casos que fallan son aquellos en que el lazo casi no ayuda, y se concentran en ${causas.join(', ')}. Cuando sí despega, el umbral queda entre ${h(rb.D_enc_lhs_h.p5)} y ${h(rb.D_enc_lhs_h.p95)} (percentiles 5 y 95), y la histéresis aparece en el ${fmt(100 * rb.histeresis_lhs, 0)} % de los casos. Por eso el siguiente hito es calibrar α, c y κ con datos del ikun.`;
-  const peor = PEOR(['v0', 'v1'].flatMap(id => Object.values(V[id].semaforos)));
-  const sR = V.v1.semaforos.robustez, sU = V.v1.semaforos.utilidad;
+  const rb = V[ref].robustez, f = rb.familias, otrasR = conLazo.filter(k => k !== ref).map(k => `${k}: ${fmt(V[k].robustez.R, 2)}`).join(', '), seis = DATOS.validacion && DATOS.validacion.criterio_2_robustez.seis_ajustes_preregistrados[ref];
+  const SIM = { a: 'a', alfa: 'α', c: 'c', U: 'U', phi: 'φ', kappa: 'κ', gamma: 'γ' }, causas = Object.entries(rb.sensibilidad || {}).filter(([k, x]) => x.fallas !== null && Math.abs(x.fallas - x.pasan) >= 0.15).map(([k, x]) => `${SIM[k] || k} ${x.fallas < x.pasan ? 'bajo' : 'alto'}`);
+  $('m7Robustez').textContent = `Conclusión que se pone a prueba: ${rb.conclusion.toLowerCase()}, con una baja de al menos ${M.umbrales.ayuda_pp} pp (más que el error de medir el WER). En ${ref} se sostiene en ${f['numérico'].ok} de ${f['numérico'].total} casos de artefactos numéricos (el umbral se mueve ${fmt(100 * rb.desviacion_numerica_rel, 2)} %), en ${f['ida y vuelta'].ok} de ${f['ida y vuelta'].total} barrido de ida y vuelta y en ${f['parámetros ±20 %'].ok} de ${f['parámetros ±20 %'].total} combinaciones de parámetros ±20 %: R = ${fmt(rb.R, 2)} (${otrasR}). Los casos que fallan son aquellos en que el lazo casi no ayuda${causas.length ? ', y se concentran en ' + causas.join(', ') : ''}. Cuando sí despega, el umbral queda entre ${h(rb.D_enc_lhs_h.p5)} y ${h(rb.D_enc_lhs_h.p95)} (percentiles 5 y 95)${rb.histeresis_lhs ? `, y la histéresis aparece en el ${fmt(100 * rb.histeresis_lhs, 0)} % de los casos` : ''}.${seis ? ` La conclusión vale para un reconocedor entrenado desde cero. Con los seis ajustes publicados R baja a ${fmt(seis.R, 2)}, porque con un modelo preentrenado el lazo ayuda desde el inicio y no hay umbral que esperar.` : ''}`;
+  const peor = PEOR(conLazo.flatMap(id => Object.values(V[id].semaforos)));
+  const sR = V[ref].semaforos.robustez, sU = V[ref].semaforos.utilidad;
   // La pestaña dice si se cumple el mínimo P3.4 (las cuatro métricas con definición, umbral y semáforo); el valor de cada métrica va en su celda
-  const cuatro = ['v0', 'v1'].every(id => ['error', 'tiempo', 'robustez', 'utilidad'].every(k => V[id].semaforos[k]));
-  $('estM7').textContent = `P3.4 ${cuatro ? 'cumple' : 'incompleto'} · robustez R = ${fmt(rb.R, 2)} en ${TXT_S[sR]} · utilidad ${V.v1.utilidad.confianza_simulada ? 'simulada' : 'en ' + TXT_S[sU]}`; $('estM7').className = 'estado ' + (cuatro ? 'verde' : 'ambar');
+  const cuatro = conLazo.every(id => ['error', 'tiempo', 'robustez', 'utilidad'].every(k => V[id].semaforos[k]));
+  $('estM7').textContent = `P3.4 ${cuatro ? 'cumple' : 'incompleto'} · robustez R = ${fmt(rb.R, 2)} en ${TXT_S[sR]} · utilidad ${V[ref].utilidad.confianza_simulada ? 'simulada' : 'en ' + TXT_S[sU]}`; $('estM7').className = 'estado ' + (cuatro ? 'verde' : 'ambar');
+  pintarSensibilidad(ref);
   semaforo('M7', cuatro ? 'verde' : 'ambar', `las cuatro métricas con definición, umbral y semáforo; robustez R = ${fmt(rb.R, 2)} en ${TXT_S[sR]} (peor semáforo: ${TXT_S[peor]})`);
 }
 /* ===================== M8 · Roadmap TRL (leído de data/trl.json) ===================== */
@@ -1862,18 +1932,19 @@ function pintarCifras(q) {
   const id = estado.version, mv = REGISTRO[id], h = x => fmt(x, 1);
   const pon = (k, num, unidad, nota, tono) => { $(k).innerHTML = num === null ? '—' : `${num}<small>${unidad}</small>`; $(k).style.color = tono || ''; $(k + 'N').textContent = nota; };
   const con = mv.calibrada ? `con los datos de «${mv.experimento}»` : `con ${id}`;
-  if (!mv.lazo) { pon('cfEnc', null, '', `${id} no tiene lazo de autoentrenamiento`); pon('cfApa', null, '', 'elige v0, v1 o un experimento'); }
+  if (!mv.lazo) { pon('cfEnc', null, '', `${id} no tiene lazo de autoentrenamiento`); pon('cfApa', null, '', 'elige v2 o un experimento'); }
   else {
     const enc = decEnc(id, q), apa = decApa(id, q);
     pon('cfEnc', enc === null ? null : h(enc), 'h', enc === null ? `con un filtro de ${fmt(q.theta, 0)} % no despega entre 3 y 120 h` : `${con} y un filtro de ${fmt(q.theta, 0)} %`);
-    pon('cfApa', apa === null ? null : h(apa), 'h', apa === null ? 'no empieza a empeorar antes de 120 h' : `desde ahí empieza a subir el error · ${con}`);
+    pon('cfApa', apa === null ? null : h(apa), 'h', apa === null ? 'sigue rindiendo hasta las 120 h' : mv.apagar === 'rinde' ? `desde ahí rinde menos de ${fmt(T.M7.UMBRALES.ayuda_pp, 0)} puntos · ${con}` : `desde ahí empieza a subir el error · ${con}`);
   }
-  const M = DATOS.metricas, v1 = M && M.versiones && M.versiones.v1;
+  // Ahorro y robustez salen de metricas.json: de la versión elegida si está ahí y, si no, de la validada
+  const M = DATOS.metricas, ref = M && M.versiones && (M.versiones[id] && mv.lazo ? id : M.versiones.v2 ? 'v2' : 'v1'), v1 = ref && M.versiones[ref];
   if (v1) {
     const ah = v1.utilidad.frente_a_sin_lazo;
-    pon('cfAho', ah ? h(ah.arrepentimiento_h) : null, 'h', `para llegar al ${M.meta_wer_supuesto} % de WER, frente a no usar el lazo · v1, data/metricas.json`);
+    pon('cfAho', ah ? h(ah.arrepentimiento_h) : null, 'h', `para llegar al ${M.meta_wer_supuesto} % de WER, frente a no usar el lazo · ${ref}, data/metricas.json`);
     const s = v1.semaforos.robustez;
-    pon('cfR', fmt(v1.robustez.R, 2), '', `${TXT_S[s]}: la meta es ${fmt(M.umbrales.robustez_verde, 1)} · v1, data/metricas.json`, TONO_S[s]);
+    pon('cfR', fmt(v1.robustez.R, 2), '', `${TXT_S[s]}: la meta es ${fmt(M.umbrales.robustez_verde, 1)} · ${ref}, data/metricas.json`, TONO_S[s]);
   }
 }
 // Los selectores se llenan del registro también cuando llega una versión calibrada o se quita
@@ -1904,7 +1975,7 @@ function calcularExp(e) {
   e.boot = e.aj.ok ? T.M10.bootstrap(e.puntos, e.aj) : null;
   e.avisos = T.M10.diagnostico(e.aj);
   if (FIJAR_C && cS >= wmin && e.aj.ok) e.avisos.unshift({ nivel: 'ambar', texto: `El piso supuesto (${fmt(cS, 2)} %) no es menor que el error más bajo de este experimento, así que se ajustó libre.` });
-  e.id = e.aj.ok ? T.M10.registrarCalibrada(e, e.aj).id : null;
+  e.id = e.aj.ok ? T.M10.registrarCalibrada(e, e.aj, 'v2').id : null;
 }
 function agregarExp(d) {
   const e = { clave: claveUnica(d.clave || d.nombre), nombre: String(d.nombre || 'Experimento').slice(0, 60), cita: d.cita || '', ejemplo: !!d.ejemplo,
@@ -1922,8 +1993,8 @@ function cargarExps() {
 }
 function trasCambioExps(anuncio) {
   CACHE.clear(); DIB.bif = DIB.comp = null; guardarExps(); llenarSelectores(); pintarChipsEj();
-  if (!REGISTRO[estado.version]) estado.version = 'v1';
-  if (estado.comp && !REGISTRO[estado.comp]) estado.comp = 'v0';
+  if (!REGISTRO[estado.version]) estado.version = 'v2';
+  if (estado.comp && !REGISTRO[estado.comp]) estado.comp = 'v1';
   aControles(); dibujar(); pintarExperimentos(true);
   if (anuncio) $('anuncio').textContent = anuncio;
 }
@@ -1934,7 +2005,7 @@ function quitarExp(clave) {
 }
 function usarExp(clave) {
   const e = EXPS.find(x => x.clave === clave); if (!e || !e.id) return;
-  if (estado.version !== e.id) { estado.comp = REGISTRO[estado.version] && !REGISTRO[estado.version].calibrada ? estado.version : 'v1'; estado.version = e.id; }
+  if (estado.version !== e.id) { estado.comp = REGISTRO[estado.version] && !REGISTRO[estado.version].calibrada ? estado.version : 'v2'; estado.version = e.id; }
   aControles(); dibujar(); pintarExperimentos(true);
   $('anuncio').textContent = `El simulador usa ahora los datos de «${e.nombre}».`;
   location.hash = '#simulador';
@@ -2057,7 +2128,7 @@ function dibujarAlfa() {
 // Qué cambia en la decisión con cada experimento, con el filtro y las palabras del simulador
 function pintarDecExp() {
   const q = { D: estado.D, theta: estado.theta, s: estado.s, N: estado.N }, h = x => x === null ? '—' : `${fmt(x, 1)} h`;
-  const filas = [{ nombre: 'Supuesto del registro', sub: 'v1 · náhuatl, Shi et al. (2021)', id: 'v1', color: 'var(--texto-tenue)' }, ...EXPS.filter(e => e.id).map(e => ({ nombre: e.nombre, sub: e.cita, id: e.id, color: e.color, act: e.id === estado.version }))];
+  const filas = [{ nombre: 'Supuesto del registro', sub: 'v2 · náhuatl, Shi et al. (2021)', id: 'v2', color: 'var(--texto-tenue)' }, ...EXPS.filter(e => e.id).map(e => ({ nombre: e.nombre, sub: e.cita, id: e.id, color: e.color, act: e.id === estado.version }))];
   $('tDecExp').innerHTML = '<tr><th>Experimento</th><th>α</th><th>c</th><th>a</th><th>El lazo despega desde</th><th>Conviene apagarlo desde</th></tr>' + filas.map(f => {
     const p = T.defaults(f.id), enc = decEnc(f.id, q), apa = decApa(f.id, q);
     return `<tr${f.act ? ' class="actual"' : ''}><td><span class="punto" style="--tono:${f.color}"></span><b>${escHTML(f.nombre)}</b>${f.act ? ' · en el simulador' : ''}<div class="nota" style="margin:2px 0 0">${escHTML(f.sub || '')}</div></td><td class="num">${fmt(p.alfa, 3)}</td><td class="num">${fmt(p.c, 2)} %</td><td class="num">${fmt(p.a, 1)}</td><td class="num">${enc === null ? 'no despega' : h(enc)}</td><td class="num">${apa === null ? 'después de 120 h' : h(apa)}</td></tr>`;
@@ -2109,7 +2180,7 @@ function construirReporte() {
   const M = DATOS.metricas, V = M ? M.versiones : {}, T8 = DATOS.trl;
   const f8 = x => new Date(x + 'T12:00:00').toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
   const verif = Object.values(VERIF).map(v => `<tr><td>${escHTML(v.id)}</td><td>${v.filas.length ? v.filas.map(f => `${escHTML(f.n.replace(/, .*$/, ''))}: ${fmt(f.a, 3)} h frente a ${fmt(f.m, 3)} h (${fmt(100 * f.err, 2)} %)`).join('<br>') : 'sin dos folds entre 5 y 25 h'}</td><td class="${!v.filas.length ? '' : v.pasa ? 'pasa' : 'falla'}">${!v.filas.length ? '—' : v.pasa ? 'PASA' : 'FALLA'}</td></tr>`).join('');
-  const met = M ? ['v0', 'v1'].filter(k => V[k]).map(k => `<tr><td>${k}</td><td class="num">${fmt(100 * V[k].error.valor, 3)} %</td><td class="num">${fmt(1000 * V[k].tiempo.t50_s, 1)} ms</td><td class="num">R = ${fmt(V[k].robustez.R, 2)} (${TXT_S[V[k].semaforos.robustez]})</td><td class="num">${V[k].utilidad.confianza === null ? '—' : fmt(V[k].utilidad.confianza, 1) + ' de 5' + (V[k].utilidad.confianza_simulada ? ' (simulada)' : '')}</td></tr>`).join('') : '';
+  const met = M ? ['v0', 'v1', 'v2'].filter(k => V[k]).map(k => `<tr><td>${k}</td><td class="num">${fmt(100 * V[k].error.valor, 3)} %</td><td class="num">${fmt(1000 * V[k].tiempo.t50_s, 1)} ms</td><td class="num">R = ${fmt(V[k].robustez.R, 2)} (${TXT_S[V[k].semaforos.robustez]})</td><td class="num">${V[k].utilidad.confianza === null ? '—' : fmt(V[k].utilidad.confianza, 1) + ' de 5' + (V[k].utilidad.confianza_simulada ? ' (simulada)' : '')}</td></tr>`).join('') : '';
   const exps = EXPS.map(e => { const a = e.aj, enc = e.id ? decEnc(e.id, q) : null, apa = e.id ? decApa(e.id, q) : null, b = e.boot;
     return `<tr><td><span class="punto" style="--tono:${e.color}"></span><b>${escHTML(e.nombre)}</b><div class="nota" style="margin:0">${e.puntos.length} puntos, ${rangoD(e)}${e.cita ? ' · ' + escHTML(e.cita) : ''}</div></td><td class="num">${a.ok ? fmt(a.alfa, 3) + (b && b.alfa ? `<br><span class="nota">${fmt(b.alfa[0], 2)}–${fmt(b.alfa[1], 2)}</span>` : '') : '—'}</td><td class="num">${a.ok ? fmt(a.c, 2) + ' %' + (a.cFijo ? ' (fijo)' : '') : '—'}</td><td class="num">${a.ok ? fmt(a.rmse, 2) + ' pp' : '—'}</td><td class="num">${enc === null ? 'no despega' : fmt(enc, 1) + ' h'}</td><td class="num">${apa === null ? '> 120 h' : fmt(apa, 1) + ' h'}</td></tr>`; }).join('');
   const C = id.credito || {}, rel = id.release_tablero;
@@ -2134,6 +2205,7 @@ function construirReporte() {
     <section class="rep-sec"><h2><i>4</i>Evidencia</h2>
       <h3>Verificación ×2</h3><table><tr><th>Versión</th><th>Umbral analítico frente al numérico</th><th></th></tr>${verif || '<tr><td colspan="3">En curso</td></tr>'}</table>
       ${met ? `<h3>Métricas (data/metricas.json, ${escHTML(M.fecha || '')})</h3><table><tr><th>Versión</th><th>Error</th><th>Tiempo t50</th><th>Robustez</th><th>Utilidad</th></tr>${met}</table>` : ''}
+      ${DATOS.validacion ? `<h3>Validación por rondas</h3><p>${escHTML(textoValidacion())}</p>` : ''}
       ${T8 ? `<h3>Roadmap TRL</h3><p><b>TRL actual: ${T8.actual}.</b> ${escHTML((T8.auditoria || '').replace(/^TRL \d+:\s*/, ''))}</p><table><tr><th>Hito</th><th>Criterio</th><th>Fecha</th></tr>${T8.hitos.map((x, i) => `<tr><td>${i + 1} · TRL ${x.trl}</td><td>${escHTML(x.criterio)}</td><td class="nowrap">${f8(x.fecha)}</td></tr>`).join('')}</table>` : ''}</section>
     <section class="rep-sec"><h2><i>5</i>Cómo citar y límites</h2>
       ${C.cita ? `<p>${escHTML(C.cita.replace('versión de la release del tablero', `versión ${rel}`))}</p>` : ''}
@@ -2175,12 +2247,101 @@ function pintarManual() {
   marcarTablas();
 }
 
+/* ===================== Validación por rondas (data/validacion_trl4.json) ===================== */
+function textoValidacion() {
+  const V = DATOS.validacion, c = V.criterio_1_prediccion, u = V.v2_una_ronda, r = V.criterio_2_robustez;
+  return `Con el parámetro del lazo calibrado solo en la ronda 1 de Bartelds et al. (2023), v1 predice las rondas 2 y 3 con ${fmt(c.v1.mae_pp, 2)} pp de error y v2 con ${fmt(c.v2.mae_pp, 2)} pp (el criterio preregistrado es de 2 pp o menos). El mismo γ predice ${u.prueba.n} experimentos de una ronda en cuatro lenguas con ${fmt(u.prueba.mae_pp, 2)} pp de error medio. Robustez con parámetros ±20 %: R = ${fmt(r.parametros_mas_menos_20.v2.R, 2)}. Con los seis ajustes publicados R = ${fmt(r.seis_ajustes_preregistrados.v2.R, 2)}: el umbral de horas vale para un reconocedor entrenado desde cero y no para uno preentrenado.`;
+}
+function pintarValidacion() {
+  const V = DATOS.validacion; if (!V) { $('estVal').textContent = 'por calcular'; return; }
+  const c = V.criterio_1_prediccion, u = V.v2_una_ronda, r = V.criterio_2_robustez, R1 = c.v1.rondas, R2 = c.v2.rondas, n = R1.map(x => x.ronda);
+  $('valIntro').textContent = `${V.fuente.metodo}. El parámetro del lazo se calibra solo con la ronda 1 y las rondas 2 y 3 quedan para predecir. Criterio fijado el 14-dic, antes de calcular: error medio de 2 pp o menos.`;
+  const ys = [...R1, ...R2].flatMap(x => [x.observado, x.predicho]), y0 = Math.floor(Math.min(...ys) / 2) * 2 - 2, y1 = Math.ceil(Math.max(...ys) / 2) * 2 + 2;
+  grafica($('gVal'), { xlim: [-0.2, 3.2], ylim: [y0, y1], xticks: n, yticks: rango(y0, y1, 2), xlabel: 'Ronda de autoentrenamiento', ylabel: 'WER (%)', series: [
+    { x: n, y: R1.map(x => x.predicho), color: 'var(--c1s)', w: 2.4, dash: '6 5' }, { x: n, y: R1.map(x => x.predicho), puntos: true, r: 3.6, color: 'var(--c1s)' },
+    { x: n, y: R2.map(x => x.predicho), color: 'var(--c1n)', w: 3 }, { x: n, y: R2.map(x => x.predicho), puntos: true, r: 4, color: 'var(--c1n)' },
+    { x: n, y: R1.map(x => x.observado), puntos: true, r: 6, color: 'var(--marca-primario)' }] });
+  $('leyVal').innerHTML = `<span><i style="border-color:var(--marca-primario);border-top-style:dotted;border-top-width:6px"></i>observado</span><span><i style="border-color:var(--c1s);border-top-style:dashed"></i>v1 predice · ${fmt(c.v1.mae_pp, 2)} pp</span><span><i style="border-color:var(--c1n)"></i>v2 predice · ${fmt(c.v2.mae_pp, 2)} pp</span>`;
+  $('gVal').setAttribute('aria-label', 'Error por ronda. ' + R1.map((x, i) => `Ronda ${x.ronda}: observado ${fmt(x.observado)} %, v1 ${fmt(x.predicho)} %, v2 ${fmt(R2[i].predicho)} %`).join('. '));
+  const pasa = b => `<span class="${b ? 'pasa-t' : 'falla-t'}">${b ? 'pasa' : 'no pasa'}</span>`;
+  $('tVal').innerHTML = `<tr><th>Ronda</th><th>Observado</th><th>v1</th><th>v2</th></tr>` + R1.map((x, i) => `<tr><td>${x.ronda} <span class="nota">· ${x.uso}</span></td><td class="num">${fmt(x.observado)} %</td><td class="num">${fmt(x.predicho)} %</td><td class="num">${fmt(R2[i].predicho)} %</td></tr>`).join('')
+    + `<tr><td><b>Error medio, rondas 2 y 3</b></td><td class="num">≤ 2 pp</td><td class="num">${fmt(c.v1.mae_pp, 2)} pp · ${pasa(c.v1.pasa)}</td><td class="num">${fmt(c.v2.mae_pp, 2)} pp · ${pasa(c.v2.pasa)}</td></tr>`
+    + c.v2.replicas.map(x => `<tr><td>Réplica de v2 · ${x.conjunto} <span class="nota">· figura ${x.figura}</span></td><td class="num">≤ 2 pp</td><td class="num">—</td><td class="num">${fmt(x.mae_rondas_2_y_3_pp, 2)} pp · ${pasa(x.mae_rondas_2_y_3_pp <= 2)}</td></tr>`).join('');
+  $('notaVal').textContent = `v1 calibra κ = ${fmt(c.v1.calibrado.kappa, 3)} y v2 calibra γ = ${fmt(c.v2.calibrado.gamma, 3)}. ${c.v1.lectura} Datos: ${V.fuente.datos}.`;
+  $('tVal1').innerHTML = `<tr><th>Lengua</th><th>Transcrito</th><th>Sin lazo</th><th>Con lazo, observado</th><th>v2 predice</th><th>Error</th></tr>` + u.prueba.filas.map(x => `<tr><td>${escHTML(x.lengua)}</td><td class="num">${fmt(60 * x.D_h, 0)} min</td><td class="num">${fmt(x.sin_lazo)} %</td><td class="num">${fmt(x.observado)} %</td><td class="num">${fmt(x.predicho)} %</td><td class="num">${x.clave === 'gronings' && x.D_h === 0.4 ? 'calibra' : fmtSig(x.error_pp) + ' pp'}</td></tr>`).join('');
+  const g = Object.values(u.gamma_por_lengua), s6 = r.seis_ajustes_preregistrados;
+  $('notaVal1').textContent = `Error medio de ${fmt(u.prueba.mae_pp, 2)} pp en ${u.prueba.n} experimentos (máximo ${fmt(u.prueba.max_pp, 2)}) y de ${fmt(u.otras_lenguas.mae_pp, 2)} pp en las tres lenguas que no se usaron para calibrar. En el conjunto de desarrollo, ${fmt(u.desarrollo.mae_pp, 2)} pp, y con otro modelo de base, ${fmt(u.otro_modelo_base.mae_pp, 2)} pp (máximo ${fmt(u.otro_modelo_base.max_pp, 2)}). Calibrado con cada lengua por separado, γ sale entre ${fmt(Math.min(...g), 2)} y ${fmt(Math.max(...g), 2)}. La decisión «${u.acuerdo_decision.pregunta}» coincide con lo observado en ${u.acuerdo_decision.prueba.coinciden} de ${u.acuerdo_decision.prueba.total} experimentos de prueba y en ${u.acuerdo_decision.desarrollo.coinciden} de ${u.acuerdo_decision.desarrollo.total} de desarrollo. Salvedad: ${s6.lectura}`;
+  $('estVal').textContent = c.v2.pasa ? `v2 pasa · ${fmt(c.v2.mae_pp, 2)} pp · v1 no pasa` : 'no pasa'; $('estVal').className = 'estado ' + (c.v2.pasa ? 'verde' : 'rojo');
+  marcarTablas();
+}
+function pintarSensibilidad(ref) {
+  const S = DATOS.sensibilidad && DATOS.sensibilidad.versiones[ref]; if (!S) { $('tSens').innerHTML = '<tr><td>Por calcular: node scripts/sensibilidad.js</td></tr>'; return; }
+  const h = x => x === null ? 'no despega' : fmt(x, 1) + ' h', hp = S.hipercubo_publicado, hc = S.hipercubo_con_compuerta, v1 = DATOS.sensibilidad.versiones.v1;
+  $('tSens').innerHTML = `<tr><th>Parámetro de ${ref}</th><th>Despegue con −20 %</th><th>Despegue con +20 %</th><th>Apagado con −20 %</th><th>Apagado con +20 %</th></tr>`
+    + S.uno_a_la_vez.map(x => `<tr><td>${escHTML(x.nombre)}</td><td class="num">${h(x.menos20.encender_h)}</td><td class="num">${h(x.mas20.encender_h)}</td><td class="num">${x.menos20.apagar_h === null ? '—' : fmt(x.menos20.apagar_h, 1) + ' h'}</td><td class="num">${x.mas20.apagar_h === null ? '—' : fmt(x.mas20.apagar_h, 1) + ' h'}</td></tr>`).join('');
+  $('m7Sens').textContent = `Nominal de ${ref}: despega en ${fmt(S.nominal.encender_h, 1)} h y se apaga en ${fmt(S.nominal.apagar_h, 1)} h. Con todos los parámetros movidos a la vez fallan ${hp.fallan} de 200 combinaciones, y ${hc.fallan} si además se mueve la compuerta θ.`
+    + (v1 && ref !== 'v1' ? ` En v1 fallaban ${v1.hipercubo_publicado.fallan} de 200, todas porque el lazo no llegaba a bajar el error 2 pp (${fmt(v1.hipercubo_publicado.ayuda_maxima_en_los_que_fallan_pp.p50, 2)} pp de mediana), sobre todo con α bajo, c alto y κ alto.` : '') + ` Calculado por scripts/sensibilidad.js.`;
+}
+
+/* ===================== M11 · Control: lazo cerrado sobre v2 ===================== */
+const CTL = { meta: 35, kr: 0.5, dMax: 2, lengua: 0, kd: 0, ruido: false, retardo: false };
+function pintarControl() {
+  const C = T.M11, q = { ...NOMINAL }, p0 = T.defaults(C.ID), h = x => x === null ? '—' : fmt(x, 1);
+  const o = { meta: CTL.meta, kr: CTL.kr, dMax: CTL.dMax, kappaD: CTL.kd, ruido: CTL.ruido, retardo: CTL.retardo ? 1 : 0 };
+  const p = CTL.lengua ? { ...p0, alfa: p0.alfa * (1 + 0.15 * CTL.lengua), c: p0.c * (1 - 0.15 * CTL.lengua) } : p0;
+  $('cMeta').value = CTL.meta; $('cKr').value = CTL.kr; $('cLote').value = CTL.dMax; $('cKd').value = CTL.kd; $('cLengua').value = String(CTL.lengua); $('cRuido').checked = CTL.ruido; $('cRetardo').checked = CTL.retardo;
+  $('oMeta').textContent = `${fmt(CTL.meta)} %`; $('oKr').textContent = `kr = ${fmt(CTL.kr, 2)}`; $('oLote').textContent = `${fmt(CTL.dMax)} h`; $('oKd').textContent = `κd = ${fmt(CTL.kd, 2)}`;
+  const pon = (k, num, unidad, nota, tono) => { $(k).innerHTML = num === null ? '—' : `${num}<small>${unidad}</small>`; $(k).style.color = tono || ''; $(k + 'N').textContent = nota; };
+  const g = C.ganancia(q, p0, { meta: CTL.meta, kr: CTL.kr });
+  if (!g) { ['ccCer', 'ccAbi', 'ccSin', 'ccLazo'].forEach(k => pon(k, null, '', '')); $('cEstab').textContent = `Con los parámetros calibrados el modelo no llega a ${fmt(CTL.meta)} % antes de 120 h: la meta queda por debajo de lo alcanzable.`; $('gControl').textContent = ''; return; }
+  const cer = C.lazoCerrado(q, p, { ...o, K: g.K_h_pp }), abi = C.planAbierto(q, p, { ...o, Dplan: g.D_meta }), sin = T.M7.horasSinLazo(CTL.meta, p), tol = T.M7.UMBRALES.ayuda_pp;
+  const okC = cer.e <= CTL.meta + tol && cer.D < C.DEF.Dtope, okA = abi.e <= CTL.meta + tol;
+  pon('ccCer', h(cer.D), 'h', okC ? `llega a ${fmt(cer.e)} % en ${cer.ciclos} ciclos de medir y transcribir` : `no llega a la meta antes de ${C.DEF.Dtope} h: queda en ${fmt(cer.e)} %`, okC ? TONO_S.verde : TONO_S.rojo);
+  pon('ccAbi', fmt(abi.e), '%', `con las ${h(abi.D)} h que dice el modelo calibrado, sin volver a medir${okA ? '' : ' · no llega a la meta'}`, okA ? '' : TONO_S.rojo);
+  pon('ccSin', sin === null || sin > 999 ? null : h(sin), 'h', sin === null ? 'solo con horas a mano no se llega a la meta' : `para la misma meta solo con horas a mano${sin > cer.D ? ` · el control ahorra ${h(sin - cer.D)} h` : ''}`);
+  pon('ccLazo', cer.lazo_apagado ? 'Apagado' : 'Encendido', '', cer.lazo_apagado ? `porque ${cer.motivo}` : `${cer.rondas} rondas en total, sin que el error empeore`, cer.lazo_apagado ? TONO_S.ambar : '');
+  $('cEstab').textContent = `K = ${fmt(g.K_h_pp, 2)} h por punto de error. Cerca de la meta, lo que falta se encoge por ${fmt(g.valor_propio, 2)} en cada ciclo (1 − kr). ${CTL.kr < 1 ? 'Se acerca sin pasarse.' : CTL.kr < 2 ? 'Con kr mayor que 1 se pasa de la meta y transcribe horas de más.' : ''} Estable si 0 < kr < 2. Las horas no se devuelven, así que el lazo no puede oscilar. Planta: ${C.ID}, con θ = ${fmt(q.theta, 0)} % y N = ${q.N}.`;
+  // Gráfica: error contra horas, con la planta verdadera, la trayectoria del control y el plan fijo
+  const xmax = Math.ceil(Math.max(cer.D, abi.D, sin && sin < 60 ? sin : 0, 16) * 1.12 / 2) * 2, xs = []; for (let i = 0; i <= 140; i++) xs.push(C.DEF.D0 + (xmax - C.DEF.D0) * i / 140);
+  const oo = { ...o, ruido: false }, conL = xs.map(d => Math.min(90, C.rondas(d, q, p, { ...C.DEF, ...oo }, true, false).e)), sinL = xs.map(d => Math.min(90, T.H(d, p)));
+  const ymin = Math.floor((Math.min(CTL.meta, cer.e, abi.e, ...conL) - 3) / 5) * 5, ymax = 85;
+  grafica($('gControl'), { xlim: [0, xmax], ylim: [ymin, ymax], xticks: rango(0, xmax, xmax > 40 ? 10 : xmax > 20 ? 4 : 2), yticks: rango(ymin, ymax, 10), xlabel: 'Horas transcritas a mano', ylabel: 'WER (%)', series: [
+    { x: xs, y: sinL, color: 'var(--texto-tenue)', w: 1.8, dash: '2 6' }, { x: xs, y: conL, color: 'var(--c1s)', w: 2 },
+    { x: [0, xmax], y: [CTL.meta, CTL.meta], color: 'var(--estable)', w: 1.6, dash: '8 5' },
+    { x: cer.serie.map(s => s.D), y: cer.serie.map(s => s.e), color: 'var(--c1n)', w: 2.6 }, { x: cer.serie.map(s => s.D), y: cer.serie.map(s => s.e), puntos: true, r: 4.6, color: 'var(--c1n)' },
+    { x: [abi.D], y: [abi.e], puntos: true, r: 7, color: okA ? 'var(--estable)' : 'var(--inestable)' }] });
+  $('leyControl').innerHTML = `<span><i style="border-color:var(--c1n)"></i>con control · cada punto es una medición</span><span><i style="border-color:${okA ? 'var(--estable)' : 'var(--inestable)'};border-top-style:dotted;border-top-width:6px"></i>plan fijo</span><span><i style="border-color:var(--c1s)"></i>con autoentrenamiento</span><span><i style="border-color:var(--texto-tenue);border-top-style:dotted"></i>sin autoentrenamiento</span><span><i style="border-color:var(--estable);border-top-style:dashed"></i>meta</span>`;
+  $('notaControl').textContent = `Las dos curvas son la lengua tal como se eligió en las perillas. El control no las conoce: solo ve el error que mide en cada punto y con eso decide el siguiente lote. El plan fijo transcribe ${h(abi.D)} h, las que bastarían si la lengua fuera como la calibración.`;
+  $('gControl').setAttribute('aria-label', `Con control: ${cer.serie.map(s => `${fmt(s.D)} h, ${fmt(s.e)} %`).join('; ')}. Plan fijo: ${fmt(abi.D)} h, ${fmt(abi.e)} %.`);
+  // Robustez guardada (control.json) y FPIC
+  const D = DATOS.control;
+  if (D) {
+    const pc = x => fmt(100 * x, 0) + ' %', E = D.escenarios;
+    $('tControl').innerHTML = `<tr><th>Las 200 combinaciones de ±20 %, y además…</th><th>Llega con control</th><th>Llega con plan fijo</th><th>Horas de más con control</th><th>Ahorro frente a no usar el lazo</th><th>Apagó el lazo</th></tr>`
+      + E.map(e => `<tr><td>${escHTML(e.nombre.replace(/^Parámetros con ±20 %$/, 'nada más').replace(/^Además, /, '').replace(/^./, c => c.toLowerCase()))}</td><td class="num"><b>${pc(e.R_cerrado)}</b></td><td class="num">${pc(e.R_abierto)}</td><td class="num">${fmt(e.horas_de_mas_cerrado.p50, 1)} h</td><td class="num">${fmt(e.ahorro_frente_a_sin_lazo_h.p50, 1)} h</td><td class="num">${e.lazo_apagado} de 200</td></tr>`).join('');
+    $('notaRobCtl').textContent = `${D.criterio}. Horas de más y ahorro son medianas. El plan fijo se queda corto en ${E[0].abierto_se_queda_corto} casos y transcribe de más en ${E[0].abierto_transcribe_de_mas}. Con ruido, la regla de apagado se dispara por error en ${E[1].lazo_apagado} de 200 casos. Calculado por scripts/control.js con las perillas de fábrica.`;
+    const mn = Math.min(...E.map(e => e.R_cerrado));
+    $('estM11').textContent = `con control ${pc(E[0].R_cerrado)} · plan fijo ${pc(E[0].R_abierto)}`; $('estM11').className = 'estado ' + (mn >= 0.9 ? 'verde' : 'ambar');
+    const F = D.fpic;
+    $('cFpic').textContent = `${F.descripcion}. Ahí el punto fijo es e* = ${fmt(F.punto_fijo, 2)} % y la derivada del mapa es ${fmt(F.derivada, 2)}: como su valor absoluto pasa de 1, el error oscila ${fmt(F.amplitud_abierto_pp, 2)} pp sin asentarse. FPIC cambia el mapa a e(n+1) = (f(e(n)) + N·e*)/(N + 1), que equivale a renovar en cada ronda solo una parte 1/(N + 1) de las pseudoetiquetas. Hace falta N mayor que ${fmt(F.N_minimo, 2)}. Con N = ${F.N_usado} el valor propio baja a ${fmt(F.valor_propio_cerrado, 2)} y la oscilación desaparece. ${F.lectura}.`;
+  }
+  marcarTablas();
+}
+[['cMeta', 'meta'], ['cKr', 'kr'], ['cLote', 'dMax'], ['cKd', 'kd']].forEach(([id, k]) => $(id).addEventListener('input', ev => { CTL[k] = +ev.target.value; pintarControl(); }));
+$('cLengua').addEventListener('change', ev => { CTL.lengua = +ev.target.value; pintarControl(); });
+$('cRuido').addEventListener('change', ev => { CTL.ruido = ev.target.checked; pintarControl(); });
+$('cRetardo').addEventListener('change', ev => { CTL.retardo = ev.target.checked; pintarControl(); });
+$('bRobCtl').addEventListener('click', () => {
+  const r = T.M11.robustezControl({ ...NOMINAL }, { meta: CTL.meta, kr: CTL.kr, dMax: CTL.dMax, kappaD: CTL.kd, ruido: CTL.ruido, retardo: CTL.retardo ? 1 : 0 });
+  $('resRobCtl').textContent = `Con estas perillas, de 200 combinaciones de ±20 % el control llega a la meta en ${fmt(100 * r.R_cerrado, 0)} % y el plan fijo en ${fmt(100 * r.R_abierto, 0)} %. Horas de más con control: ${fmt(r.horas_de_mas_cerrado.p50, 1)} h de mediana y ${fmt(r.horas_de_mas_cerrado.p95, 1)} h en el percentil 95. Apagó el lazo en ${r.lazo_apagado} casos.`;
+});
+
 cargarDatos().then(D => {
   DATOS = D;
   T.M1.pintarM1(document, DATOS.identidad, DATOS.trl);
   pintarInicioTextos(); pintarSigla('es');
   cargarExps(); llenarSelectores(); pintarChipsEj();
-  pintarSemaforosBase(); pintarM6(); pintarM7(); pintarM8(); pintarLaminasM4(); pintarM9(); pintarAtlas(); pintarManual(); marcarTablas();
+  pintarSemaforosBase(); pintarM6(); pintarValidacion(); pintarM7(); pintarM8(); pintarLaminasM4(); pintarM9(); pintarAtlas(); pintarManual(); marcarTablas();
   aControles(); dibujar(); verificar();
   LISTO = true; mostrarVista(location.hash, false); alMostrar(VISTA);
 });

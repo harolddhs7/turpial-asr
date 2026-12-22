@@ -152,13 +152,14 @@
     poner('a', aj.a, `Ajuste a «${exp.nombre}» (${rango})`);
     poner('alfa', aj.alfa, `Ajuste a «${exp.nombre}»`);
     poner('c', aj.c, aj.cFijo ? 'Fijado por quien usa la Lente' : `Ajuste a «${exp.nombre}»`);
-    poner('kappa', T.calibrarKappa(T.valores(params)), 'Recalibrado con la misma reducción del 20,5 % de Bartelds et al. (2023), con los a, α y c de este experimento');
+    const conKappa = 'kappa' in params;   // v0 y v1 tienen κ, que depende de a, α y c; v2 no lo tiene y conserva su γ
+    if (conKappa) poner('kappa', T.calibrarKappa(T.valores(params)), 'Recalibrado con la misma reducción del 20,5 % de Bartelds et al. (2023), con los a, α y c de este experimento');
     const id = 'exp-' + exp.clave;
     return T.register(Object.assign({}, base, {
       id, params, calibrada: true, base: idBase, experimento: exp.nombre, fecha: new Date().toISOString().slice(0, 10),
       nombre: `${idBase} con los datos de «${exp.nombre}»`, corto: `${idBase} · ${exp.nombre}`,
-      supuestos: base.supuestos.concat(['Los datos cargados son del mismo tipo de reconocedor y miden el WER igual que el conjunto de validación', 'κ conserva la reducción del 20,5 % del gronings con los nuevos a, α y c']),
-      cambios: `No cambia ninguna ecuación de ${idBase}: usa a, α y c ajustados a «${exp.nombre}» (${rango}) y recalibra κ.`,
+      supuestos: base.supuestos.concat(['Los datos cargados son del mismo tipo de reconocedor y miden el WER igual que el conjunto de validación', conKappa ? 'κ conserva la reducción del 20,5 % del gronings con los nuevos a, α y c' : 'γ, medido en el gronings, vale también para este reconocedor']),
+      cambios: `No cambia ninguna ecuación de ${idBase}: usa a, α y c ajustados a «${exp.nombre}» (${rango})${conKappa ? ' y recalibra κ' : ' y conserva γ'}.`,
       fuente: `Datos cargados en la Lente: ${exp.cita || 'experimento propio'}`
     }));
   }

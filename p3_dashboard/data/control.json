@@ -1,0 +1,622 @@
+{
+ "fecha": "2026-12-21",
+ "version": "v2",
+ "pedido": "Ficha T3, sección 8: modelo controlado (lazo cerrado)",
+ "lazo": {
+  "variable_controlada": "Error del reconocedor e (WER), medido en cada ciclo",
+  "referencia": "Meta de error e* = 35 % (supuesto; la fija quien decide)",
+  "perillas": "Horas que se piden transcribir a mano en cada ciclo y el interruptor del autoentrenamiento",
+  "perturbaciones": "Parámetros distintos a los calibrados (a, α, c, U y γ con ±20 %), contaminación no modelada, ruido y retardo de la medición",
+  "ley": "D(k+1) = D(k) + sat(K·(y(k) − e*)), con el lote entre 0,25 y 2 h. El lazo se apaga si el error medido sube dos rondas seguidas o queda peor que antes de encenderlo",
+  "ecuacion_lazo_cerrado": "D(k+1) = D(k) + K·(E(D(k)) − e*),  E(D) = c + a·[D·(1 + g·U/D)^γ]^(−α)",
+  "costo": "Horas de transcripción de la comunidad"
+ },
+ "estabilidad": {
+  "punto_fijo_D_h": 11.65,
+  "pendiente_pp_por_h": -1.3382,
+  "ganancia_K_h_por_pp": 0.3736,
+  "ganancia_relativa_kr": 0.5,
+  "valor_propio": 0.5,
+  "condicion": "Estable si 0 < kr < 2, con kr = K·|E′(D*)|. Las horas no se devuelven, así que la perilla satura en cero y el lazo no puede oscilar: lo que se paga por una ganancia alta son horas de más",
+  "valor_propio_medido": [
+   {
+    "kr": 0.25,
+    "previsto": 0.75,
+    "medido": 0.7478
+   },
+   {
+    "kr": 0.5,
+    "previsto": 0.5,
+    "medido": 0.4957
+   },
+   {
+    "kr": 0.75,
+    "previsto": 0.25,
+    "medido": 0.2435
+   }
+  ]
+ },
+ "nominal": {
+  "cerrado": {
+   "horas": 11.63,
+   "error": 34.98,
+   "ciclos": 7,
+   "rondas": 31,
+   "serie": [
+    {
+     "ciclo": 0,
+     "D_h": 3,
+     "error": 80.2,
+     "lazo": false
+    },
+    {
+     "ciclo": 1,
+     "D_h": 5,
+     "error": 60.6,
+     "lazo": true
+    },
+    {
+     "ciclo": 2,
+     "D_h": 7,
+     "error": 51.15,
+     "lazo": true
+    },
+    {
+     "ciclo": 3,
+     "D_h": 9,
+     "error": 45.26,
+     "lazo": true
+    },
+    {
+     "ciclo": 4,
+     "D_h": 11,
+     "error": 36.01,
+     "lazo": true
+    },
+    {
+     "ciclo": 5,
+     "D_h": 11.38,
+     "error": 35.34,
+     "lazo": true
+    },
+    {
+     "ciclo": 6,
+     "D_h": 11.63,
+     "error": 34.98,
+     "lazo": true
+    }
+   ]
+  },
+  "abierto": {
+   "horas": 11.65,
+   "error": 34.95,
+   "sin_lazo": 40.62
+  }
+ },
+ "caso_desfavorable": {
+  "descripcion": "α 15 % menor y c 15 % mayor que los calibrados",
+  "cerrado": {
+   "horas": 28.19,
+   "error": 35,
+   "ciclos": 24,
+   "serie": [
+    {
+     "ciclo": 0,
+     "D_h": 3,
+     "error": 90.83,
+     "lazo": false
+    },
+    {
+     "ciclo": 1,
+     "D_h": 5,
+     "error": 71.55,
+     "lazo": true
+    },
+    {
+     "ciclo": 2,
+     "D_h": 7,
+     "error": 61.8,
+     "lazo": true
+    },
+    {
+     "ciclo": 3,
+     "D_h": 9,
+     "error": 55.74,
+     "lazo": true
+    },
+    {
+     "ciclo": 4,
+     "D_h": 11,
+     "error": 51.53,
+     "lazo": true
+    },
+    {
+     "ciclo": 5,
+     "D_h": 13,
+     "error": 48.39,
+     "lazo": true
+    },
+    {
+     "ciclo": 6,
+     "D_h": 15,
+     "error": 45.92,
+     "lazo": true
+    },
+    {
+     "ciclo": 7,
+     "D_h": 17,
+     "error": 43.83,
+     "lazo": true
+    },
+    {
+     "ciclo": 8,
+     "D_h": 19,
+     "error": 41.92,
+     "lazo": true
+    },
+    {
+     "ciclo": 9,
+     "D_h": 21,
+     "error": 39.9,
+     "lazo": true
+    },
+    {
+     "ciclo": 10,
+     "D_h": 22.83,
+     "error": 37.97,
+     "lazo": true
+    },
+    {
+     "ciclo": 11,
+     "D_h": 23.94,
+     "error": 37.05,
+     "lazo": true
+    },
+    {
+     "ciclo": 12,
+     "D_h": 24.71,
+     "error": 36.57,
+     "lazo": true
+    },
+    {
+     "ciclo": 13,
+     "D_h": 25.29,
+     "error": 36.23,
+     "lazo": true
+    },
+    {
+     "ciclo": 14,
+     "D_h": 25.76,
+     "error": 36,
+     "lazo": true
+    },
+    {
+     "ciclo": 15,
+     "D_h": 26.13,
+     "error": 35.82,
+     "lazo": true
+    },
+    {
+     "ciclo": 16,
+     "D_h": 26.43,
+     "error": 35.68,
+     "lazo": true
+    },
+    {
+     "ciclo": 17,
+     "D_h": 26.69,
+     "error": 35.57,
+     "lazo": true
+    },
+    {
+     "ciclo": 18,
+     "D_h": 26.94,
+     "error": 35.48,
+     "lazo": true
+    },
+    {
+     "ciclo": 19,
+     "D_h": 27.19,
+     "error": 35.37,
+     "lazo": true
+    },
+    {
+     "ciclo": 20,
+     "D_h": 27.44,
+     "error": 35.28,
+     "lazo": true
+    },
+    {
+     "ciclo": 21,
+     "D_h": 27.69,
+     "error": 35.18,
+     "lazo": true
+    },
+    {
+     "ciclo": 22,
+     "D_h": 27.94,
+     "error": 35.09,
+     "lazo": true
+    },
+    {
+     "ciclo": 23,
+     "D_h": 28.19,
+     "error": 35,
+     "lazo": true
+    }
+   ]
+  },
+  "abierto": {
+   "horas": 11.65,
+   "error": 50.42
+  },
+  "horas_sin_lazo": 36.08
+ },
+ "criterio": "Un caso se sostiene si termina con el error en la meta o por debajo, con una tolerancia de 2 pp, antes de 120 h",
+ "escenarios": [
+  {
+   "clave": "parametros",
+   "nombre": "Parámetros con ±20 %",
+   "R_cerrado": 1,
+   "R_abierto": 0.57,
+   "abierto_se_queda_corto": 86,
+   "abierto_transcribe_de_mas": 81,
+   "error_final_cerrado": {
+    "p5": 31.87,
+    "p50": 34.75,
+    "p95": 34.98
+   },
+   "error_final_abierto": {
+    "p5": 27.55,
+    "p50": 35.31,
+    "p95": 50.53
+   },
+   "horas_cerrado": {
+    "p5": 7,
+    "p50": 12.26,
+    "p95": 26.18
+   },
+   "horas_de_mas_cerrado": {
+    "p5": 0,
+    "p50": 0.19,
+    "p95": 1.62
+   },
+   "ahorro_frente_a_sin_lazo_h": {
+    "p5": 2.31,
+    "p50": 4.85,
+    "p95": 7.54
+   },
+   "ciclos": {
+    "p5": 3,
+    "p50": 6,
+    "p95": 23
+   },
+   "rondas": {
+    "p5": 9,
+    "p50": 23,
+    "p95": 80
+   },
+   "lazo_apagado": 0
+  },
+  {
+   "clave": "ruido",
+   "nombre": "Además, ruido al medir el error (N = 1000 palabras)",
+   "R_cerrado": 0.97,
+   "R_abierto": 0.57,
+   "abierto_se_queda_corto": 86,
+   "abierto_transcribe_de_mas": 81,
+   "error_final_cerrado": {
+    "p5": 31.87,
+    "p50": 34.55,
+    "p95": 36.52
+   },
+   "error_final_abierto": {
+    "p5": 27.55,
+    "p50": 35.31,
+    "p95": 50.53
+   },
+   "horas_cerrado": {
+    "p5": 7,
+    "p50": 12.38,
+    "p95": 26.71
+   },
+   "horas_de_mas_cerrado": {
+    "p5": -1.85,
+    "p50": 0.47,
+    "p95": 3.49
+   },
+   "ahorro_frente_a_sin_lazo_h": {
+    "p5": 1.74,
+    "p50": 4.56,
+    "p95": 9.11
+   },
+   "ciclos": {
+    "p5": 3,
+    "p50": 6,
+    "p95": 17
+   },
+   "rondas": {
+    "p5": 5,
+    "p50": 19,
+    "p95": 50
+   },
+   "lazo_apagado": 15
+  },
+  {
+   "clave": "retardo",
+   "nombre": "Además, la medición llega un ciclo tarde",
+   "R_cerrado": 1,
+   "R_abierto": 0.57,
+   "abierto_se_queda_corto": 86,
+   "abierto_transcribe_de_mas": 81,
+   "error_final_cerrado": {
+    "p5": 31.67,
+    "p50": 33.98,
+    "p95": 34.97
+   },
+   "error_final_abierto": {
+    "p5": 27.55,
+    "p50": 35.31,
+    "p95": 50.53
+   },
+   "horas_cerrado": {
+    "p5": 7,
+    "p50": 13,
+    "p95": 26.12
+   },
+   "horas_de_mas_cerrado": {
+    "p5": 0.02,
+    "p50": 0.7,
+    "p95": 1.86
+   },
+   "ahorro_frente_a_sin_lazo_h": {
+    "p5": 2.15,
+    "p50": 4.42,
+    "p95": 7.48
+   },
+   "ciclos": {
+    "p5": 3,
+    "p50": 6,
+    "p95": 19
+   },
+   "rondas": {
+    "p5": 9,
+    "p50": 19,
+    "p95": 61
+   },
+   "lazo_apagado": 0
+  },
+  {
+   "clave": "ruido_y_retardo",
+   "nombre": "Ruido y retardo a la vez",
+   "R_cerrado": 0.97,
+   "R_abierto": 0.57,
+   "abierto_se_queda_corto": 86,
+   "abierto_transcribe_de_mas": 81,
+   "error_final_cerrado": {
+    "p5": 31.05,
+    "p50": 34,
+    "p95": 36.08
+   },
+   "error_final_abierto": {
+    "p5": 27.55,
+    "p50": 35.31,
+    "p95": 50.53
+   },
+   "horas_cerrado": {
+    "p5": 7,
+    "p50": 13,
+    "p95": 27.37
+   },
+   "horas_de_mas_cerrado": {
+    "p5": -1.71,
+    "p50": 1.06,
+    "p95": 4.52
+   },
+   "ahorro_frente_a_sin_lazo_h": {
+    "p5": 1.49,
+    "p50": 4.03,
+    "p95": 9.11
+   },
+   "ciclos": {
+    "p5": 3,
+    "p50": 6,
+    "p95": 16
+   },
+   "rondas": {
+    "p5": 5,
+    "p50": 18,
+    "p95": 39
+   },
+   "lazo_apagado": 15
+  },
+  {
+   "clave": "contaminacion",
+   "nombre": "Además, una contaminación que el modelo no tiene (κd = 0,37, la de v1)",
+   "R_cerrado": 1,
+   "R_abierto": 0.63,
+   "abierto_se_queda_corto": 74,
+   "abierto_transcribe_de_mas": 87,
+   "error_final_cerrado": {
+    "p5": 34.12,
+    "p50": 34.91,
+    "p95": 34.99
+   },
+   "error_final_abierto": {
+    "p5": 27.96,
+    "p50": 35.24,
+    "p95": 44.3
+   },
+   "horas_cerrado": {
+    "p5": 9.26,
+    "p50": 17.19,
+    "p95": 35.58
+   },
+   "horas_de_mas_cerrado": {
+    "p5": -0.01,
+    "p50": 0.15,
+    "p95": 0.62
+   },
+   "ahorro_frente_a_sin_lazo_h": {
+    "p5": -0.38,
+    "p50": 0.04,
+    "p95": 0.9
+   },
+   "ciclos": {
+    "p5": 5,
+    "p50": 10,
+    "p95": 23
+   },
+   "rondas": {
+    "p5": 10,
+    "p50": 15,
+    "p95": 23
+   },
+   "lazo_apagado": 61
+  },
+  {
+   "clave": "contaminacion_y_ruido",
+   "nombre": "Contaminación y ruido a la vez",
+   "R_cerrado": 0.945,
+   "R_abierto": 0.63,
+   "abierto_se_queda_corto": 74,
+   "abierto_transcribe_de_mas": 87,
+   "error_final_cerrado": {
+    "p5": 33.35,
+    "p50": 35,
+    "p95": 37.09
+   },
+   "error_final_abierto": {
+    "p5": 27.96,
+    "p50": 35.24,
+    "p95": 44.3
+   },
+   "horas_cerrado": {
+    "p5": 9,
+    "p50": 17,
+    "p95": 35.16
+   },
+   "horas_de_mas_cerrado": {
+    "p5": -3.71,
+    "p50": 0.29,
+    "p95": 2.28
+   },
+   "ahorro_frente_a_sin_lazo_h": {
+    "p5": -2.1,
+    "p50": 0.15,
+    "p95": 4.05
+   },
+   "ciclos": {
+    "p5": 4,
+    "p50": 9,
+    "p95": 18
+   },
+   "rondas": {
+    "p5": 4,
+    "p50": 14,
+    "p95": 26
+   },
+   "lazo_apagado": 29
+  },
+  {
+   "clave": "lote_pequeno",
+   "nombre": "Lote máximo de media hora por ciclo",
+   "R_cerrado": 1,
+   "R_abierto": 0.57,
+   "abierto_se_queda_corto": 86,
+   "abierto_transcribe_de_mas": 81,
+   "error_final_cerrado": {
+    "p5": 33.24,
+    "p50": 34.85,
+    "p95": 34.99
+   },
+   "error_final_abierto": {
+    "p5": 27.55,
+    "p50": 35.31,
+    "p95": 50.53
+   },
+   "horas_cerrado": {
+    "p5": 6.5,
+    "p50": 12,
+    "p95": 26.14
+   },
+   "horas_de_mas_cerrado": {
+    "p5": -0.02,
+    "p50": 0.12,
+    "p95": 0.33
+   },
+   "ahorro_frente_a_sin_lazo_h": {
+    "p5": 3.16,
+    "p50": 5.19,
+    "p95": 7.56
+   },
+   "ciclos": {
+    "p5": 8,
+    "p50": 20,
+    "p95": 51
+   },
+   "rondas": {
+    "p5": 22,
+    "p50": 62,
+    "p95": 149
+   },
+   "lazo_apagado": 0
+  },
+  {
+   "clave": "lote_grande",
+   "nombre": "Lote máximo de 5 h por ciclo",
+   "R_cerrado": 1,
+   "R_abierto": 0.57,
+   "abierto_se_queda_corto": 86,
+   "abierto_transcribe_de_mas": 81,
+   "error_final_cerrado": {
+    "p5": 30.63,
+    "p50": 34.3,
+    "p95": 34.99
+   },
+   "error_final_abierto": {
+    "p5": 27.55,
+    "p50": 35.31,
+    "p95": 50.53
+   },
+   "horas_cerrado": {
+    "p5": 8,
+    "p50": 13,
+    "p95": 26.06
+   },
+   "horas_de_mas_cerrado": {
+    "p5": -0.02,
+    "p50": 0.49,
+    "p95": 2.62
+   },
+   "ahorro_frente_a_sin_lazo_h": {
+    "p5": 1.67,
+    "p50": 4.57,
+    "p95": 7.62
+   },
+   "ciclos": {
+    "p5": 2,
+    "p50": 3,
+    "p95": 19
+   },
+   "rondas": {
+    "p5": 5,
+    "p50": 9,
+    "p95": 75
+   },
+   "lazo_apagado": 0
+  }
+ ],
+ "fpic": {
+  "descripcion": "FPIC sobre v0 donde el Atlas muestra oscilación: D = 60 h, θ = 25,3 %, compuerta de ancho s = 0,3 pp",
+  "punto_fijo": 25.4355,
+  "derivada": -1.4441,
+  "N_minimo": 0.4441,
+  "N_usado": 1,
+  "valor_propio_abierto": -1.4441,
+  "valor_propio_cerrado": -0.7221,
+  "amplitud_abierto_pp": 1.2884,
+  "amplitud_cerrado_pp": 0.00000118,
+  "lectura": "Con N mayor que |f′(e*)| − 1 la oscilación desaparece. Con compuerta dura (s = 0) la derivada no está acotada y ningún N finito alcanza: primero hay que suavizar la compuerta"
+ }
+}

@@ -1,0 +1,718 @@
+{
+ "fecha": "2026-12-21",
+ "preregistro": "p1_modelo/preregistro_TRL4.md (14-dic-2026, etiqueta git preregistro-trl4)",
+ "fuente": {
+  "cita": "Bartelds, M., San, N., McDonnell, B., Jurafsky, D., & Wieling, M. (2023). Making more of little data: Improving low-resource automatic speech recognition using data augmentation. En Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Vol. 1, pp. 715–729). ACL. https://doi.org/10.18653/v1/2023.acl-long.42",
+  "datos": "p3_dashboard/literatura/Bartelds2023_autoentrenamiento.json",
+  "metodo": "Autoentrenamiento iterativo estándar, sin filtro de confianza (§1, p. 716, y §4.1, p. 718). Las rondas acumulan el audio autoetiquetado: 168, 336 y 672 min sobre 24 min transcritos"
+ },
+ "criterio_1_prediccion": {
+  "criterio": "Calibrar con la ronda 1 y predecir las rondas 2 y 3 del conjunto de prueba con un error absoluto medio de 2 pp o menos",
+  "v1": {
+   "calibrado": {
+    "kappa": 0.3914,
+    "phi": 0.6
+   },
+   "rondas": [
+    {
+     "ronda": 0,
+     "U_h": 0,
+     "observado": 33.2,
+     "predicho": 33.2,
+     "error_pp": 0,
+     "uso": "condición inicial"
+    },
+    {
+     "ronda": 1,
+     "U_h": 2.8,
+     "observado": 28.6,
+     "predicho": 28.6,
+     "error_pp": 0,
+     "uso": "calibra"
+    },
+    {
+     "ronda": 2,
+     "U_h": 5.6,
+     "observado": 28.1,
+     "predicho": 24.84,
+     "error_pp": -3.26,
+     "uso": "reservada"
+    },
+    {
+     "ronda": 3,
+     "U_h": 11.2,
+     "observado": 26.4,
+     "predicho": 21.31,
+     "error_pp": -5.09,
+     "uso": "reservada"
+    }
+   ],
+   "mae_pp": 4.17,
+   "pasa": false,
+   "lectura": "v1 suma el audio autoetiquetado a las horas transcritas y predice más mejora de la que se observa. La fuente describe ese rendimiento decreciente (p. 722)."
+  },
+  "v2": {
+   "calibrado": {
+    "gamma": 0.1854
+   },
+   "rondas": [
+    {
+     "ronda": 0,
+     "U_h": 0,
+     "observado": 33.2,
+     "predicho": 33.2,
+     "error_pp": 0,
+     "uso": "condición inicial"
+    },
+    {
+     "ronda": 1,
+     "U_h": 2.8,
+     "observado": 28.6,
+     "predicho": 28.6,
+     "error_pp": 0,
+     "uso": "calibra"
+    },
+    {
+     "ronda": 2,
+     "U_h": 5.6,
+     "observado": 28.1,
+     "predicho": 27.38,
+     "error_pp": -0.72,
+     "uso": "reservada"
+    },
+    {
+     "ronda": 3,
+     "U_h": 11.2,
+     "observado": 26.4,
+     "predicho": 26.16,
+     "error_pp": -0.24,
+     "uso": "reservada"
+    }
+   ],
+   "mae_pp": 0.48,
+   "pasa": true,
+   "replicas": [
+    {
+     "conjunto": "desarrollo",
+     "figura": "8",
+     "pagina": 727,
+     "observado": [
+      27.3,
+      27.7,
+      25.7
+     ],
+     "predicho": [
+      26.94,
+      25.94,
+      24.94
+     ],
+     "error_pp": [
+      -0.36,
+      -1.76,
+      -0.76
+     ],
+     "mae_rondas_2_y_3_pp": 1.26
+    },
+    {
+     "conjunto": "fuera de dominio",
+     "figura": "5b",
+     "pagina": 722,
+     "observado": [
+      38.3,
+      37.5,
+      36.2
+     ],
+     "predicho": [
+      38.44,
+      37.28,
+      36.15
+     ],
+     "error_pp": [
+      0.14,
+      -0.22,
+      -0.05
+     ],
+     "mae_rondas_2_y_3_pp": 0.13
+    }
+   ],
+   "lectura": "v2, con un solo parámetro calibrado en la ronda 1, predice las rondas 2 y 3. El mismo γ predice las rondas en el conjunto de desarrollo y en la prueba fuera de dominio."
+  }
+ },
+ "v2_una_ronda": {
+  "descripcion": "Con el γ de la ronda 1, sin recalibrar: experimentos de una ronda con 24, 48 y 96 min transcritos en cuatro lenguas (figura 3), su réplica en desarrollo (figura 6) y otro modelo de base (figuras 4 y 7)",
+  "prueba": {
+   "filas": [
+    {
+     "lengua": "Gronings",
+     "clave": "gronings",
+     "D_h": 0.4,
+     "U_h": 2.8,
+     "sin_lazo": 33.2,
+     "observado": 28.6,
+     "predicho": 28.6,
+     "error_pp": 0,
+     "gana_observado_pp": 4.6,
+     "gana_predicho_pp": 4.52
+    },
+    {
+     "lengua": "Gronings",
+     "clave": "gronings",
+     "D_h": 0.8,
+     "U_h": 2.4,
+     "sin_lazo": 25.2,
+     "observado": 23,
+     "predicho": 23.2,
+     "error_pp": 0.2,
+     "gana_observado_pp": 2.2,
+     "gana_predicho_pp": 2.3
+    },
+    {
+     "lengua": "Gronings",
+     "clave": "gronings",
+     "D_h": 1.6,
+     "U_h": 1.6,
+     "sin_lazo": 20.2,
+     "observado": 18.3,
+     "predicho": 18.96,
+     "error_pp": 0.66,
+     "gana_observado_pp": 1.9,
+     "gana_predicho_pp": 0.88
+    },
+    {
+     "lengua": "Frisón occidental",
+     "clave": "frison",
+     "D_h": 0.4,
+     "U_h": 2.8,
+     "sin_lazo": 45.7,
+     "observado": 42.8,
+     "predicho": 41.13,
+     "error_pp": -1.67,
+     "gana_observado_pp": 2.9,
+     "gana_predicho_pp": 4.7
+    },
+    {
+     "lengua": "Frisón occidental",
+     "clave": "frison",
+     "D_h": 0.8,
+     "U_h": 2.4,
+     "sin_lazo": 38.2,
+     "observado": 35.2,
+     "predicho": 35.17,
+     "error_pp": -0.03,
+     "gana_observado_pp": 3,
+     "gana_predicho_pp": 2.59
+    },
+    {
+     "lengua": "Frisón occidental",
+     "clave": "frison",
+     "D_h": 1.6,
+     "U_h": 1.6,
+     "sin_lazo": 30.7,
+     "observado": 28.9,
+     "predicho": 30.14,
+     "error_pp": 1.24,
+     "gana_observado_pp": 1.8,
+     "gana_predicho_pp": 1.07
+    },
+    {
+     "lengua": "Besemah",
+     "clave": "besemah",
+     "D_h": 0.4,
+     "U_h": 2.8,
+     "sin_lazo": 51.7,
+     "observado": 47.1,
+     "predicho": 46.02,
+     "error_pp": -1.08,
+     "gana_observado_pp": 4.6,
+     "gana_predicho_pp": 5.68
+    },
+    {
+     "lengua": "Besemah",
+     "clave": "besemah",
+     "D_h": 0.8,
+     "U_h": 2.4,
+     "sin_lazo": 42.3,
+     "observado": 39.8,
+     "predicho": 39.63,
+     "error_pp": -0.17,
+     "gana_observado_pp": 2.5,
+     "gana_predicho_pp": 2.66
+    },
+    {
+     "lengua": "Besemah",
+     "clave": "besemah",
+     "D_h": 1.6,
+     "U_h": 1.6,
+     "sin_lazo": 35.9,
+     "observado": 35.9,
+     "predicho": 34.98,
+     "error_pp": -0.92,
+     "gana_observado_pp": 0,
+     "gana_predicho_pp": 0.93
+    },
+    {
+     "lengua": "Nasal",
+     "clave": "nasal",
+     "D_h": 0.4,
+     "U_h": 2.8,
+     "sin_lazo": 59.1,
+     "observado": 55.2,
+     "predicho": 54.19,
+     "error_pp": -1.01,
+     "gana_observado_pp": 3.9,
+     "gana_predicho_pp": 4.9
+    },
+    {
+     "lengua": "Nasal",
+     "clave": "nasal",
+     "D_h": 0.8,
+     "U_h": 2.4,
+     "sin_lazo": 50.9,
+     "observado": 48.5,
+     "predicho": 48.58,
+     "error_pp": 0.08,
+     "gana_observado_pp": 2.4,
+     "gana_predicho_pp": 2.35
+    },
+    {
+     "lengua": "Nasal",
+     "clave": "nasal",
+     "D_h": 1.6,
+     "U_h": 1.6,
+     "sin_lazo": 45.3,
+     "observado": 43.7,
+     "predicho": 44.42,
+     "error_pp": 0.72,
+     "gana_observado_pp": 1.6,
+     "gana_predicho_pp": 0.84
+    }
+   ],
+   "mae_pp": 0.71,
+   "max_pp": 1.67,
+   "n": 11,
+   "nota": "El experimento de 24 min del gronings es el dato de calibración y no cuenta"
+  },
+  "otras_lenguas": {
+   "mae_pp": 0.77,
+   "max_pp": 1.67,
+   "n": 9
+  },
+  "desarrollo": {
+   "filas": [
+    {
+     "lengua": "Gronings",
+     "clave": "gronings",
+     "D_h": 0.4,
+     "U_h": 2.8,
+     "sin_lazo": 30.5,
+     "observado": 27.3,
+     "predicho": 26.94,
+     "error_pp": -0.36,
+     "gana_observado_pp": 3.2,
+     "gana_predicho_pp": 3.57
+    },
+    {
+     "lengua": "Gronings",
+     "clave": "gronings",
+     "D_h": 0.8,
+     "U_h": 2.4,
+     "sin_lazo": 24.4,
+     "observado": 21.6,
+     "predicho": 22.45,
+     "error_pp": 0.85,
+     "gana_observado_pp": 2.8,
+     "gana_predicho_pp": 1.94
+    },
+    {
+     "lengua": "Gronings",
+     "clave": "gronings",
+     "D_h": 1.6,
+     "U_h": 1.6,
+     "sin_lazo": 19.5,
+     "observado": 17.8,
+     "predicho": 18.71,
+     "error_pp": 0.91,
+     "gana_observado_pp": 1.7,
+     "gana_predicho_pp": 0.79
+    },
+    {
+     "lengua": "Frisón occidental",
+     "clave": "frison",
+     "D_h": 0.4,
+     "U_h": 2.8,
+     "sin_lazo": 45.5,
+     "observado": 42.3,
+     "predicho": 40.77,
+     "error_pp": -1.53,
+     "gana_observado_pp": 3.2,
+     "gana_predicho_pp": 4.85
+    },
+    {
+     "lengua": "Frisón occidental",
+     "clave": "frison",
+     "D_h": 0.8,
+     "U_h": 2.4,
+     "sin_lazo": 37.8,
+     "observado": 35.3,
+     "predicho": 34.82,
+     "error_pp": -0.48,
+     "gana_observado_pp": 2.5,
+     "gana_predicho_pp": 2.55
+    },
+    {
+     "lengua": "Frisón occidental",
+     "clave": "frison",
+     "D_h": 1.6,
+     "U_h": 1.6,
+     "sin_lazo": 30.5,
+     "observado": 29.4,
+     "predicho": 30,
+     "error_pp": 0.6,
+     "gana_observado_pp": 1.1,
+     "gana_predicho_pp": 1.01
+    },
+    {
+     "lengua": "Besemah",
+     "clave": "besemah",
+     "D_h": 0.4,
+     "U_h": 2.8,
+     "sin_lazo": 49,
+     "observado": 44.2,
+     "predicho": 43.64,
+     "error_pp": -0.56,
+     "gana_observado_pp": 4.8,
+     "gana_predicho_pp": 5.38
+    },
+    {
+     "lengua": "Besemah",
+     "clave": "besemah",
+     "D_h": 0.8,
+     "U_h": 2.4,
+     "sin_lazo": 40.2,
+     "observado": 37.1,
+     "predicho": 37.61,
+     "error_pp": 0.51,
+     "gana_observado_pp": 3.1,
+     "gana_predicho_pp": 2.51
+    },
+    {
+     "lengua": "Besemah",
+     "clave": "besemah",
+     "D_h": 1.6,
+     "U_h": 1.6,
+     "sin_lazo": 34,
+     "observado": 33.9,
+     "predicho": 33.23,
+     "error_pp": -0.67,
+     "gana_observado_pp": 0.1,
+     "gana_predicho_pp": 0.88
+    },
+    {
+     "lengua": "Nasal",
+     "clave": "nasal",
+     "D_h": 0.4,
+     "U_h": 2.8,
+     "sin_lazo": 55.5,
+     "observado": 51.7,
+     "predicho": 51.03,
+     "error_pp": -0.67,
+     "gana_observado_pp": 3.8,
+     "gana_predicho_pp": 4.48
+    },
+    {
+     "lengua": "Nasal",
+     "clave": "nasal",
+     "D_h": 0.8,
+     "U_h": 2.4,
+     "sin_lazo": 48,
+     "observado": 46.3,
+     "predicho": 45.72,
+     "error_pp": -0.58,
+     "gana_observado_pp": 1.7,
+     "gana_predicho_pp": 2.25
+    },
+    {
+     "lengua": "Nasal",
+     "clave": "nasal",
+     "D_h": 1.6,
+     "U_h": 1.6,
+     "sin_lazo": 42.4,
+     "observado": 40.7,
+     "predicho": 41.59,
+     "error_pp": 0.89,
+     "gana_observado_pp": 1.7,
+     "gana_predicho_pp": 0.85
+    }
+   ],
+   "mae_pp": 0.72,
+   "max_pp": 1.53,
+   "n": 12
+  },
+  "otro_modelo_base": {
+   "filas": [
+    {
+     "lengua": "Gronings con preentrenamiento continuo",
+     "clave": "gronings",
+     "D_h": 0.4,
+     "U_h": 2.8,
+     "sin_lazo": 30.1,
+     "observado": 28.2,
+     "predicho": 26.88,
+     "error_pp": -1.32,
+     "gana_observado_pp": 1.9,
+     "gana_predicho_pp": 3.78
+    },
+    {
+     "lengua": "Gronings con preentrenamiento continuo",
+     "clave": "gronings",
+     "D_h": 0.8,
+     "U_h": 2.4,
+     "sin_lazo": 25.2,
+     "observado": 22.6,
+     "predicho": 22.18,
+     "error_pp": -0.42,
+     "gana_observado_pp": 2.6,
+     "gana_predicho_pp": 2.03
+    },
+    {
+     "lengua": "Gronings con preentrenamiento continuo",
+     "clave": "gronings",
+     "D_h": 1.6,
+     "U_h": 1.6,
+     "sin_lazo": 19.3,
+     "observado": 18.3,
+     "predicho": 18.29,
+     "error_pp": -0.01,
+     "gana_observado_pp": 1,
+     "gana_predicho_pp": 0.82
+    },
+    {
+     "lengua": "Gronings con preentrenamiento continuo",
+     "clave": "gronings",
+     "D_h": 0.4,
+     "U_h": 2.8,
+     "sin_lazo": 27.2,
+     "observado": 26.9,
+     "predicho": 24.57,
+     "error_pp": -2.33,
+     "gana_observado_pp": 0.3,
+     "gana_predicho_pp": 2.97
+    },
+    {
+     "lengua": "Gronings con preentrenamiento continuo",
+     "clave": "gronings",
+     "D_h": 0.8,
+     "U_h": 2.4,
+     "sin_lazo": 23.1,
+     "observado": 21,
+     "predicho": 20.79,
+     "error_pp": -0.21,
+     "gana_observado_pp": 2.1,
+     "gana_predicho_pp": 1.64
+    },
+    {
+     "lengua": "Gronings con preentrenamiento continuo",
+     "clave": "gronings",
+     "D_h": 1.6,
+     "U_h": 1.6,
+     "sin_lazo": 18.2,
+     "observado": 17.7,
+     "predicho": 17.59,
+     "error_pp": -0.11,
+     "gana_observado_pp": 0.5,
+     "gana_predicho_pp": 0.68
+    }
+   ],
+   "mae_pp": 0.73,
+   "max_pp": 2.33,
+   "n": 6
+  },
+  "gamma_por_lengua": {
+   "gronings": 0.1935,
+   "frison": 0.143,
+   "besemah": 0.148,
+   "nasal": 0.158
+  },
+  "acuerdo_decision": {
+   "pregunta": "¿El lazo baja el error al menos 2 pp?",
+   "prueba": {
+    "coinciden": 12,
+    "total": 12
+   },
+   "desarrollo": {
+    "coinciden": 10,
+    "total": 12
+   }
+  }
+ },
+ "criterio_2_robustez": {
+  "criterio": "R ≥ 0,9 con la misma conclusión y el mismo umbral de 2 pp",
+  "conclusion": "Existe un umbral de horas, dentro de 3 a 120 h, a partir del cual el lazo de autoentrenamiento ayuda",
+  "parametros_mas_menos_20": {
+   "descripcion": "13 casos numéricos y 200 combinaciones de los parámetros de la versión con ±20 % por hipercubo latino (semilla 2026); es el R de metricas.json",
+   "v1": {
+    "R": 0.6948,
+    "N": 213,
+    "familias": {
+     "numérico": {
+      "ok": 12,
+      "total": 12
+     },
+     "ida y vuelta": {
+      "ok": 1,
+      "total": 1
+     },
+     "parámetros ±20 %": {
+      "ok": 135,
+      "total": 200
+     }
+    }
+   },
+   "v2": {
+    "R": 0.9859,
+    "N": 213,
+    "familias": {
+     "numérico": {
+      "ok": 12,
+      "total": 12
+     },
+     "ida y vuelta": {
+      "ok": 1,
+      "total": 1
+     },
+     "parámetros ±20 %": {
+      "ok": 197,
+      "total": 200
+     }
+    }
+   },
+   "pasa_v2": true
+  },
+  "seis_ajustes_preregistrados": {
+   "descripcion": "a, α y c como conjuntos completos de los seis ajustes publicados, U en [80; 120] h y el parámetro del lazo con ±20 % (en v1 además φ en [0,48; 0,72])",
+   "v1": {
+    "R": 0.3146,
+    "N": 213,
+    "casos_parametros": {
+     "pasan": 54,
+     "total": 200
+    },
+    "casos_numericos": {
+     "pasan": 13,
+     "total": 13
+    },
+    "por_ajuste": {
+     "nahuatl": {
+      "nombre": "Náhuatl de Puebla (Shi et al., 2021)",
+      "pasan": 20,
+      "total": 33,
+      "desde_el_inicio": 0,
+      "nunca": 13
+     },
+     "mixteco": {
+      "nombre": "Mixteco de Yoloxóchitl (Shi et al., 2021)",
+      "pasan": 34,
+      "total": 34,
+      "desde_el_inicio": 0,
+      "nunca": 0
+     },
+     "gronings": {
+      "nombre": "Gronings (Bartelds et al., 2023)",
+      "pasan": 0,
+      "total": 33,
+      "desde_el_inicio": 33,
+      "nunca": 0
+     },
+     "frison": {
+      "nombre": "Frisón occidental (Bartelds et al., 2023)",
+      "pasan": 0,
+      "total": 33,
+      "desde_el_inicio": 33,
+      "nunca": 0
+     },
+     "besemah": {
+      "nombre": "Besemah (Bartelds et al., 2023)",
+      "pasan": 0,
+      "total": 34,
+      "desde_el_inicio": 0,
+      "nunca": 34
+     },
+     "nasal": {
+      "nombre": "Nasal (Bartelds et al., 2023)",
+      "pasan": 0,
+      "total": 33,
+      "desde_el_inicio": 0,
+      "nunca": 33
+     }
+    }
+   },
+   "v2": {
+    "R": 0.3756,
+    "N": 213,
+    "casos_parametros": {
+     "pasan": 67,
+     "total": 200
+    },
+    "casos_numericos": {
+     "pasan": 13,
+     "total": 13
+    },
+    "por_ajuste": {
+     "nahuatl": {
+      "nombre": "Náhuatl de Puebla (Shi et al., 2021)",
+      "pasan": 33,
+      "total": 33,
+      "desde_el_inicio": 0,
+      "nunca": 0
+     },
+     "mixteco": {
+      "nombre": "Mixteco de Yoloxóchitl (Shi et al., 2021)",
+      "pasan": 34,
+      "total": 34,
+      "desde_el_inicio": 0,
+      "nunca": 0
+     },
+     "gronings": {
+      "nombre": "Gronings (Bartelds et al., 2023)",
+      "pasan": 0,
+      "total": 33,
+      "desde_el_inicio": 33,
+      "nunca": 0
+     },
+     "frison": {
+      "nombre": "Frisón occidental (Bartelds et al., 2023)",
+      "pasan": 0,
+      "total": 33,
+      "desde_el_inicio": 33,
+      "nunca": 0
+     },
+     "besemah": {
+      "nombre": "Besemah (Bartelds et al., 2023)",
+      "pasan": 0,
+      "total": 34,
+      "desde_el_inicio": 34,
+      "nunca": 0
+     },
+     "nasal": {
+      "nombre": "Nasal (Bartelds et al., 2023)",
+      "pasan": 0,
+      "total": 33,
+      "desde_el_inicio": 0,
+      "nunca": 33
+     }
+    }
+   },
+   "pasa_v2": false,
+   "lectura": "El umbral de horas existe en los dos reconocedores entrenados desde cero (náhuatl y mixteco). En los cuatro que parten de un modelo preentrenado, el lazo ayuda desde antes de las 3 h o no llega a 2 pp, así que no hay un umbral dentro de 3 a 120 h. La fuente lo confirma: el autoentrenamiento ayudó desde 24 min en las cuatro lenguas."
+  }
+ },
+ "resumen": {
+  "prediccion_por_rondas": "cumple con v2",
+  "robustez_parametros": "cumple con v2",
+  "robustez_seis_ajustes": "no cumple en su forma literal",
+  "desviaciones": [
+   "El modelo validado es v2 y no v1: v1 falló el criterio 1 y v2 se formuló después de ver ese resultado, con los mismos datos, la misma ronda de calibración y el mismo criterio",
+   "El criterio 2 con los seis ajustes no se cumple: la conclusión del umbral de horas vale para reconocedores entrenados desde cero y no para los preentrenados"
+  ]
+ }
+}

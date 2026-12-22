@@ -4,21 +4,21 @@
   "significado_en": "Threshold-gated Unlabeled Retraining with Pseudo-labels for Indigenous Audio Learning",
   "dashboard": "Lente TURPIAL",
   "modelo": "TURPIAL-Core",
-  "release_tablero": "1.0.0-rc.4",
+  "release_tablero": "1.0.0",
   "pregunta": "¿Cuántas horas transcribir a mano antes de encender el autoentrenamiento, y cuándo apagarlo?",
   "usuario": "El equipo de documentación lingüística y la comunidad ikun",
   "usuario_corto": "la comunidad ikun y su equipo de documentación",
-  "decision": "Cuántas horas transcribir a mano antes de encender el autoentrenamiento y qué tan exigente hacer la compuerta de confianza",
-  "decision_corta": "cuántas horas transcribir antes de encender el autoentrenamiento y qué compuerta usar",
+  "decision": "Cuántas horas transcribir a mano antes de encender el autoentrenamiento, cuándo apagarlo y cuánto transcribir en cada ciclo",
+  "decision_corta": "cuántas horas transcribir antes de encender el autoentrenamiento y cuándo apagarlo",
   "decision_frase": {
     "quien": "El equipo de documentación lingüística, con la autoridad comunitaria ikun",
-    "decide": "decide cuántas horas transcribir a mano antes de encender el autoentrenamiento y qué tan exigente hacer la compuerta",
-    "horizonte": "en cada ronda de grabación y transcripción",
-    "control": "las horas transcritas D y la compuerta θ (módulo M2)",
+    "decide": "decide cuántas horas transcribir a mano antes de encender el autoentrenamiento, cuándo apagarlo y cuánto transcribir en el siguiente lote",
+    "horizonte": "en cada ciclo de grabación, transcripción y medición del error",
+    "control": "las horas transcritas D, la compuerta θ (módulo M2) y el lote de cada ciclo (módulo M11)",
     "salida": "el WER al que llega el lazo y la lectura de régimen (módulos M3 y M4)",
-    "consecuencia": "si enciende antes del despegue el lazo no ayuda; si deja la compuerta laxa con muchas horas el lazo contamina y el WER sube; si espera de más transcribe horas que el lazo podía ahorrar"
+    "consecuencia": "si enciende antes del despegue el lazo no ayuda; si lo deja encendido cuando ya rinde menos de 2 puntos gasta cómputo sin ganar nada medible; si fija las horas de antemano y la lengua no se porta como la calibración, se queda corto o transcribe de más"
   },
-  "proposito": "TURPIAL muestra desde cuántas horas transcritas el autoentrenamiento baja el error y desde cuántas lo sube. A diferencia de la ley de potencia, modela la compuerta. Lo sabremos cuando prediga la curva publicada por rondas.",
+  "proposito": "TURPIAL muestra desde cuántas horas transcritas el autoentrenamiento baja el error y desde cuántas deja de rendir. A diferencia de la ley de potencia, modela el lazo y su compuerta. Su versión v2 predice la curva publicada por rondas con medio punto de error.",
   "respaldo": "un paquete M&S 2026-II · PROTOPIA",
   "autor": "E13 · Harold Hernández",
   "institucion": "Maestría en Ingeniería, Universidad del Magdalena",
@@ -103,9 +103,9 @@
     "licencia": "Código MIT. Textos, figuras y láminas CC BY 4.0. Tipografías SIL OFL 1.1",
     "doi": "10.5281/zenodo.25343769",
     "doi_plan": "Hecho el 17-dic-2026: DOI de concepto 10.5281/zenodo.25343769 (todas las versiones) y 10.5281/zenodo.25343770 para la versión 1.0.0-rc.3, archivadas en Zenodo desde el repositorio público turpial-asr.",
-    "repositorio": "Público en https://github.com/harolddhs7/turpial-asr, con una etiqueta por release (v0.1.0 a v1.0.0-rc.4). La Lente en línea: https://harolddhs7.github.io/turpial-asr/",
-    "soberania": "Solo datos publicados de otras lenguas y escenarios declarados. Ningún audio, transcripción ni dato personal de la comunidad ikun. Datos futuros solo con consentimiento libre, previo e informado y bajo los principios CARE",
-    "uso_ia": "Para el P3 usé Claude (Claude Code, de Anthropic) como codirector técnico y Stitch (Google) para la ilustración del ave. Yo decidí el caso, el Modelo Semilla, el nombre TURPIAL y el pedido de 60 HMP. La IA propuso la versión v1, el modelo lit‑Gu2023, el criterio de despegue de 2 pp y los textos de P4, y yo los revisé y acepté. Delegué el código, las pruebas, los scripts de métricas y la digitalización de la figura de Gu et al. Lo delegado se verificó con las pruebas de npm test, con la reproducción de la figura publicada (error de 0,058 %), con cada DOI en Crossref y con los folds del Atlas en MATLAB. La entrevista de utilidad, la auditoría TRL, el Shark Capital y cuatro pruebas del tablero (uso, accesibilidad, rendimiento y aspecto) se hicieron con agentes de IA, y la entrevista se repetirá con personas reales.",
+    "repositorio": "Público en https://github.com/harolddhs7/turpial-asr, con una etiqueta por release (v0.1.0 a v1.0.0). La Lente en línea: https://harolddhs7.github.io/turpial-asr/",
+    "soberania": "Solo datos publicados de otras lenguas y escenarios declarados. Ningún audio, transcripción ni dato personal de la comunidad ikun, y ninguna persona de la comunidad ha participado todavía. Datos futuros solo con consentimiento libre, previo e informado, según el protocolo propuesto, y bajo los principios CARE",
+    "uso_ia": "Usé Claude (Claude Code, de Anthropic) como codirector técnico y Stitch (Google) para la ilustración del ave. Yo decidí el caso, el Modelo Semilla, el nombre TURPIAL y el pedido de 60 HMP. La IA propuso las versiones v1 y v2, el modelo lit‑Gu2023, el criterio de 2 pp, la ley de control y los textos de P4, y yo los revisé y acepté. Delegué el código, las pruebas, los scripts y la digitalización de la figura de Gu et al. Lo delegado se verificó con npm test, con la reproducción de la figura publicada (0,058 %), con cada DOI en Crossref, con los folds del Atlas en MATLAB y con la validación preregistrada, que v1 no pasó y quedó declarado. La entrevista de utilidad, la auditoría TRL, el Shark Capital y las pruebas del tablero se hicieron con agentes de IA, y la entrevista se repetirá con personas reales.",
     "p4": [
       [
         "Resumen de ponencia (250 palabras) para AmericasNLP 2027",
@@ -122,6 +122,14 @@
       [
         "Datos y soberanía",
         "p4_ciencia_abierta/datos_y_soberania.md"
+      ],
+      [
+        "Protocolo de consentimiento (propuesta sin firmar)",
+        "p4_ciencia_abierta/protocolo_consentimiento.md"
+      ],
+      [
+        "Tabla única de umbrales y cifras",
+        "p1_modelo/umbrales.md"
       ],
       [
         "Plan de repositorio y DOI",

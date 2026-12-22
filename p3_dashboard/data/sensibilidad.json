@@ -1,0 +1,487 @@
+{
+ "fecha": "2026-12-21",
+ "pedido": "Ficha T3, LLM Council: sensibilidad de a, α, c, κ y θ con ±20 % e identificar los 65 casos de 200 que fallan",
+ "conclusion_evaluada": "Existe un umbral de horas, dentro de 3 a 120 h, a partir del cual el lazo de autoentrenamiento ayuda",
+ "criterio": "Un caso pasa si existe un despegue entre 3 y 120 h desde el que el lazo baja el error al menos 2 pp",
+ "versiones": {
+  "v1": {
+   "nominal": {
+    "encender_h": 10.96,
+    "apagar_h": 24.43
+   },
+   "uno_a_la_vez": [
+    {
+     "parametro": "alfa",
+     "nombre": "α · qué tan rápido baja el error",
+     "nominal": 0.73,
+     "menos20": {
+      "encender_h": null,
+      "apagar_h": null
+     },
+     "mas20": {
+      "encender_h": 6.61,
+      "apagar_h": 18.17
+     },
+     "deja_de_ayudar": true,
+     "rango_encender_h": null
+    },
+    {
+     "parametro": "c",
+     "nombre": "c · piso del error",
+     "nominal": 17.24,
+     "menos20": {
+      "encender_h": 8.46,
+      "apagar_h": 32.05
+     },
+     "mas20": {
+      "encender_h": null,
+      "apagar_h": null
+     },
+     "deja_de_ayudar": true,
+     "rango_encender_h": null
+    },
+    {
+     "parametro": "kappa",
+     "nombre": "κ · contaminación",
+     "nominal": 0.37,
+     "menos20": {
+      "encender_h": 10.18,
+      "apagar_h": 38.57
+     },
+     "mas20": {
+      "encender_h": null,
+      "apagar_h": null
+     },
+     "deja_de_ayudar": true,
+     "rango_encender_h": null
+    },
+    {
+     "parametro": "theta",
+     "nombre": "θ · compuerta",
+     "nominal": 37,
+     "menos20": {
+      "encender_h": null,
+      "apagar_h": null
+     },
+     "mas20": {
+      "encender_h": 6.94,
+      "apagar_h": 24.43
+     },
+     "deja_de_ayudar": true,
+     "rango_encender_h": null
+    },
+    {
+     "parametro": "a",
+     "nombre": "a · escala de la ley de potencia",
+     "nominal": 140.4,
+     "menos20": {
+      "encender_h": 7.76,
+      "apagar_h": 18.86
+     },
+     "mas20": {
+      "encender_h": 14.73,
+      "apagar_h": 30.51
+     },
+     "deja_de_ayudar": false,
+     "rango_encender_h": 6.97
+    },
+    {
+     "parametro": "U",
+     "nombre": "U · horas sin transcribir",
+     "nominal": 100,
+     "menos20": {
+      "encender_h": 11.37,
+      "apagar_h": 23.84
+     },
+     "mas20": {
+      "encender_h": 10.69,
+      "apagar_h": 25.04
+     },
+     "deja_de_ayudar": false,
+     "rango_encender_h": 0.68
+    },
+    {
+     "parametro": "phi",
+     "nombre": "φ · valor de una hora autoetiquetada",
+     "nominal": 0.6,
+     "menos20": {
+      "encender_h": 11.37,
+      "apagar_h": 23.84
+     },
+     "mas20": {
+      "encender_h": 10.69,
+      "apagar_h": 25.04
+     },
+     "deja_de_ayudar": false,
+     "rango_encender_h": 0.68
+    }
+   ],
+   "hipercubo_publicado": {
+    "descripcion": "200 combinaciones de a, alfa, c, U, phi, kappa con ±20 %, semilla 2026: las mismas de metricas.json",
+    "parametros": [
+     "a",
+     "alfa",
+     "c",
+     "U",
+     "phi",
+     "kappa"
+    ],
+    "pasan": 135,
+    "fallan": 65,
+    "motivos": {
+     "el lazo nunca baja el error 2 pp": 65
+    },
+    "ayuda_maxima_en_los_que_fallan_pp": {
+     "p50": 0.04,
+     "max": 1.98
+    },
+    "encender_h_en_los_que_pasan": {
+     "p5": 5.77,
+     "p50": 9.33,
+     "p95": 17.08
+    },
+    "tasa_de_falla_por_mitad": {
+     "a": {
+      "falla_si_bajo": 0.31,
+      "falla_si_alto": 0.34,
+      "diferencia": 0.03
+     },
+     "alfa": {
+      "falla_si_bajo": 0.54,
+      "falla_si_alto": 0.11,
+      "diferencia": -0.43
+     },
+     "c": {
+      "falla_si_bajo": 0.14,
+      "falla_si_alto": 0.51,
+      "diferencia": 0.37
+     },
+     "U": {
+      "falla_si_bajo": 0.41,
+      "falla_si_alto": 0.24,
+      "diferencia": -0.17
+     },
+     "phi": {
+      "falla_si_bajo": 0.35,
+      "falla_si_alto": 0.3,
+      "diferencia": -0.05
+     },
+     "kappa": {
+      "falla_si_bajo": 0.18,
+      "falla_si_alto": 0.47,
+      "diferencia": 0.29
+     }
+    },
+    "alfa_c_kappa": [
+     {
+      "alfa": "bajo",
+      "c": "alto",
+      "kappa": "alto",
+      "casos": 26,
+      "fallan": 26
+     },
+     {
+      "alfa": "bajo",
+      "c": "alto",
+      "kappa": "bajo",
+      "casos": 26,
+      "fallan": 15
+     },
+     {
+      "alfa": "bajo",
+      "c": "bajo",
+      "kappa": "alto",
+      "casos": 24,
+      "fallan": 11
+     },
+     {
+      "alfa": "alto",
+      "c": "alto",
+      "kappa": "alto",
+      "casos": 22,
+      "fallan": 9
+     },
+     {
+      "alfa": "bajo",
+      "c": "bajo",
+      "kappa": "bajo",
+      "casos": 24,
+      "fallan": 2
+     },
+     {
+      "alfa": "alto",
+      "c": "alto",
+      "kappa": "bajo",
+      "casos": 26,
+      "fallan": 1
+     },
+     {
+      "alfa": "alto",
+      "c": "bajo",
+      "kappa": "alto",
+      "casos": 28,
+      "fallan": 1
+     },
+     {
+      "alfa": "alto",
+      "c": "bajo",
+      "kappa": "bajo",
+      "casos": 24,
+      "fallan": 0
+     }
+    ]
+   },
+   "hipercubo_con_compuerta": {
+    "descripcion": "200 combinaciones de los parámetros que nombra el Council, con la compuerta θ entre 29,6 y 44,4 %",
+    "parametros": [
+     "a",
+     "alfa",
+     "c",
+     "kappa",
+     "theta"
+    ],
+    "pasan": 132,
+    "fallan": 68,
+    "motivos": {
+     "el lazo nunca baja el error 2 pp": 68
+    },
+    "ayuda_maxima_en_los_que_fallan_pp": {
+     "p50": 0.02,
+     "max": 1.9
+    },
+    "encender_h_en_los_que_pasan": {
+     "p5": 4.98,
+     "p50": 9.22,
+     "p95": 16.46
+    },
+    "tasa_de_falla_por_mitad": {
+     "a": {
+      "falla_si_bajo": 0.32,
+      "falla_si_alto": 0.36,
+      "diferencia": 0.04
+     },
+     "alfa": {
+      "falla_si_bajo": 0.48,
+      "falla_si_alto": 0.2,
+      "diferencia": -0.28
+     },
+     "c": {
+      "falla_si_bajo": 0.22,
+      "falla_si_alto": 0.46,
+      "diferencia": 0.24
+     },
+     "kappa": {
+      "falla_si_bajo": 0.22,
+      "falla_si_alto": 0.46,
+      "diferencia": 0.24
+     },
+     "theta": {
+      "falla_si_bajo": 0.6,
+      "falla_si_alto": 0.08,
+      "diferencia": -0.52
+     }
+    }
+   }
+  },
+  "v2": {
+   "nominal": {
+    "encender_h": 10.43,
+    "apagar_h": 31.66
+   },
+   "uno_a_la_vez": [
+    {
+     "parametro": "alfa",
+     "nombre": "α · qué tan rápido baja el error",
+     "nominal": 0.73,
+     "menos20": {
+      "encender_h": 21.87,
+      "apagar_h": 41.02
+     },
+     "mas20": {
+      "encender_h": 6.69,
+      "apagar_h": 24.43
+     },
+     "deja_de_ayudar": false,
+     "rango_encender_h": 15.18
+    },
+    {
+     "parametro": "theta",
+     "nombre": "θ · compuerta",
+     "nominal": 37,
+     "menos20": {
+      "encender_h": 21.87,
+      "apagar_h": 29.77
+     },
+     "mas20": {
+      "encender_h": 6.94,
+      "apagar_h": 31.66
+     },
+     "deja_de_ayudar": false,
+     "rango_encender_h": 14.93
+    },
+    {
+     "parametro": "a",
+     "nombre": "a · escala de la ley de potencia",
+     "nominal": 140.4,
+     "menos20": {
+      "encender_h": 7.48,
+      "apagar_h": 26.31
+     },
+     "mas20": {
+      "encender_h": 13.85,
+      "apagar_h": 36.71
+     },
+     "deja_de_ayudar": false,
+     "rango_encender_h": 6.37
+    },
+    {
+     "parametro": "c",
+     "nombre": "c · piso del error",
+     "nominal": 17.24,
+     "menos20": {
+      "encender_h": 8.46,
+      "apagar_h": 31.66
+     },
+     "mas20": {
+      "encender_h": 13.51,
+      "apagar_h": 31.27
+     },
+     "deja_de_ayudar": false,
+     "rango_encender_h": 5.05
+    },
+    {
+     "parametro": "gamma",
+     "nombre": "γ · rendimiento del audio autoetiquetado",
+     "nominal": 0.19,
+     "menos20": {
+      "encender_h": 10.82,
+      "apagar_h": 26.64
+     },
+     "mas20": {
+      "encender_h": 10.18,
+      "apagar_h": 36.26
+     },
+     "deja_de_ayudar": false,
+     "rango_encender_h": 0.64
+    },
+    {
+     "parametro": "U",
+     "nombre": "U · horas sin transcribir",
+     "nominal": 100,
+     "menos20": {
+      "encender_h": 10.69,
+      "apagar_h": 28.68
+     },
+     "mas20": {
+      "encender_h": 10.3,
+      "apagar_h": 34.09
+     },
+     "deja_de_ayudar": false,
+     "rango_encender_h": 0.39
+    }
+   ],
+   "hipercubo_publicado": {
+    "descripcion": "200 combinaciones de a, alfa, c, U, gamma con ±20 %, semilla 2026: las mismas de metricas.json",
+    "parametros": [
+     "a",
+     "alfa",
+     "c",
+     "U",
+     "gamma"
+    ],
+    "pasan": 197,
+    "fallan": 3,
+    "motivos": {
+     "el lazo nunca baja el error 2 pp": 3
+    },
+    "ayuda_maxima_en_los_que_fallan_pp": {
+     "p50": 1.78,
+     "max": 1.92
+    },
+    "encender_h_en_los_que_pasan": {
+     "p5": 6.21,
+     "p50": 10.69,
+     "p95": 20.81
+    },
+    "tasa_de_falla_por_mitad": {
+     "a": {
+      "falla_si_bajo": 0,
+      "falla_si_alto": 0.03,
+      "diferencia": 0.03
+     },
+     "alfa": {
+      "falla_si_bajo": 0.03,
+      "falla_si_alto": 0,
+      "diferencia": -0.03
+     },
+     "c": {
+      "falla_si_bajo": 0.01,
+      "falla_si_alto": 0.02,
+      "diferencia": 0.01
+     },
+     "U": {
+      "falla_si_bajo": 0.02,
+      "falla_si_alto": 0.01,
+      "diferencia": -0.01
+     },
+     "gamma": {
+      "falla_si_bajo": 0.03,
+      "falla_si_alto": 0,
+      "diferencia": -0.03
+     }
+    }
+   },
+   "hipercubo_con_compuerta": {
+    "descripcion": "200 combinaciones de los parámetros que nombra el Council, con la compuerta θ entre 29,6 y 44,4 %",
+    "parametros": [
+     "a",
+     "alfa",
+     "c",
+     "gamma",
+     "theta"
+    ],
+    "pasan": 183,
+    "fallan": 17,
+    "motivos": {
+     "el lazo nunca baja el error 2 pp": 17
+    },
+    "ayuda_maxima_en_los_que_fallan_pp": {
+     "p50": 1.42,
+     "max": 1.99
+    },
+    "encender_h_en_los_que_pasan": {
+     "p5": 5.42,
+     "p50": 9.93,
+     "p95": 21.33
+    },
+    "tasa_de_falla_por_mitad": {
+     "a": {
+      "falla_si_bajo": 0.07,
+      "falla_si_alto": 0.1,
+      "diferencia": 0.03
+     },
+     "alfa": {
+      "falla_si_bajo": 0.17,
+      "falla_si_alto": 0,
+      "diferencia": -0.17
+     },
+     "c": {
+      "falla_si_bajo": 0.05,
+      "falla_si_alto": 0.12,
+      "diferencia": 0.07
+     },
+     "gamma": {
+      "falla_si_bajo": 0.1,
+      "falla_si_alto": 0.07,
+      "diferencia": -0.03
+     },
+     "theta": {
+      "falla_si_bajo": 0.17,
+      "falla_si_alto": 0,
+      "diferencia": -0.17
+     }
+    }
+   }
+  }
+ }
+}
